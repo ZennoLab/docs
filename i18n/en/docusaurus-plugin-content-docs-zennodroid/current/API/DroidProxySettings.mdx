@@ -274,7 +274,7 @@ Proxy settings via **Clash** — an advanced proxy client with traffic routing r
     DNS servers.
     
     **Description:**  
-    Specifies the DNS list (e.g. `8.8.8.8, 1.1.1.1`). The addresses are separated by a comma, a semicolon, a space or a line break. Clash queries servers with a `tcp://`, `tls://` or `https://` prefix through the proxy, and servers without a prefix or with `udp://` directly.
+    Specifies the DNS list (e.g. `8.8.8.8, 1.1.1.1`). The addresses are separated by a comma, a semicolon, a space or a line break. Clash queries servers with a `tcp://`, `tls://` or `https://` prefix through the proxy, and servers without a prefix or with `udp://` directly. Through an HTTP proxy `https://` is the safer choice, for example `https://dns.google/dns-query`: for `tcp://` and `tls://` the proxy has to let CONNECT through to ports 53 and 853, and many HTTP proxies allow 443 only. When the proxy refuses such a server, ZennoDroid writes a warning to its log.
 
 ---
 

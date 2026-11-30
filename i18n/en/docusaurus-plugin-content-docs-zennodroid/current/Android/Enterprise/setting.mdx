@@ -326,6 +326,8 @@ Here you can set DNS server addresses. If you have several, separate them with a
 
 Clash queries servers with a `tcp://`, `tls://` or `https://` prefix, for example `tls://1.1.1.1`, through the proxy. Servers without a prefix or with `udp://` are queried directly.  
 
+Through an HTTP proxy `https://` is the safer choice, for example `https://dns.google/dns-query`: for `tcp://` and `tls://` the proxy has to let CONNECT through to ports 53 and 853, and many HTTP proxies allow 443 only. When the proxy refuses such a server, ZennoDroid writes a warning to its log.  
+
 #### Local IP *(only if using the computer's internet connection)*.  
 *Set the device's local IP address.*  
 
