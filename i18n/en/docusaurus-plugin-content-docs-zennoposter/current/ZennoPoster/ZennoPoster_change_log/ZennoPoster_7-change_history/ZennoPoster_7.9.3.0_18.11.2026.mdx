@@ -29,12 +29,18 @@ Free ZP LLM is the first service in the AI settings, and on the first ProjectMak
 
 **Why it matters.** Previously, just to try AI in ZennoPoster, you had to create an account with an AI provider, top up the balance there, and figure out the keys. Now it is enough to open ProjectMaker.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ka4EXUdlDGw" title="AI assistant without a key" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+
 - **1,000,000 free tokens every day.** The limit is shared across all your computers; usage is visible in Settings → AI.
 - **Tokens can be purchased right from the program.** The "Buy Tokens" button in the AI settings and in the chat opens the personal account with a purchase dialog. Purchased tokens do not expire and are spent after the free ones; the balance in ProjectMaker updates when you return to the program.
 - **When the free tokens run out,** the AI assistant will report it and offer to buy more. To work on purchased tokens, select the zp-addon model in the chat. Free tokens refresh once a day.
 - **The [AI Agent](../../../ProjectMaker/Project-editor/Actions-in-ProjectMaker-Actions-Blocks/AI/AI_Agent.mdx) cube runs on purchased tokens.** The agent in the cube works in a loop and often in several threads, so the free daily limit does not last long for it. To keep the free tokens for the chat, the cube offers the zp-addon model under Free ZP LLM, which spends purchased tokens. If an old project has the free model selected in the cube, the cube goes to the error branch: select zp-addon or your own AI service.
 - **Your own keys in the cube remain a Pro feature.** In Pro, the AI Agent cube can still use your own AI service key, as before. In Lite, the cube works only on tokens purchased from ZennoLab — this is stated right in the cube settings. The AI chat works the same in Lite and Pro.
 - **Your own models stay available.** If you need another provider or a local model, add it in the AI settings, as before.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ob-YMNTInzs" title="Buying AI tokens" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aVrlvx5QJHA" title="The AI Agent cube on purchased tokens" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
 
 ### New image search: finds an element even against a different background
 
@@ -47,6 +53,8 @@ Image search has been ported from ZennoDroid and built on OpenCV. "Image Search"
 - **Your own code.** C# got a `Tab.FindImage` overload with a color mode and a threshold; the old signature works as before.
 - **Old projects do not change.** The previous image search cube is marked as deprecated, but it still works and finds the same coordinates as before. For new projects, use v2.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zGT0Quyq15U" title="New image search (v2)" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+
 ### Project search: all matches in a single list
 
 Previously, Ctrl+F jumped through matches one by one. Now Ctrl+F (or "Edit → Search in Project") opens a panel that shows all matches at once: group, cube, type, and where the match was found (name, comment, parameter, code). Clicking a row highlights the cube on the diagram and opens its properties.
@@ -54,6 +62,8 @@ Previously, Ctrl+F jumped through matches one by one. Now Ctrl+F (or "Edit → S
 - **Filter by cube type** to keep, for example, only C# cubes.
 - **Search across all open projects at once**, with matches grouped by project.
 - **Search by action ID.** A full ID — for example, one copied with "Copy Action ID" — finds its cube.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XNhmBiN8Ejc" title="Project search (Ctrl + F)" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
 
 **Every project remembers its own conversation with the AI.**
 
