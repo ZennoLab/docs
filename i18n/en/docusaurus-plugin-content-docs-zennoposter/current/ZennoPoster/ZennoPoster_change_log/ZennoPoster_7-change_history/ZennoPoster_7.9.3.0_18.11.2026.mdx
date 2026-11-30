@@ -1,0 +1,203 @@
+---
+sidebar_position: 89
+title: "ZennoPoster 7.9.3.0 18.11.2026"
+description: ""
+date: "2026-11-18"
+converted: true
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+<DisclaimerNotice />
+
+_______________________________________________
+
+# ZennoPoster 7.9.3.0 (18.11.2026) — built-in AI assistant and new image search
+
+:::info
+ZennoPoster 7.9.3 is out!
+
+The headline: the AI assistant now works right after installation — no key and no sign-up with an AI provider. ZennoPoster has its own Free ZP LLM model with a free daily limit, and if it is not enough, you can buy more tokens right from the program.
+
+Also in this release: a new image search that finds an element even against a different background, project search with a list of all matches, a separate AI chat history for every project, and new capabilities for AI agents over MCP. Chromium has been updated to version 155, and more than 30 reported bugs have been fixed.
+:::
+
+## Added
+
+### AI assistant out of the box: Free ZP LLM model and token purchases
+
+Free ZP LLM is the first service in the AI settings, and on the first ProjectMaker launch the [AI assistant](../../../Hello/AI_Complete_Guide.mdx) panel is open right away. No key is needed — the model is tied to your ZennoLab account. Describe the task in plain words, and the assistant will build a project, explain someone else's template, or fix cubes.
+
+**Why it matters.** Previously, just to try AI in ZennoPoster, you had to create an account with an AI provider, top up the balance there, and figure out the keys. Now it is enough to open ProjectMaker.
+
+- **1,000,000 free tokens every day.** The limit is shared across all your computers; usage is visible in Settings → AI.
+- **Tokens can be purchased right from the program.** The "Buy Tokens" button in the AI settings and in the chat opens the personal account with a purchase dialog. Purchased tokens do not expire and are spent after the free ones; the balance in ProjectMaker updates when you return to the program.
+- **When the free tokens run out,** the AI assistant will report it and offer to buy more. To work on purchased tokens, select the zp-addon model in the chat. Free tokens refresh once a day.
+- **The [AI Agent](../../../ProjectMaker/Project-editor/Actions-in-ProjectMaker-Actions-Blocks/AI/AI_Agent.mdx) cube runs on purchased tokens.** The agent in the cube works in a loop and often in several threads, so the free daily limit does not last long for it. To keep the free tokens for the chat, the cube offers the zp-addon model under Free ZP LLM, which spends purchased tokens. If an old project has the free model selected in the cube, the cube goes to the error branch: select zp-addon or your own AI service.
+- **Your own keys in the cube remain a Pro feature.** In Pro, the AI Agent cube can still use your own AI service key, as before. In Lite, the cube works only on tokens purchased from ZennoLab — this is stated right in the cube settings. The AI chat works the same in Lite and Pro.
+- **Your own models stay available.** If you need another provider or a local model, add it in the AI settings, as before.
+
+### New image search: finds an element even against a different background
+
+Image search has been ported from ZennoDroid and built on OpenCV. "Image Search" in the ProjectMaker browser window opens the new "Image Search (v2)" form with a mode picker and a threshold, and "Add to Project" creates the "Click on image (v2)" cube.
+
+**Why it matters.** Where an element has no convenient selector (canvas, games, drawn buttons), searching by image is the remaining option. The old search had a single mode and lost the button as soon as it appeared against a different background or changed color.
+
+- **Four modes.** Color, grayscale, black-and-white with a threshold, and by contours. All modes find an icon against a different background. If the button was repainted, try the black-and-white mode or contour search and lower the match accuracy.
+- **Threshold and match accuracy** are configured in the cube properties.
+- **Your own code.** C# got a `Tab.FindImage` overload with a color mode and a threshold; the old signature works as before.
+- **Old projects do not change.** The previous image search cube is marked as deprecated, but it still works and finds the same coordinates as before. For new projects, use v2.
+
+### Project search: all matches in a single list
+
+Previously, Ctrl+F jumped through matches one by one. Now Ctrl+F (or "Edit → Search in Project") opens a panel that shows all matches at once: group, cube, type, and where the match was found (name, comment, parameter, code). Clicking a row highlights the cube on the diagram and opens its properties.
+
+- **Filter by cube type** to keep, for example, only C# cubes.
+- **Search across all open projects at once**, with matches grouped by project.
+- **Search by action ID.** A full ID — for example, one copied with "Copy Action ID" — finds its cube.
+
+**Every project remembers its own conversation with the AI.**
+
+The conversation is now tied to the project, not to the work session: open a project and the chat shows its history; switch to another tab and the chat switches with it. The history survives a ProjectMaker restart, renaming, and moving the project file. It is stored on your computer separately from the .zp file, so the conversation does not travel with the project when you share it.
+
+**The AI assistant is more frugal on large projects.**
+
+The assistant removes bulky intermediate results from the dialog history so that they are not paid for again at every step, and sends an oversized project structure to the model in a reduced form. The same tokens now cover more questions. The session token counter now includes the entire cost of an answer. Previously it showed only the last step, so the numbers in it have grown.
+
+**Fresh reasoning models from OpenAI.**
+
+With a direct OpenAI connection, GPT-5.6, GPT-6 and newer models work in the AI chat and in the AI Agent cube together with tools — previously such a request ended with error 400. If the model rejects a request parameter, ZennoPoster retries the request itself, and provider errors are shown as readable text. In the English version, the AI chat is now fully translated.
+
+**The AI Agent cube log speaks your language.**
+
+The agent's progress is written to the log in the language of the request: ask in Russian and the steps in the log are in Russian too. The cube settings got a "Log Language" field where the language can be set explicitly. On simple models, individual steps may remain in English.
+
+![The AI Agent cube log in Russian](./assets/ZennoPoster_7.9.3.0_18.11.2026/ZennoPoster_7.9.3.0_18.11.2026_pic1.png)
+
+*1. The "Log Language" field in the AI Agent cube. 2. The agent's steps in the log in Russian.*
+
+### The AI agent over MCP now checks its own work
+
+An external AI agent (Claude Code, Cursor, or any other MCP client) can now run the assembled project step by step, look at the page and the browser's network requests, and figure out why a task in ZennoPoster failed.
+
+- **Step-by-step debugging in ProjectMaker.** The agent starts the project, runs it step by step or to the next breakpoint, and pauses. After each step it knows which cube the run is on and can read the project variables. Running requires a key with the execution right; a read-only key cannot do this.
+- **Browser screenshot over MCP.** MCP got a tool that screenshots a tab: the visible area or the whole page, scaled down to the needed size. The agent sees the page the same way you do. It works with both the ProjectMaker debug browser and a ZennoPoster task instance.
+- **Traffic monitor.** The agent sees the browser's network requests: a list filtered by URL, method, status, domain, and content type, plus the headers and body of a specific request. This is how you can find the site's API behind the page or understand why a request failed. Large responses are returned in chunks so they do not overflow the model's context.
+- **Task execution log in ZennoPoster.** A new `GET /api/v1/tasks/{id}/logs` operation and an MCP tool return the task log: steps, project messages, and the error text. It shows the agent at which step and why the task failed. The last 8 runs of each task are stored until ZennoPoster restarts.
+- **Stopping C# code.** Stopping a project via MCP and API now also interrupts C# code execution, without the confirmation dialog in ProjectMaker that the agent could not close.
+- **Task name.** A task in ZennoPoster can be named when added via API and renamed later: the `name` field in `POST /api/v1/tasks` and the `PUT /api/v1/tasks/{id}/name` operation. Handy when one project is run by several tasks.
+- **MCPB packages and the official MCP registry.** MCP servers have learned to work in stdio mode and are released as MCPB packages alongside the zip archives in the GitHub releases. The servers are published in the official MCP registry under the com.zennolab/* names.
+- **Unified setting names.** Sections in the MCP server settings are now named after the servers: NeuroBot became ProjectMaker, ZennoPosterApi became ZennoPoster. Old names are still read for now, with a warning written to the log.
+- **Stricter API key permissions.** A new key is issued read-only by default; other rights must be enabled explicitly. To run projects with their own C# code, subprojects, or plugins via the API, the key needs the `code:author` right. Plugins you trust can be marked on the Api-Keys page, and projects with them will run without this right. Dangerous operations can additionally require manual confirmation (Settings → Api-Keys → Confirmations, disabled by default), and their calls are written to the audit log.
+
+:::warning If you have already connected MCP to ZennoPoster
+The built-in MCP servers (ports 6107–6113) now accept connections only from the program itself. For Claude Code, Cursor, or another client, run your own copy of the server with your own API key on ports 6207–6210. How to do this is described in the [MCP connection guide](../../../Hello/MCP_Setup.mdx).
+:::
+
+- AI, API and MCP documentation: [Public API and MCP servers](../../../Hello/Public_API_and_MCP.mdx)
+- Operations reference and MCP server releases: [zennolab.github.io/zennoposter-mcp](https://zennolab.github.io/zennoposter-mcp/)
+- Connecting your own MCP server: [MCP server setup](../../../Hello/MCP_Setup.mdx)
+
+**Is the project slow? Record diagnostics for support.**
+
+In ZennoPoster, open Settings → Other, click "Record Diagnostics", reproduce the problem, and stop the recording. You get an archive with the logs from the recording period, load counters, and an execution timeline: where the time went — compilation, profile preparation, browser startup, individual cubes, and network requests. The archive is saved to `%APPDATA%\ZennoLab\Diagnostics`; you can inspect its contents, and it is not sent anywhere by itself. Send the archive to support: it shows exactly what your project is stuck on. You can also record a single task from its menu in ZennoPoster.
+
+![Recording diagnostics in ZennoPoster](./assets/ZennoPoster_7.9.3.0_18.11.2026/ZennoPoster_7.9.3.0_18.11.2026_pic2.png)
+
+*1. ZennoPoster: Settings → Other. 2. The "Record Diagnostics" button.*
+
+**New cube "Get ZennoBrowser Profile Info".**
+
+The "Get ZennoBrowser Profiles" cube returns a list of profiles, while the new cube returns the data of one specific profile into a variable as JSON: name, folder, workspace, and proxy. The profile is set by Id or picked from a list of folders and profiles.
+
+**In multithreading, you can see which cube each thread is on.**
+
+The instance context menu on the "Instances" tab got a "Copy Current Action ID" item. The ID and name of the cube that is currently running or waiting go to the clipboard, and for a nested project — the whole chain. This helps when the browser windows show the same picture and it is unclear which thread is where.
+
+**The proxy is visible right on the instance preview.**
+
+Under the preview on the "Instances" tab and in the hover tooltip you can see which proxy the browser is using. The proxy login and password are not shown; without a proxy the label reads "No proxy".
+
+![Current action ID and proxy on the instance preview](./assets/ZennoPoster_7.9.3.0_18.11.2026/ZennoPoster_7.9.3.0_18.11.2026_pic3.png)
+
+*1. The "Copy Current Action ID" item in the instance menu. 2. The proxy under the preview (the address is hidden on the screenshot).*
+
+**HTTP cubes send only your headers.**
+
+In the GET, POST, and "HTTP request" cubes, if "Custom settings" is selected in the "Headers" parameter, only the headers you typed are sent, with no additions from the profile. The Host header can also be set to your own. To send the profile's headers, select "Current profile". This change comes from a poll on the forum.
+
+![Custom headers in the HTTP cube](./assets/ZennoPoster_7.9.3.0_18.11.2026/ZennoPoster_7.9.3.0_18.11.2026_pic4.png)
+
+*The "Headers" parameter in the HTTP cube, "Custom settings" option.*
+
+**Pause the "Follow Cursor" mode with F9.**
+
+In ProjectMaker, the found element can be pinned with the F9 key so you can calmly switch to the "Element Tree" and "Element Properties" windows. Pressing F9 again resumes tracking. Especially useful for drop-down lists where "Inspect Element" does not fit.
+
+**The Action Builder is more compact:** the extra bottom padding is gone.
+
+**Shared code from a file refreshes with the "From Start" button.**
+
+If the shared code is loaded from a .cs file, after editing it in an external editor it is enough to press "From Start" or "Step by Step": the project runs the new code without reopening.
+
+**"Update Profile" accounts for the installed engine.**
+
+The "Update Profile" cube and the `project.Profile.Update()` method for Chrome profiles pick the User-Agent version by the installed browser engine, not by the freshest version from the fingerprint database. This way the User-Agent does not run ahead of the real browser.
+
+**Browser threads shut down faster.**
+
+Back in 7.9.2 browser threads got faster; now their shutdown is faster too: when a task stops, at the end of an iteration, and when the program closes, browser threads and processes close quicker. This applies to both the built-in Chromium and ZennoBrowser profiles.
+
+**Chromium browser updated to version 155.0.8059.81.**
+
+## Fixed
+
+**AI assistant and the AI Agent cube**
+
+- The agent sees the ZennoPoster C# method reference and writes code from it instead of guessing. Previously the reference came in empty.
+- The agent gets the IDs of the Good End and Bad End cubes and can link other cubes to them.
+- Cubes that the agent adds via MCP no longer overlap neighboring groups.
+
+**Browser and instances**
+
+- Navigation and click cubes in ProjectMaker no longer hang after the page fully loads.
+- The mouse wheel scrolls the page in the ProjectMaker browser window.
+- The built-in DevTools in ProjectMaker opens as a single window, scrolls with the mouse wheel, and "Copy outerHTML" and other Copy menu items copy to the clipboard.
+- Emoji input in Chromium works.
+- The Chromium instance window no longer leaves fullscreen mode when a new tab opens.
+- The Chromium browser no longer crashes when stepping through a project in ProjectMaker.
+- In the native window, closing one of two tabs no longer breaks snapping and window position.
+- In ZennoPoster, after switching tabs in the instance window the project works with the active tab, just like in ProjectMaker.
+- Under 100% CPU load the directory deletion cube no longer goes to the error branch after the instance stops.
+- Canvas emulation changes the fingerprint for any canvas read method, including getImageData.
+- Fixed font emulation via the --zl-fonts-dir launch parameter.
+- The Touch event in a mobile profile no longer repeats in a loop.
+
+**Profiles and ZennoBrowser**
+
+- Mobile device generation respects the configured iOS-to-Android ratio.
+- A mobile device fingerprint configuration in the project profile passes validation and an instance with it is created.
+- A proxy with a domain name instead of an IP is saved to the profile.
+- A ZennoBrowser profile created from a donor keeps Windows 11, the "Video and image loading" setting, and the "System" time zone.
+- In multithreading, ZennoBrowser instances stop correctly, the "Delete ZennoBrowser Profiles" cube removes all created profiles, and if a profile failed to start, the log shows the real reason and the profile Id.
+- On "From Start" with a different ZennoBrowser profile, cookies from the subproject tab ("Project in project") no longer overwrite the new profile's cookies.
+- In ZennoPoster, the second "Wait for User Actions" in a project shows the ZennoBrowser window.
+- If the connection to ZennoBrowser was temporarily lost, after it is restored ZennoPoster stops the browsers that could not be stopped earlier, and threads are not left busy.
+
+**ProjectMaker and UI**
+
+- ProjectMaker no longer fails to start if the Public API key file was written under a different ZennoLab account or is corrupted. The Api-Keys page shows the reason, and a new key list can be started.
+- A large project publishes with encryption without a compilation error.
+- A project without a browser, invoked from C# code, no longer crashes with an error.
+- Errors from file and text processing cubes are written to the ZennoPoster UI log.
+- A list that is re-bound to another file in a loop with the "Bind to file" cube no longer leaks memory.
+- With the "Draw element screenshot" option disabled, the screenshot is not drawn on the cube.
+- The "Regular Expression Builder" receives the source of the current page, not the previous one.
+- In the traffic monitor, POST requests show the request body as JSON and plain text on the "Parameters" tab.
+
+:::info Where to download?
+ZennoPoster 7.9.3.0 is already available in your [personal account](https://account.zennolab.com/personal-area-main/)!
+
+The update will also be offered when you start ProjectMaker.
+
+Thank you for being with us. Update and share your feedback.
+:::
