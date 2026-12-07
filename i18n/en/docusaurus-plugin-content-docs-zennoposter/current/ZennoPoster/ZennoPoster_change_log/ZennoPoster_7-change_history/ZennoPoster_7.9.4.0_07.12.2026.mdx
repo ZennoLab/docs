@@ -1,0 +1,176 @@
+---
+sidebar_position: 88
+title: "ZennoPoster 7.9.4.0 07.12.2026"
+description: ""
+date: "2026-12-07"
+converted: true
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+export const VideoSample = ({source}) => (
+  <video controls playsInline muted preload="auto" className='docsVideo'>
+    <source src={source} type="video/mp4" />
+  </video>
+);
+
+<DisclaimerNotice />
+
+_______________________________________________
+
+# ZennoPoster 7.9.4.0 (07.12.2026) — ZennoBrowser profiles with FP2, AI assistant skills, and profile updates without changing the fingerprint
+
+:::info
+ZennoPoster 7.9.4 is out!
+
+The headline: you can now explain once to the ProjectMaker AI assistant how you work. It takes your instructions into account in every new chat, and recurring tasks can be turned into skills and invoked with a command. Free ZP LLM now spends several times fewer tokens.
+
+The "Create ZennoBrowser Profiles" cube now creates profiles with version 2 fingerprints (FP2), and "Update Profile" can raise the browser version only, leaving the rest of the fingerprint untouched.
+
+Also in this release: headers in any order in HTTP cubes, a dedicated proxy for each AI provider, and fast navigation through project search results. Chromium has been updated to version 158, and more than 20 bugs have been fixed, many of them from your reports.
+:::
+
+## Added
+
+### Custom instructions and skills for the AI assistant
+
+The ProjectMaker [AI assistant](../../../Hello/AI_Complete_Guide.mdx) now has an "Instructions and Skills" panel. You can write down once how you usually build projects, and the assistant will take it into account in every new chat. Recurring tasks can be turned into skills and invoked with a command right in the chat.
+
+**Why it matters.** Previously you had to paste your own rules as the first message in every new chat. Now the assistant knows your style right away: how to name variables, which cubes to prefer, what to check before saving.
+
+- **My instructions.** Up to 8,000 characters. With the "Apply in every chat" checkbox it is added to every new conversation. There is no separate save button: the text is saved when you leave the field.
+- **Skills.** Each skill is stored in a separate .md file in the skills folder; the "Open folder" button opens it. The file name becomes the skill name, and a description can be given at the top of the file. A folder with a SKILL.md file, as in Claude Code, works too. A new skill appears disabled — enable it with its checkbox. "Refresh list" picks up new files without restarting ProjectMaker.
+- **Invocation with a command.** Type "/" and the skill name in the chat, for example `/parser build a project for this site`, or pick the skill from the suggestion that appears after "/". The skill applies to that message.
+- **The mode does not change.** Instructions and skills do not bypass mode restrictions: in "Assistant" mode the assistant still only answers and does not modify the project.
+- **They survive updates.** Instructions and skills are stored outside the program folder, in `%LOCALAPPDATA%\ZennoPoster\AIUser`.
+
+<VideoSample source={require("./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_video1.mp4").default}/>
+
+### The AI assistant spends fewer tokens
+
+- **Cached Free ZP LLM tokens count 5 times cheaper.** At every step the agent sends the model the instructions, tool descriptions, and dialog history again, and the provider serves this part from the cache. Previously we counted it as new tokens. Now the new tokens, the model's reply, and 0.2 of the cached tokens are counted. The daily limit of 5 million tokens and the purchased tokens are deducted by the counted tokens. In normal agent work about a quarter of the previous spend is counted, so the limit lasts about 4 times longer.
+- **The breakdown of the spend is visible.** For Free ZP LLM, the reply and session counters in the chat show counted tokens, and the ⓘ tooltip on a reply has the breakdown: new, cached, and reply tokens. For your own keys of other providers the counters work as before.
+- **The agent no longer runs in circles.** On simple requests the agent could repeat the same steps dozens of times (run a cube, read a variable, edit a cube), hit the step limit, and spend millions of tokens. In the scenario from the user's report this loop is gone.
+
+We keep looking for ways to make the token spend even more efficient.
+
+![Token breakdown in the AI chat](./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_pic1.png)
+
+*1. Tokens counted for the reply. 2. The ⓘ tooltip: new tokens, cached tokens, and reply tokens.*
+
+### A dedicated proxy for each AI provider
+
+In the AI settings every provider has a new "Proxy (optional)" field. The format is `protocol://login:password@host:port`; http, socks4, and socks5 are supported, and the login and password can be omitted. If the field is empty, requests go directly, as before.
+
+**Why it matters.** Not every AI provider is reachable directly from every country. Previously, AI requests required a VPN on the whole computer, and it affected project work as well. Now only the requests to the selected provider go through the proxy.
+
+- **Where it works.** The AI assistant chat, the [AI Agent](../../../ProjectMaker/Project-editor/Actions-in-ProjectMaker-Actions-Blocks/AI/AI_Agent.mdx) cube in both modes, and model list loading — in ProjectMaker and in ZennoPoster.
+- **Projects are unaffected.** Browsers and HTTP cubes work through their own proxies, as before.
+- **A separate proxy for every provider.** The field is available for OpenAI, Claude, DeepSeek, Gemini, Perplexity, OpenRouter, and custom services. Free ZP LLM does not have a proxy yet.
+
+![A dedicated proxy for an AI provider in the AI settings](./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_pic2.png)
+
+*The "Proxy (optional)" field in an AI service card.*
+
+**AI agent edits are undone with a single Ctrl+Z.**
+
+The changes the agent made in one reply are undone with a single Ctrl+Z, and Ctrl+Y brings them back. Manual edits and agent edits share one undo queue. The agent also stopped deleting cubes it was not asked to: when asked to add a snippet it adds cubes nearby and touches nothing else, and when asked to delete everything it asks first.
+
+### Version 2 fingerprints (FP2) in the "Create ZennoBrowser Profiles" cube
+
+ZennoBrowser has version 2 fingerprints (Beta). Such profiles could already be launched from ZennoPoster, but not created: the "Create ZennoBrowser Profiles" cube only produced FP1 profiles, and even an FP2 donor gave FP1 profiles. Now the fingerprint version can be selected right in the cube.
+
+**Why it matters.** FP2 profiles can be created from a project in batches, with the required OS and parameters, just like FP1.
+
+- **New fields on the "General Settings" tab.** "Fingerprint version" (Version 1 or Version 2 (Beta)), "OS" (Auto, Windows 10, Windows 11), and "Image and video loading". OS and image loading work for both fingerprint versions.
+- **FP2 parameters on the "Advanced Settings" tab.** With FP2 selected, the tab shows only this version's parameters: screen, CPU, memory, GPU, locale, languages, time zone, noise, WebRTC, media, and arguments. If ZennoBrowser does not allow a manually set value for the created profile (for example, a screen resolution or a GPU that is not in the list for this profile), the parameter stays "Auto" and a warning is written to the log.
+- **An FP2 donor.** In "Use profile data" mode an FP2 donor produces FP2 profiles with its own parameters. An FP1 donor works as before.
+- **Old projects are unchanged.** Cubes built before 7.9.4 still create FP1 profiles.
+- **A recent ZennoBrowser is required.** If the installed ZennoBrowser version does not support FP2, the cube stops with the error "ZennoBrowser does not support version 2 fingerprints, update ZennoBrowser", and no profiles are created.
+
+![Version 2 fingerprints in the "Create ZennoBrowser Profiles" cube](./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_pic3.png)
+
+*1. "Fingerprint version": Version 1 or Version 2 (Beta). 2. "OS" and "Image and video loading".*
+
+**"Time zone: Based on IP" in "Create ZennoBrowser Profiles".**
+
+The "Time zone" setting has a new "Based on IP" mode, as in ZennoBrowser itself. Now you can set the language and geolocation manually and take the time zone from the proxy IP. Previously only "System" — the time zone of your computer — and manual selection were available in this case.
+
+### "Update Profile": browser version only, without changing the fingerprint
+
+In the "Update Profile" cube (the "Update" operation) there is a new "Update browser version only" checkbox. With it, the cube raises the browser version in the User-Agent and Client Hints headers to the version of the installed engine, and leaves everything else as it was: OS, screen, GPU, phone model, languages, the rest of the fingerprint parameters, and cookies.
+
+**Why it matters.** Previously, updating a profile generated a new fingerprint: the Windows version, screen, and GPU changed, and for mobile profiles even the phone model and manufacturer. Meanwhile the cookies and history stayed old, and the profile stopped matching its history on websites. The improvement is based on the reports in the ["Updating the current browser version in Chromium"](https://zenno.club/discussion/threads/obnovlenie-tekuschei-versii-brauzera-v-chromium.133076/) thread.
+
+- **The previous mode remains.** Without the checkbox the cube works as before: the fingerprint is regenerated and cookies are kept. The checkbox is off by default.
+- **The same from code.** `project.Profile.Update(true)` updates the browser version only; `project.Profile.Update()` and `Update(false)` do a full update.
+- **The version follows the installed engine.** In 7.9.4 it is Chromium 158. If the profile is already on this version, it is not changed.
+
+!["Update Profile": browser version only](./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_pic4.png)
+
+*The "Update browser version only" checkbox in the "Update" operation of the "Update Profile" cube.*
+
+### HTTP cubes: headers in any order
+
+In the new GET, POST, and "HTTP request" cubes, headers in the "Request headers" field can be written in any order; User-Agent as the first line is no longer required. For example, the first line can be `Authorization: Bearer …`, and it goes out as a separate header rather than as the User-Agent value. If User-Agent is not specified, neither ZennoPoster nor the request transport adds its own: the header goes out empty.
+
+- **Old projects work as before.** Saved cubes send the same headers as in 7.9.3, on all HTTP request transports.
+- **An old cube switches to the new mode after editing the headers.** This happens only if the "Request headers" field itself is changed. Editing other fields, such as the timeout, does not change the mode.
+- **AI, API, and MCP.** Cubes created by the AI assistant or an external agent via Public API and MCP work in the new mode right away. The old mode can be enabled through the API with the `HeadersAnyOrder=false` parameter.
+
+![HTTP cubes: headers in any order](./assets/ZennoPoster_7.9.4.0_07.12.2026/ZennoPoster_7.9.4.0_07.12.2026_pic5.png)
+
+*1. The first line can be any header, for example Authorization. 2. Headers can be listed in any order; User-Agent is not required.*
+
+**Project search results can be navigated from the keyboard.**
+
+After clicking a found line, the focus stays in the results list. The Up and Down arrows move to the neighboring match and immediately show the cube on the diagram, including in another open project. PgUp and PgDn scroll by pages, Home and End go to the start and end of the list, and the mouse wheel scrolls as many lines as set in the Windows settings.
+
+**The Chromium browser has been updated to version 158.0.8127.90.**
+
+## Fixed
+
+**AI assistant and the AI Agent cube**
+
+- A one-off failure on the AI provider's side (errors 500, 502, 503, 429) no longer breaks the reply: the AI assistant and the AI Agent cube retry the request themselves. If the failure persists, the error is shown after several attempts.
+- When the "Iteration limit" is hit, the AI Agent cube reports exactly that and suggests increasing the "Iteration limit", not the token limit. The variable receives the reason and what the model managed to write.
+- When both the free and the purchased tokens are gone, the chat no longer sends a message into the void: the input field says when new tokens arrive, the send button is inactive, and the typed text is not cleared. The window over the conversation no longer opens.
+
+**Public API and MCP**
+
+- Saving a project via the API to an already existing file returns error 409 right away, instead of opening the "Replace?" window in ProjectMaker and waiting for it to be closed.
+- The MCP tool move_actions_to_group with the afterActionId parameter places the cube right after the specified one, not at the end of the group. The diagram in ProjectMaker shows the same order in which the cubes execute.
+- The MCP tool get_project_structure no longer silently returns an empty cube list on a large project. The tool description and the hint in the response state the full graph limit of 40,000 characters and the FullStructureMaxChars setting that raises or removes it (a value of 0 means no limit).
+
+**HTTP requests and cookies**
+
+- A ZennoPoster thread no longer hangs forever on an HTTP request when the HTTP request service process stops responding. ZennoPoster replaces such a process and the thread continues. "Abort" stops the task immediately; "Stop" waits for the cube timeout. Previously only a ZennoPoster restart helped.
+- With the "Tls client" transport, all cookies set by the site end up in the CookieContainer, not just the first one.
+
+**Browser and emulation**
+
+- "Mouse emulation" with a double click produces a real double click (the dblclick event) on the page, not two single clicks.
+- "Page view imitation" scrolls the page along with the mouse movements. Previously the page barely scrolled.
+- A ZennoBrowser browser launched from ProjectMaker or ZennoPoster no longer closes when the site shows a notification.
+- With an external native browser, restarting the browser during recording no longer adds "Clear cookies" cubes and a navigation to about:blank to the project.
+
+**Profiles and ZennoBrowser**
+
+- "Update Profile" no longer fails with the error "Could not find a matching profile" when the Screen and Screen Maximize emulations are enabled.
+- When several threads create profiles with the "Create ZennoBrowser Profiles" cube using proxies from a list at the same time, a single proxy is no longer assigned to several profiles beyond the set limit, and "Delete ZennoBrowser Profiles" with the "Delete linked proxies" checkbox deletes the proxies as well.
+- The "Launch ZennoBrowser instance" cube no longer silently ignores the "Open the browser window at the profile resolution" checkbox for FP2 profiles: for FP2 such launching is not supported yet, and the cube writes a warning to the log.
+
+**ProjectMaker and the interface**
+
+- In an unsaved project, the "Write to file", "List operations → Save to file", and "Table operations → Save to file" cubes with a relative path now fail with the error "The project is not bound to a file: save the project or specify a full file path". Previously the file was silently written to the program folder. With a full path, writing works as before.
+- After toggling the "Browser" button back and forth, the "Browser", "Log", and "Traffic" panels stay in place.
+- The traffic monitor shows a compressed (gzip) POST body as readable text in the "Request data" field.
+- Project search no longer shows a spurious "Comment" line for cubes from "Recording".
+- The "(?)" help for the "Arguments" field in the project settings opens the correct documentation section instead of a 404 page.
+
+:::info Where to download?
+ZennoPoster 7.9.4.0 is available in the [personal account](https://account.zennolab.com/personal-area-main/)!
+
+The update will also be offered when ProjectMaker starts.
+
+Thank you for being with us. Update and share your impressions.
+:::
