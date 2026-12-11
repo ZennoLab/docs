@@ -10,12 +10,15 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 
 ## Description  
-This tab has various options for configuring a real Android device. They're also suitable if you're working with a Bluestacks emulator.
+This tab has various options for configuring a real Android device. They're also suitable if you're working with a Bluestacks emulator. Starting from ZennoDroid 2.6.4.0 they are split into two tabs:
+- [**General**](#the-general-tab) - the device, image capture, text recognition, taps, character input delays, animation and mock locations.
+- [**Advanced**](#the-advanced-tab) - the method of traffic proxying, the character input method and the settings for devices with root access.
 
-![for Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic2.png)
+![The General tab of the Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic2.png)
 :::info An asterisk `*` next to a setting means it only works on rooted devices
 :::
 _______________________________________________     
+## The General tab  
 ### Use default device  
 This setting lets you pick the device that will be used by default in Project Maker, as long as you haven't chosen another device. When selected, this device will be ignored by ZennoDroid when randomly picking from the available list.
 
@@ -84,19 +87,23 @@ _______________________________________________
 ### Delay before and after entering characters  
 Just like the previous setting, this one is used in [**Keyboard emulation**](../Android/pro-lite/Keyboard) and [**Set value**](../Android/pro-lite/SetValue) actions to set up delays.
 _______________________________________________ 
+### Disable animation 
+This option lets you turn off all system animations. We recommend checking this box since smooth transitions really slow the device down.
+_______________________________________________
+### Enable mock locations  
+This option is used for setting a custom device location with the [**Set Geo-location**](../Android/Enterprise/Utilities_Ent#set-geo-location) action.
+_______________________________________________ 
+## The Advanced tab  
+![The Advanced tab of the Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic5.png)
+
 ### The method of traffic proxying  
 ZennoDroid lets you pick how to proxy traffic for the [**Set proxy**](../Android/Enterprise/setting#how-to-set-up-a-proxy) action. By default, it uses Proxifier.
-
-![Traffic proxying](./assets/Settings_for_Android/Settings_for_Android_pic4.png)
 - **Proxifier** — the traffic is routed to the computer and proxied there.
 - **Use ProxyBridge** (starting from 2.6.3.0) — the phone's traffic goes through the computer too, but there it is intercepted at the packet level instead of by Proxifier: SOCKS5 and HTTP proxies, and UDP goes through the proxy or is blocked when the proxy doesn't carry it. The checkbox turns off Proxifier, Redsocks and Clash. Administrator rights are required, and ProjectMaker and ZennoDroid already run with them.
 - **Redsocks** — a transparent redirector of TCP/UDP connections into a proxy, on the device itself.
 - **Clash** — rule-based proxying that wraps the whole of the UDP traffic.
 
 Every method is described in detail in [**Traffic Proxying (Enterprise)**](./Proxy_Traffic_Ent).
-_______________________________________________ 
-### Disable animation 
-This option lets you turn off all system animations. We recommend checking this box since smooth transitions really slow the device down.
 _______________________________________________ 
 ### Character input method  
 Lets you pick the best way to emulate text input:
@@ -109,9 +116,6 @@ Lets you pick the best way to emulate text input:
 :::
 
 Every method is described in detail in [**Input Methods**](./InputMethods).
-_______________________________________________
-### Enable mock locations  
-This option is used for setting a custom device location with the [**Set Geo-location**](../Android/Enterprise/Utilities_Ent#set-geo-location) action.
 _______________________________________________
 ### Settings for devices with root access
 These settings are needed for the [**Save/Restore app data**](../Android/Enterprise/App#save-applications-data) actions. We don't recommend changing them unless necessary.
