@@ -124,7 +124,7 @@ project.SendInfoToLog(json); // {"ip":"203.0.113.7","source":"https://api.ipify.
 :::
 
 - **`string GetExternalIpInBrowser()`**  
-    The same as [`GetExternalIp`](#getexternalip), but the request is sent from Chrome (`com.android.chrome`) on the device.
+    The same as [`GetExternalIp`](#getexternalip), but the request is sent from Chrome (`com.android.chrome`) on the device. Starting from ZennoDroid 2.6.4.0, on a device without Chrome the request is sent from the built-in Chromium browser (`com.android.chromium`), as on MuMu Player.
     
     **Returns:**  
     JSON of the same shape as `GetExternalIp` returns.
@@ -140,7 +140,7 @@ project.SendInfoToLog(json); // {"ip":"203.0.113.7","source":"https://api.ipify.
     The same in the given browser and through the given services.
     
     **Parameters:**
-    - `packageName` — the browser's package name, e.g. `com.android.chrome`. Chrome when empty;
+    - `packageName` — the browser's package name, e.g. `com.android.chrome`. Chrome when empty, and the built-in Chromium on a device without Chrome;
     - `addresses` — IP-check services, as for `GetExternalIp`.
 
 #### Example  
@@ -181,7 +181,7 @@ var projectProxy = proxy.GetProxy(); // Get project proxy
     Sets a proxy without extra parameters - the proxying method comes from the ZennoDroid settings.
     
     **Parameters:**
-    - `proxy` — proxy value (format: `protocol://login:pass@IP:port` or `protocol://IP:port`).
+    - `proxy` — proxy value (format: `protocol://login:pass@IP:port` or `protocol://IP:port`). Starting from ZennoDroid 2.6.4.0, a proxy link will do as well: `ss://`, `vmess://`, `vless://`, `trojan://`, `hysteria2://`, `wireguard://` or an AmneziaVPN key `vpn://`.
 
 - **`void SetProxy(string proxy, IDroidProxySettings settings)`**  
     Sets a proxy with connection parameters.

@@ -99,6 +99,29 @@ _______________________________________________
 
 This action gets cookies from apps with web content, returned in JSON format.
 You can then use the [**JSON and XML Processing**](../../Data/JSON_XML) action to read these data.
+
+Starting from ZennoDroid 2.6.4.0, the cookies it gets can be filtered:
+- *Domains.* Comma-separated domains; a domain also covers its subdomains. An empty field means any domain.
+- *Names.* Exact cookie names, comma-separated. An empty field means any name.
+- *Persistent only*, *Secure only*, *HttpOnly only.* Take only persistent cookies (no session ones), only cookies with the Secure flag or only those with the HttpOnly flag.
+_______________________________________________
+
+### Import cookies to the app
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Writes cookies to the storage of an app with web content: Chrome or another app's WebView.
+- *Cookies (JSON).* An array of cookies in the form [**Get cookies from the app**](#get-cookies-from-the-app) returns it, usually a variable macro.
+- *Clear the storage before the import.* Delete all the app's cookies first. Without the checkbox the cookies are added to the ones already there, and matching ones are updated.
+
+The action puts a JSON report into the variable. The app is closed for the import. Root is required, and the app must have been launched at least once.
+_______________________________________________
+
+### Delete the app's cookies
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Deletes cookies from the app's storage. Which cookies to delete is set by the same fields as in [**Get cookies from the app**](#get-cookies-from-the-app): *Domains*, *Names*, *Persistent only*, *Secure only* and *HttpOnly only*. With all of them empty, every cookie of the app is deleted.
+
+The action puts a JSON report into the variable. The app is closed for the deletion. Root is required.
 _______________________________________________
 
 ### Get notifications

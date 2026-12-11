@@ -16,6 +16,19 @@ With this class, you can customize spoofing layers beyond basic device filtering
 ## Properties
 
 
+### AccessibilityVisible
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+- **`bool? AccessibilityVisible { get; set; }`**  
+    Shows apps the real state of the accessibility services.
+    
+    **Description:**  
+    By default, while the device model is spoofed, apps see the accessibility services as turned off and do not notice the automation. Some apps then keep their elements out of the element tree: in that case set `true`.
+
+---
+
 ### AddCanvasNoise
 
 - **`bool? AddCanvasNoise { get; set; }`**  
@@ -64,6 +77,7 @@ options.AddCanvasNoise = true; // Add canvas noise
 options.AddGpu = true; // Add fake GPU
 options.AddWebView = true; // Enable WebView JavaScript access
 options.AddWiFiEmulation = true; // Emulate WiFi
+options.AccessibilityVisible = true; // Show apps the real state of the accessibility services
 
 var json = instance.DroidInstance.Settings.GenerateRandomLSPosedSettings(filter, options); // Generate random data for LSPosed spoofing based on the filter and options
 instance.DroidInstance.Settings.SetLSPosedSettings(json); // Apply the spoofed data

@@ -63,6 +63,31 @@ settings.ResetGsfId(); // Reset the GSF ID
 
 ---
 
+### SetAirplaneMode
+
+:::info **Available starting from ZennoDroid 2.6.4.0, on phones only (ZennoDroid Enterprise).**
+:::
+
+- **`void SetAirplaneMode(bool enabled)`**  
+    Turns airplane mode on (`true`) or off (`false`). Airplane mode switches off cellular, Wi-Fi and Bluetooth, and turning it off brings back what was on before it. The method returns as soon as the system shows the new state and does not wait for the network to connect: after turning airplane mode off, pause before checking the IP.
+    
+    The proxy and the internet through the computer keep working in airplane mode: they go over USB. If the phone is connected over Wi-Fi, turning airplane mode on fails with an error, because it would cut the connection to the phone. Requires root.
+
+- **`bool GetAirplaneMode()`**  
+    Returns `true` if airplane mode is on.
+
+#### Example  
+```csharp
+var settings = instance.DroidInstance.Settings;
+
+settings.SetAirplaneMode(true); // Turn airplane mode on
+Thread.Sleep(5000);
+settings.SetAirplaneMode(false); // Turn airplane mode off
+var isOn = settings.GetAirplaneMode(); // false
+```
+
+---
+
 ### SetBaseband
 
 - **`void SetBaseband(string version)`**  

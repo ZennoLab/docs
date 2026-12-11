@@ -85,7 +85,7 @@ The button shows the proxy set on the device, or **Without proxy**. Clicking it 
 
 ![The Set proxy window](./assets/DeviceWindow/DeviceWindow_pic7.png)
 
-- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`.
+- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`. Starting from ZennoDroid 2.6.4.0, you can also paste a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard [**proxy link**](../../Settings/Proxy_Traffic_Ent#proxy-links) here.
 - **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Proxy_Traffic_Ent)), **Proxifier**, **ProxyBridge**, **Redsocks** or **Clash**. ProxyBridge is available starting from ZennoDroid 2.6.3.0, and it has no "Use the computer's Internet connection" checkbox: the phone's traffic always goes through the computer.
 - **Use the computer's Internet connection** — route the phone's traffic through the computer ([**more**](../../Settings/Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet)). The checkbox is there for Redsocks and Clash only.
 
@@ -260,7 +260,7 @@ The **Install...** button opens a list of two items, **Install Busybox** and **I
 ![The LSPosed module settings window](./assets/DeviceWindow/DeviceWindow_pic23.png)
 </details>
 
-- **Module** — the module name, that is its package name, for example `com.zennolab.zennodroid`.
+- **Module** — the module name, that is its package name, for example `com.zennolab.zennodroid`. Starting from ZennoDroid 2.6.4.0, the Zenno modules are always in the list, even if they are not on the phone: the line under the field tells whether the module is installed and whether it is on, and **Apply** installs a module that is missing.
 - **Enable the module** — turn the module on or off.
 - The list of apps — check the apps to enable the module for. At the top are the apps already chosen and the app open on the screen. The **Launchable apps only** checkbox leaves only the apps that can be opened.
 - The buttons in an app's row — copy its ID or name, open or close the app, and clear its data.
@@ -297,7 +297,15 @@ _______________________________________________
 - **Unlock the screen** — wakes the device and puts the lock screen away. A PIN, password or pattern on it is entered by hand.
 - **Enable adb over Wi-Fi** — Wi-Fi debugging stays on after a reboot too. Root is required. Switching it on restarts adb on the device, and the connection drops for a moment.
 - **Disable adb over Wi-Fi** — Wi-Fi debugging stays off after a reboot too. Root and a USB connection are required. Switching it off also drops the connection for a moment.
+- **Turn on airplane mode** and **Turn off airplane mode** — starting from ZennoDroid 2.6.4.0: [**more**](#airplane-mode).
 - **Change system language...** — changes the phone's language without a reboot: [**more**](#system-language).
+
+#### Airplane mode.
+**Turn on airplane mode** switches off cellular, Wi-Fi and Bluetooth, and **Turn off airplane mode** brings back cellular and whatever was on before airplane mode. The network doesn't connect at once: wait a few seconds before checking the IP.
+
+The proxy and the internet through the computer keep working in airplane mode: they go over USB. That is why airplane mode turns on only while the phone is connected over USB — it would cut a Wi-Fi connection. Root is required.
+
+While recording, the items add the [**Device Settings → Airplane mode**](../../Android/Enterprise/setting#airplane-mode) action to the project.
 
 #### System language.
 ![The Change system language window](./assets/DeviceWindow/DeviceWindow_pic42.png)
@@ -380,6 +388,18 @@ _______________________________________________
 The **Run command...** item opens a window for adb shell commands. The device's answer appears in the **Command output** field, and the commands you run are kept in the **Command history**. Clicking a command in the history puts it into the field, double-clicking runs it at once, and the **Remove from history** button removes the ones you don't need.
 - **With superuser privileges** — run the command as root.
 - **Do not check the connection** — don't check the connection to the device before running the command.
+
+Starting from ZennoDroid 2.6.4.0, the command can contain project macros, for example `{-Variable.packageName-}`: they are replaced with their values before the command runs, and the command is recorded in the project as typed, with the macros.
+_______________________________________________
+### Run script.
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+The **Run script...** item opens a window for a multi-line adb shell script. Unlike **Run command...**, the whole script runs in a single shell: variables, `cd`, functions, loops and conditions carry over from line to line.
+- **Script for adb shell** — the script text. The **Open file...** button loads it from a `.sh` file. Project macros in the text are replaced with their values.
+- **With superuser privileges** — run the script as root.
+- **Timeout, s** — how many seconds the script may run. If the time runs out, the script is stopped on the device together with all the processes it started.
+
+The output of the script appears in the **Script output** field, with the **Exit code** next to it. While recording, the item adds the [**Utils → ADB Shell script**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) action to the project.
 _______________________________________________
 ### Drag and drop.
 You can drag files onto the device window straight from Explorer. If all the files are apps (`.apk`, `.apks`, `.apkm`, `.xapk`), the [**APK installation**](#installing-an-apk) window opens, otherwise the window for [**sending files**](#files) to the device.
@@ -398,15 +418,17 @@ _______________________________________________
 | **Restore from a backup...** | [**Actions with Application**](../../Android/Enterprise/App#restore-applications-data) → Restore application's data |
 | **Get APK...** | [**Actions with Application**](../../Android/Enterprise/App#get-apk-of-the-application) → Get APK of the application |
 | **Send file...**, **Get file...** | [**Working with Files**](../../Android/Enterprise/Files) → Push file or Pull file |
-| **Clear device profile** | [**C# Code**](../../project-editor/custom-code/С): `instance.DroidInstance.Settings.ClearLSPosedSettings();` |
+| **Clear device profile** | [**Device Settings**](../../Android/Enterprise/setting#reset-device-spoofing) → Reset device spoofing |
 | **Take a screenshot** | [**Image Processing**](../../Data/Images): the screenshot is saved to the chosen file |
 | **Zoom in**, **Zoom out** | [**Utils**](../../Android/Enterprise/Utilities_Ent#scaling) → Scaling |
 | **Start**, **Restart** | [**Actions with Device**](../../Android/Enterprise/action#how-to-start-or-restart-a-device) → Run/restart device |
 | **Stop** | [**Actions with Device**](../../Android/Enterprise/action#how-to-stop-a-device) → Stop device |
-| **Reboot** | [**C# Code**](../../project-editor/custom-code/С): `instance.DroidInstance.Action.Reboot();` |
-| **Check the IP address** | [**C# Code**](../../project-editor/custom-code/С): `return instance.DroidInstance.Proxy.GetExternalIp();`, the answer goes to the `ExternalIp` variable |
-| **Check the IP address in Chrome** | [**C# Code**](../../project-editor/custom-code/С): `return instance.DroidInstance.Proxy.GetExternalIpInBrowser();`, the answer goes to the `ExternalIp` variable |
+| **Reboot** | [**Device Settings**](../../Android/Enterprise/setting#reboot-phone) → Reboot phone |
+| **Turn on airplane mode**, **Turn off airplane mode** | [**Device Settings**](../../Android/Enterprise/setting#airplane-mode) → Airplane mode |
+| **Check the IP address** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From the device*), the answer goes to the `ExternalIp` variable |
+| **Check the IP address in Chrome** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From Chrome*), the answer goes to the `ExternalIp` variable |
 | **Run command...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#console-command-adb-shell) → Console Command (ADB Shell), the answer goes to the `AdbResult` variable |
+| **Run script...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) → ADB Shell script, the output goes to the `ScriptOutput` variable, the exit code to `ScriptExitCode` |
 | **Module settings...** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
 | **Generate device...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#generate-a-device) → Generate a device, the result goes to the `GeneratedDevice` variable |
 | **Change system language...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#system-language-selection) → System language selection |

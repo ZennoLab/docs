@@ -154,6 +154,54 @@ A utility for running a Frida script. On the first launch, all required files wi
 - *App name*. The app you want to inject the script into.
 - *Script*. The script's contents. Macros are supported.
 _______________________________________________
+### ADB Shell script
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Runs a multi-line script in a single shell on the device. Unlike [**Console command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, `cd`, functions, loops and conditions carry over from line to line.
+#### Available options:
+- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are.
+- *Run as Root*. Run the script as root.
+- *Running timeout (seconds)*. How long the script may run. If the time runs out, the script is stopped on the device together with all the processes it started, and the action ends with an error.
+- *Output to the variable*. Everything the script printed.
+- *Exit code to the variable*. The script's exit code. A non-zero exit code is not treated as an error.
+
+In code, the [**ShellScript**](../../API/Input#shellscript) method does the same.
+_______________________________________________
+### Fake camera
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Apps get frames of a picture or a video from the camera as if the camera had shot them. The substitution covers the whole machine: every app on it sees the replaced camera.
+
+:::warning **On LDPlayer, turn on *Virtual camera from a file* first.**
+The switch is in the [**Android settings**](../../Settings/Settings_for_Android#virtual-camera-from-a-file), and the device picks it up at its next boot. MEmu and MuMu need nothing turned on.
+:::
+#### Available options:
+- *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. For a QR code or document scanner a picture is the better choice. An empty field gives the real camera back.
+- *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
+- *First frame of the video only*. Show the first frame of the video as a still picture instead of the video.
+
+In code, the [**SetVideoForFakeCamera**](../../API/App#on-emulators-zennodroid-pro) method does the same.
+_______________________________________________
+### Get external IP
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Finds out the external IP address the device goes online with and puts a JSON with the address into the variable.
+#### Available options:
+- *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic. If Chrome is not installed, the request is sent from the built-in Chromium browser, as on MuMu Player.
+- *IP check services*. Addresses of the services to ask for the address. An empty field means the default services.
+
+In code, the [**GetExternalIp**](../../API/Proxy#getexternalip) and [**GetExternalIpInBrowser**](../../API/Proxy#getexternalipinbrowser) methods do the same.
+_______________________________________________
+### Reset GSF ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Resets the device's Google Services Framework ID: Google issues a new one a few seconds later. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
+_______________________________________________
+### Reset App Set ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Resets the App Set ID of the app in the *Application name* field - the ID Google Play services give the app. Google Play services and the app itself are closed during the reset. Apps by one developer can share an App Set ID, and resetting it for one resets it for all of them. Requires root and Google Play services. See the [**ResetAppSetId**](../../API/App#resetappsetid) method for details.
+_______________________________________________
 ## Useful links
 - [**Frida Server**](../../Tools/Frida).
 - [**X/JSON Path Tester**](../../Tools/JSON_Tester).

@@ -367,6 +367,44 @@ driver.ScrollToElementByUiAutomator("new UiSelector().text(\"Display\")", countS
 
 ---
 
+### ScrollToElementByXPath
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`IAndroidElementAPI ScrollToElementByXPath(string xpath, int maxSwipes)`**  
+    Листает экран вниз, пока не появится элемент по выражению XPath, как в [`FindElementByXPath`](#findelementbyxpath), и возвращает его. Каждый свайп длится 600 мс, после него экран читается заново через 1000 мс.
+    
+    **Параметры:**
+    - `xpath` — выражение XPath;
+    - `maxSwipes` — наибольшее число свайпов.
+    
+    **Возвращает:**  
+    Найденный элемент или `null`, если он не появился за `maxSwipes` свайпов или свайп больше не меняет экран, потому что список кончился.
+
+- **`IAndroidElementAPI ScrollToElementByXPath(string xpath, int maxSwipes, ScrollDirection direction, int swipeDuration, int pause)`**  
+    То же самое в заданную сторону, с заданной скоростью и паузой.
+    
+    **Параметры:**
+    - `direction` — куда листать: `ScrollDirection.Down` открывает то, что ниже экрана, а также `Up`, `Right` и `Left`;
+    - `swipeDuration` — длительность одного свайпа (мс): чем она меньше, тем быстрее и дальше листается экран;
+    - `pause` — пауза после каждого свайпа перед тем, как экран читается заново (мс).
+
+#### Пример.  
+```csharp
+var driver = instance.DroidInstance.AppiumDriver;
+
+var element = driver.ScrollToElementByXPath("//*[@text='Настройки']", 10); // Листать вниз, пока не появится пункт
+if (element == null)
+    throw new Exception("Пункт не найден");
+element.Click();
+
+// Листать вправо короткими свайпами с паузой 500 мс
+var card = driver.ScrollToElementByXPath("//*[@content-desc='Card 5']", 8, ScrollDirection.Right, 300, 500);
+```
+
+---
+
 ### UpdateSettings
 
 - **`void UpdateSettings(string key, object value)`**  

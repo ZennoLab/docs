@@ -53,5 +53,26 @@ Clash is an advanced proxy client that routes traffic based on customizable rule
 
 It easily and fully proxies all UDP traffic—in contrast to redsocks, you don't have to configure proxying for each IP separately. This means when you use a proxy that supports UDP, even your IP address through WebRTC shows as the proxy address.
 _______________________________________________
+## Proxy links
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Besides HTTP and SOCKS5 proxies, you can set a proxy from a link that a service or a VPN app gives you:
+
+| Protocol | What to paste |
+| --- | --- |
+| Shadowsocks | an `ss://...` link |
+| VMess | a `vmess://...` link |
+| VLESS | a `vless://...` link |
+| Trojan | a `trojan://...` link |
+| Hysteria2 | a `hysteria2://...` or `hy2://...` link |
+| WireGuard | a `wireguard://...` link or the text of a WireGuard config |
+| AmneziaWG | an AmneziaVPN `vpn://...` key or the text of an AmneziaWG config |
+
+The link is pasted whole wherever a regular proxy goes: into the **Proxy address** field of the [**Set proxy**](../pm/Interface/DeviceWindowEmulator#proxy) window, into the [**Proxy setup**](../Android/pro-lite/setting#how-to-set-up-a-proxy) action or into the [**SetProxy**](../API/Proxy#setproxy) method.
+
+Such proxies work with the ProxyBridge and Proxifier methods. With Redsocks and Clash, setting the proxy fails with an error that names the methods that will do.
+
+From AmneziaVPN, a connection key with the AmneziaWG or WireGuard protocol will do: the **Share** button creates it. An Amnezia subscription key (Premium or Free) and a full-access key to the server hold no connection settings. For the XRay protocol, export a `vless://` link from AmneziaVPN.
+_______________________________________________
 ## Useful links
 - [**Android Settings. Setting up a proxy.**](../Android/pro-lite/setting#how-to-set-up-a-proxy)

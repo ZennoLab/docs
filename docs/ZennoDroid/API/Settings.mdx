@@ -63,6 +63,31 @@ settings.ResetGsfId(); // Сбросить GSF ID
 
 ---
 
+### SetAirplaneMode
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0, только на телефонах (ZennoDroid Enterprise).**
+:::
+
+- **`void SetAirplaneMode(bool enabled)`**  
+    Включает (`true`) или выключает (`false`) авиарежим, который отключает сотовую связь, Wi-Fi и Bluetooth. Выключение возвращает то, что было включено до авиарежима. Метод возвращается, как только система покажет новое состояние, и не ждёт, пока подключится сеть: после выключения авиарежима сделайте паузу, прежде чем проверять IP.
+    
+    Прокси и интернет через компьютер в авиарежиме продолжают работать: они идут по USB. Если телефон подключён по Wi-Fi, включение авиарежима завершается ошибкой, потому что оборвало бы связь с ним. Нужен root.
+
+- **`bool GetAirplaneMode()`**  
+    Возвращает `true`, если авиарежим включён.
+
+#### Пример.  
+```csharp
+var settings = instance.DroidInstance.Settings;
+
+settings.SetAirplaneMode(true); // Включить авиарежим
+Thread.Sleep(5000);
+settings.SetAirplaneMode(false); // Выключить авиарежим
+var isOn = settings.GetAirplaneMode(); // false
+```
+
+---
+
 ### SetBaseband
 
 - **`void SetBaseband(string version)`**  

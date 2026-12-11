@@ -434,6 +434,47 @@ input.Shell(adb, 1000, true); // Reboot with wait and connection check
 
 ---
 
+### ShellScript
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+- **`ShellScriptResult ShellScript(string script, bool asRoot, int timeout)`**  
+    Runs a multi-line script in a single `sh` shell on the device. Unlike [`Shell`](#shell), which runs one command, variables, `cd`, functions, loops and conditions carry over from line to line.
+    
+    **Parameters:**
+    - `script` — script text. Windows line breaks are replaced with Unix line breaks;
+    - `asRoot` — run with superuser rights, as [`RootShell`](#rootshell) does;
+    - `timeout` — maximum running time (ms), `0` means 60 seconds. If the time runs out, the script is stopped on the device together with all the processes it started, and the method fails with an error.
+    
+    **Returns:**  
+    `ShellScriptResult`: `Output` holds everything the script printed, `ExitCode` holds its exit code. A non-zero exit code is not treated as an error.
+
+- **`ShellScriptResult ShellScriptFromFile(string path, bool asRoot, int timeout)`**  
+    The same for a script from a file on the computer. The file is read as UTF-8.
+    
+    **Parameters:**
+    - `path` — path to the script file on the computer;
+    - `asRoot` and `timeout` — as in `ShellScript`.
+
+#### Example  
+```csharp
+var input = instance.DroidInstance.Input;
+
+var script = @"cd /sdcard/Download
+for f in *.jpg; do
+  echo $f
+done";
+var result = input.ShellScript(script, false, 0); // List of the pictures in the Downloads folder
+project.Variables["files"].Value = result.Output;
+
+var fromFile = input.ShellScriptFromFile(@"C:\scripts\prepare.sh", true, 120000); // A script from a file, as root, for 2 minutes at most
+if (fromFile.ExitCode != 0)
+    throw new Exception(fromFile.Output);
+```
+
+---
+
 ### Swipe
 
 - **`void Swipe(int x1, int y1, int x2, int y2)`**  

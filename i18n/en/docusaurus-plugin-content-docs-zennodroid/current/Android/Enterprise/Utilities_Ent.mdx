@@ -163,6 +163,55 @@ A utility to run a Frida script. On first launch, all necessary files will be in
 :::danger You'll need root access to use this action.
 :::
 _______________________________________________
+### ADB Shell script
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Runs a multi-line script in a single shell on the device. Unlike [**Console Command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, `cd`, functions, loops and conditions carry over from line to line.
+#### Available parameters:
+- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are.
+- *Run as Root*. Run the script as root.
+- *Running timeout (seconds)*. How long the script may run. If the time runs out, the script is stopped on the device together with all the processes it started, and the action ends with an error.
+- *Output to the variable*. Everything the script printed.
+- *Exit code to the variable*. The script's exit code. A non-zero exit code is not treated as an error.
+
+In code, the [**ShellScript**](../../API/Input#shellscript) method does the same.
+_______________________________________________
+### Fake camera
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+The app gets frames of a picture or a video from the camera as if they came from the phone's camera. The camera is replaced by the **ZennoVCam** module: enable it for the app with the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action, with `com.zennolab.zennovcam` as the module name.
+#### "Basic settings" tab
+- *Application name*. The app whose camera is replaced.
+- *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. A picture, such as a QR code, or a video will do. An empty field gives the real camera back.
+- *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
+- *With sound*. Play the audio track of the video.
+- *Let the app save photos*. Let a camera app save a shot. For scanners and KYC apps leave it off: otherwise they get the real camera image.
+- *The module's camera instead of the device's one*. Needed when the cameras are listed but deliver no frames.
+#### "Framing" tab
+*Keep* leaves the framing as it is, *Reset* returns it to the default, and *Set* opens the *Anchor X (0-1)*, *Anchor Y (0-1)*, *Zoom (0.1-10)*, *Rotate* and *Whole video* fields. What they mean is described for the [**SetFakeCameraFraming**](../../API/App#setfakecameraframing) method.
+
+In code, the [**SetVideoForFakeCamera**](../../API/App#setvideoforfakecamera) method does the same.
+_______________________________________________
+### Get external IP
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Finds out the external IP address the device goes online with and puts a JSON with the address into the variable.
+#### Available parameters:
+- *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic.
+- *IP check services*. Addresses of the services to ask for the address. An empty field means the default services.
+
+In code, the [**GetExternalIp**](../../API/Proxy#getexternalip) and [**GetExternalIpInBrowser**](../../API/Proxy#getexternalipinbrowser) methods do the same.
+_______________________________________________
+### Reset GSF ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Resets the phone's real Google Services Framework ID: Google issues a new one a few seconds later. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
+_______________________________________________
+### Reset App Set ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Resets the App Set ID of the app in the *Application name* field - the ID Google Play services give the app. Google Play services and the app itself are closed during the reset. Apps by one developer can share an App Set ID, and resetting it for one resets it for all of them. Requires root and Google Play services. See the [**ResetAppSetId**](../../API/App#resetappsetid) method for details.
+_______________________________________________
 ## Useful Links
 - [**Frida server**](../../Tools/Frida)
 - [**X/JSON Path tester**](../../Tools/JSON_Tester)
