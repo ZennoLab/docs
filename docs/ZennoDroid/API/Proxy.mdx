@@ -164,7 +164,7 @@ var json = proxy.GetExternalIpInBrowser("com.android.chrome", "https://api.ipify
     Возвращает прокси, заданный в проекте.
     
     **Возвращает:**  
-    Строку с текущим значением прокси.
+    Строку с текущим значением прокси. Для ссылки на узел - саму ссылку, а для конфига WireGuard - собранную из него ссылку `wireguard://`.
 
 #### Пример.  
 ```csharp
@@ -181,7 +181,7 @@ var projectProxy = proxy.GetProxy(); // Получить прокси проек
     Устанавливает прокси без дополнительных параметров - способ проксирования берётся из настроек ZennoDroid.
     
     **Параметры:**
-    - `proxy` — значение прокси (формат: `protocol://login:pass@IP:port` или `protocol://IP:port`). Начиная с версии ZennoDroid 2.6.4.0 - и ссылка прокси: `ss://`, `vmess://`, `vless://`, `trojan://`, `hysteria2://`, `wireguard://` или ключ AmneziaVPN `vpn://`.
+    - `proxy` — значение прокси (формат: `protocol://login:pass@IP:port` или `protocol://IP:port`) или ссылка на узел.
 
 - **`void SetProxy(string proxy, IDroidProxySettings settings)`**  
     Устанавливает прокси с параметрами подключения.
@@ -189,6 +189,10 @@ var projectProxy = proxy.GetProxy(); // Получить прокси проек
     **Параметры:**
     - `proxy` — значение прокси (формат: `protocol://login:pass@IP:port`);
     - `settings` — параметры прокси (например: `new DroidProxySettings.ClashViaPC()`).
+
+:::info **Ссылки на узлы - начиная с версии ZennoDroid 2.6.4.0.**
+Вместо прокси можно передать ссылку на узел Shadowsocks, VMess, VLESS, Trojan, Hysteria2 или WireGuard, ключ AmneziaVPN `vpn://` или конфиг WireGuard и AmneziaWG целиком. Ссылку принимают способы Clash и ClashViaPC на телефоне, ProxyBridge и Proxifier. Если ссылка не разбирается или способ её не поддерживает, метод завершается исключением с причиной, а прокси устройства не меняется. Подробнее - в статье [**Прокси-ссылки**](../Settings/Proxy_Links).
+:::
 
 #### Пример.  
 ```csharp
@@ -198,6 +202,13 @@ var proxy = instance.DroidInstance.Proxy;
 var settings = new DroidProxySettings.ClashViaPC();
 settings.DnsServers = "1.1.1.1";
 instance.DroidInstance.Proxy.SetProxy("socks5://login:pass@100.20.30.40:8080", settings);
+```  
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// Узел VLESS через Clash на телефоне, к серверу узла - через интернет-подключение компьютера
+proxy.SetProxy("vless://<uuid>@vpn.example.com:443?security=reality&sni=www.microsoft.com&pbk=<ключ>&sid=<id>&flow=xtls-rprx-vision&type=tcp#node",
+    new DroidProxySettings.ClashViaPC());
 ```
 
 _______________________________________________

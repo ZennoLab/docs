@@ -258,6 +258,8 @@ Proxy format:
 - **Without authorization**: `protocol://ip:port`  
 Possible values for **protocol**: ***http***, ***socks4*** or ***socks5***. If not specified, ***http*** is used by default.  
 
+Starting from version 2.6.4.0 you can also give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node (`ss://`, `vmess://`, `vless://`, `trojan://`, `hysteria2://`, `wireguard://`), an AmneziaVPN `vpn://` key, or a whole WireGuard or AmneziaWG config. The Clash, ProxyBridge and Proxifier methods accept such a link - see [**Proxy Links**](../../Settings/Proxy_Links) for details.
+
 ### [Proxifier](https://proxifier.com/).  
 A powerful and flexible app that lets you route internet traffic through a proxy server. It allows apps that don't support proxies to work with them.  
 
@@ -274,7 +276,7 @@ If you make the last part of your address zero, for example, `192.168.20.0`, a r
 :::
 An alternative to Proxifier. The phone's traffic goes through the computer's internet connection and is proxied there as well, but it is intercepted at the packet level, so UDP doesn't get past the proxy either: through a SOCKS5 proxy with UDP support it goes through the proxy, and through the others it is blocked. The phone doesn't need root; while it works, the phone shows a VPN icon.
 
-***http*** and ***socks5*** proxies are supported, with or without authorization. A ***socks4*** proxy is set up only through Proxifier.
+***http*** and ***socks5*** proxies are supported, with or without authorization, and starting from version 2.6.4.0 [**node links**](../../Settings/Proxy_Links) as well. A ***socks4*** proxy is set up only through Proxifier.
 
 The **DNS addresses** and **Local IP** fields are the same as for [Proxifier](#proxifier). ProxyBridge has no "Use the computer's Internet connection" checkbox: the traffic always goes through the computer. Changing the proxy restarts the tunnel, and the phone's open connections drop.
 
@@ -378,13 +380,6 @@ ___________________________________________
 Deletes the whole ZennoDroid module profile on the phone, and apps see the real values again. What gets reset is what [**Generate a device**](#generate-a-device) and the actions of this page stored in the module profile have set: identifiers, model, mobile operator, Wi-Fi MAC address, Bluetooth, Media DRM ID, GSF ID, serial number, GPU, performance, WebView access and Wi-Fi emulation, as well as the network name from [**WiFi Settings**](./Utilities_Ent#wifi-settings). The system language, time zone, date and time are settings of the system itself and stay.  
 
 The **Clear device profile** item in the actions menu of the [**device window**](../../pm/Interface/DeviceWindow) and the [**ClearLSPosedSettings**](../../API/Settings#clearlsposedsettings) method do the same.  
-___________________________________________  
-## Reboot phone
-:::info **Available starting from ZennoDroid 2.6.4.0.**
-:::
-Closes all ZennoDroid connections to the phone, as **Stop device** does, reboots the phone and waits for as many seconds as the *Pause after the action, seconds* field says (30 by default). The action doesn't wait for the phone to boot and doesn't start it: put [**Run/restart device**](./action#how-to-start-or-restart-a-device) after it - that action waits until the phone has booted.  
-
-A phone connected over Wi-Fi comes back only if adb over Wi-Fi survives the reboot. In code, the `Action.Reboot()` method does the same.  
 ___________________________________________  
 ## Airplane mode
 :::info **Available starting from ZennoDroid 2.6.4.0.**

@@ -60,6 +60,18 @@ Use this action to wipe all user data.
 
 If you check ***Clear only cache***, only the cache will be deleted, leaving everything else intact.
 _______________________________________________
+### Reset App Set ID.
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Resets the App Set ID of an app, the ID Google Play services give the app. The old value is dropped, and the app gets a new one the next time it asks. Google Play services and the app itself are closed for this.
+
+Apps of one developer installed from Google Play can share an App Set ID: resetting it for one of them resets it for all.
+
+In code the same is done by the [**ResetAppSetId**](../../API/App#resetappsetid) method.
+
+:::danger **Root mode and Google Play services are required for this action.**
+:::
+_______________________________________________
 <Link id="сохранить-данные-приложения" />
 
 ### Saving of application's data.  

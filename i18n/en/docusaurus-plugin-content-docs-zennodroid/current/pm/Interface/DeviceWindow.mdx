@@ -85,7 +85,7 @@ The button shows the proxy set on the device, or **Without proxy**. Clicking it 
 
 ![The Set proxy window](./assets/DeviceWindow/DeviceWindow_pic7.png)
 
-- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`. Starting from ZennoDroid 2.6.4.0, you can also paste a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard [**proxy link**](../../Settings/Proxy_Traffic_Ent#proxy-links) here.
+- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)). The field has three lines, and Enter in it works as **OK**. If the link can't be read or the chosen proxy type doesn't support it, the window stays open and an error icon with the reason shows by the field.
 - **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Proxy_Traffic_Ent)), **Proxifier**, **ProxyBridge**, **Redsocks** or **Clash**. ProxyBridge is available starting from ZennoDroid 2.6.3.0, and it has no "Use the computer's Internet connection" checkbox: the phone's traffic always goes through the computer.
 - **Use the computer's Internet connection** — route the phone's traffic through the computer ([**more**](../../Settings/Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet)). The checkbox is there for Redsocks and Clash only.
 
@@ -423,7 +423,7 @@ _______________________________________________
 | **Zoom in**, **Zoom out** | [**Utils**](../../Android/Enterprise/Utilities_Ent#scaling) → Scaling |
 | **Start**, **Restart** | [**Actions with Device**](../../Android/Enterprise/action#how-to-start-or-restart-a-device) → Run/restart device |
 | **Stop** | [**Actions with Device**](../../Android/Enterprise/action#how-to-stop-a-device) → Stop device |
-| **Reboot** | [**Device Settings**](../../Android/Enterprise/setting#reboot-phone) → Reboot phone |
+| **Reboot** | [**Actions with Device**](../../Android/Enterprise/action#how-to-reboot-a-phone) → Reboot phone |
 | **Turn on airplane mode**, **Turn off airplane mode** | [**Device Settings**](../../Android/Enterprise/setting#airplane-mode) → Airplane mode |
 | **Check the IP address** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From the device*), the answer goes to the `ExternalIp` variable |
 | **Check the IP address in Chrome** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From Chrome*), the answer goes to the `ExternalIp` variable |

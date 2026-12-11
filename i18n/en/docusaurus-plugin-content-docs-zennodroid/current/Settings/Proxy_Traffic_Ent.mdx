@@ -14,6 +14,8 @@ ZennoDroid lets you choose how to proxy traffic when running the [**Set Proxy**]
 
 You can set up your preferences under the [**Android Settings**](../Android/Enterprise/setting#how-to-set-up-a-proxy) tab. By default, **Proxifier** is used.
 
+Starting from version 2.6.4.0 you can give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node instead of a proxy. The Clash, ProxyBridge and Proxifier methods accept it - see [**Proxy Links**](./Proxy_Links) for details.
+
 ![Description](./assets/Proxy_Traffic/Proxy_Traffic_pic2.png)
 _______________________________________________
 ### [Proxifier](https://proxifier.com/)
@@ -32,7 +34,7 @@ __________________________________________
 :::
 An alternative to Proxifier. The phone's traffic is tunneled into a VPN with Gnirehtet and passed to the PC as well, but there it is intercepted at the packet level. So UDP doesn't get past the proxy either: through a SOCKS5 proxy with UDP support it goes through the proxy, and through the others it is blocked.
 
-HTTP and SOCKS5 proxies are supported, with or without authorization. SOCKS4 is set up only through Proxifier. The phone doesn't need root.
+HTTP and SOCKS5 proxies are supported, with or without authorization, and starting from version 2.6.4.0 [**node links**](./Proxy_Links) as well. SOCKS4 is set up only through Proxifier. The phone doesn't need root.
 
 The ZennoDroid installer puts everything needed in place: no separate program or Windows service is required. ProxyBridge needs administrator rights, and ProjectMaker and ZennoDroid already run with them. Changing the proxy restarts the tunnel, and the phone's open connections drop.
 __________________________________________
@@ -72,26 +74,5 @@ With Proxifier and ProxyBridge the phone's traffic always goes through the compu
 Starting from ZennoDroid 2.6.3.0, the phone's IPv6 traffic goes through the computer as well. By default it is proxied too: if the proxy can't reach an IPv6 address, the connection is refused in about 3 seconds and the app falls back to IPv4. IPv6 doesn't leave the tunnel with the phone's real address. Other behavior is set from C# with the [`Ipv6Mode`](../API/DroidProxySettings#droidipv6mode) property.
 
 With Proxifier and ProxyBridge the phone's DNS requests go over TCP through the proxy to the servers from the **DNS addresses** field, and Private DNS on the phone is turned off for that time and comes back once the proxy is removed. If the proxy doesn't let TCP connections through to the DNS server's port 53, DNS goes over UDP: through a SOCKS5 proxy with UDP support it goes through the proxy, and otherwise from the computer's address, past the proxy.
-_______________________________________________
-## Proxy links
-:::info **Available starting from ZennoDroid 2.6.4.0.**
-:::
-Besides HTTP and SOCKS5 proxies, you can set a proxy from a link that a service or a VPN app gives you:
-
-| Protocol | What to paste |
-| --- | --- |
-| Shadowsocks | an `ss://...` link |
-| VMess | a `vmess://...` link |
-| VLESS | a `vless://...` link |
-| Trojan | a `trojan://...` link |
-| Hysteria2 | a `hysteria2://...` or `hy2://...` link |
-| WireGuard | a `wireguard://...` link or the text of a WireGuard config |
-| AmneziaWG | an AmneziaVPN `vpn://...` key or the text of an AmneziaWG config |
-
-The link is pasted whole wherever a regular proxy goes: into the **Proxy address** field of the [**Set proxy**](../pm/Interface/DeviceWindow#proxy) window, into the [**Proxy setup**](../Android/Enterprise/setting#how-to-set-up-a-proxy) action or into the [**SetProxy**](../API/Proxy#setproxy) method.
-
-Such proxies work with the Clash (including through the computer's internet connection), ProxyBridge and Proxifier methods. With Redsocks, setting the proxy fails with an error that names the methods that will do.
-
-From AmneziaVPN, a connection key with the AmneziaWG or WireGuard protocol will do: the **Share** button creates it. An Amnezia subscription key (Premium or Free) and a full-access key to the server hold no connection settings. For the XRay protocol, export a `vless://` link from AmneziaVPN.
 _______________________________________________
 - [**How to Install Clash (Box for Root).**](../Android/Enterprise/Clash)

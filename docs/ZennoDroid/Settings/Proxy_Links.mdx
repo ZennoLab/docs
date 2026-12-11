@@ -1,0 +1,88 @@
+---
+sidebar_position: 11.5
+sidebar_label: Прокси-ссылки
+title: Прокси-ссылки | Документация ZennoDroid | ZennoLab
+description: Прокси-ссылки - раздел официальной документации ZennoDroid от ZennoLab. Узлы Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard и AmneziaWG на телефонах и эмуляторах
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Прокси-ссылки: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard
+<DisclaimerNotice />
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+## Описание.
+Вместо прокси HTTP или SOCKS можно указать ссылку на узел - такую, какую выдают VPN-сервисы и панели серверов, - или конфиг WireGuard целиком. Трафик устройства пойдёт через этот узел.
+
+Ссылку принимают:
+- экшен **Установка прокси** - на [телефонах](../Android/Enterprise/setting#как-поставить-прокси) и [эмуляторах](../Android/pro-lite/setting#как-поставить-прокси);
+- окно **Установить прокси** в окне устройства - [телефона](../pm/Interface/DeviceWindow) и [эмулятора](../pm/Interface/DeviceWindowEmulator);
+- метод [**SetProxy**](../API/Proxy#setproxy) в коде C#.
+_______________________________________________
+## Какие ссылки подходят.
+
+| Протокол | Что указать |
+| --- | --- |
+| Shadowsocks | ссылку `ss://` в формате SIP002 или в старом, целиком в base64; плагины `obfs-local` (simple-obfs) и `v2ray-plugin` |
+| VMess | ссылку `vmess://` в формате v2rayN (JSON в base64) или Xray |
+| VLESS | ссылку `vless://` с TLS или REALITY, в том числе с `flow=xtls-rprx-vision`; транспорт TCP (raw), HTTP, HTTP/2, WebSocket, HTTPUpgrade, gRPC или XHTTP |
+| Trojan | ссылку `trojan://` с TLS или REALITY; транспорт TCP, WebSocket, HTTPUpgrade или gRPC |
+| Hysteria2 | ссылку `hysteria2://` или `hy2://`, в том числе с обфускацией `salamander` и сменой портов (port hopping) |
+| WireGuard | ссылку `wireguard://` или `wg://` либо конфиг целиком, с разделами `[Interface]` и `[Peer]` |
+| AmneziaWG | конфиг целиком, с параметрами `Jc`, `Jmin`, `Jmax`, `S1`-`S4`, `H1`-`H4`, `I1`-`I5` и другими |
+| AmneziaVPN | ключ подключения `vpn://` с протоколом AmneziaWG или WireGuard |
+
+- Нужна ссылка на один узел. Адрес подписки со списком узлов не подходит: возьмите в клиенте VPN ссылку нужного узла.
+- Если в ссылке VMess, VLESS или Trojan с TLS не задан отпечаток TLS (`fp`), ZennoDroid подключается к узлу с отпечатком Chrome.
+- Ключ AmneziaVPN подходит только тот, что создан на своём сервере Amnezia кнопкой «Поделиться». Ключи подписки Premium и Free и ключ полного доступа к серверу настроек подключения не содержат. Для протокола XRay выгрузите из AmneziaVPN ссылку `vless://`.
+
+Если ссылка не разбирается, установка прокси завершается ошибкой, в которой названы схема ссылки и параметр, например: «В ссылке прокси vless:// нет обязательного параметра pbk». Прокси на устройстве при этом не меняется.
+_______________________________________________
+## Способы проксирования.
+
+| Способ | Телефон | Эмулятор |
+| --- | --- | --- |
+| Clash, в том числе с интернет-подключением компьютера (ClashViaPC) | да, нужен root | нет |
+| ProxyBridge | да | да |
+| Proxifier | да | да |
+| Redsocks | нет | нет |
+
+Если выбранный способ ссылку не поддерживает, установка прокси завершается ошибкой с подсказкой, например: «На эмуляторе способ прокси Clash не поддерживает VLESS. Выберите ProxyBridge или Proxifier». Прокси на устройстве остаётся прежним.
+
+- **Clash.** Узел работает в Clash на самом телефоне. Если включена галочка «Использовать интернет-подключение компьютера», к серверу узла телефон подключается через компьютер.
+- **ProxyBridge и Proxifier.** Подключение к узлу держит компьютер: ProxyBridge или Proxifier направляют туда трафик устройства, а с компьютера он идёт на сервер узла. Root на телефоне для этого не нужен.
+_______________________________________________
+## UDP и DNS.
+- **Clash.** UDP приложений, в том числе QUIC и WebRTC, идёт через узел, если сервер узла его пропускает. DNS - как задано в настройках [**Clash**](../Android/Enterprise/setting#clash).
+- **ProxyBridge.** UDP устройства идёт через узел. DNS эмулятора - тоже через узел. Если сервер узла недоступен, ни соединения, ни DNS, ни UDP мимо него не уходят.
+- **Proxifier.** Через узел идёт TCP, а UDP - так же, как с обычным прокси через Proxifier. Чтобы через узел шёл и UDP, выбирайте ProxyBridge.
+
+С ProxyBridge и Proxifier DNS телефона идёт через узел к серверам из поля **Адреса DNS**, как с обычным прокси через [**интернет-подключение компьютера**](./Proxy_Traffic_Ent#использовать-интернет-подключение-компьютера-gnirehtet).
+_______________________________________________
+## Запись трафика.
+В окне [**Трафик**](../pm/Interface/Traffic_Window#расшифровка-содержимого) запросы телефона расшифровываются и под ссылкой - с ProxyBridge, Proxifier и Clash. С Clash на время записи трафик телефона идёт к серверу узла с компьютера, а не с телефона. Сайты по-прежнему видят адрес узла.
+_______________________________________________
+## Пример для C#.
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// Узел VLESS через Clash на телефоне, к серверу узла - через интернет-подключение компьютера
+proxy.SetProxy("vless://<uuid>@vpn.example.com:443?security=reality&sni=www.microsoft.com&fp=chrome&pbk=<ключ>&sid=<id>&flow=xtls-rprx-vision&type=tcp#node",
+    new DroidProxySettings.ClashViaPC());
+```
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// Конфиг WireGuard или AmneziaWG из файла - через ProxyBridge, на телефоне или эмуляторе
+var config = System.IO.File.ReadAllText(@"C:\VPN\wg0.conf");
+proxy.SetProxy(config, new DroidProxySettings.ProxyBridge());
+
+// Что стоит на устройстве: ссылка, а для конфига - собранная из него ссылка wireguard://
+var current = proxy.GetProxy();
+```
+_______________________________________________
+## Полезные ссылки.
+- [**Проксирование трафика (Enterprise)**](./Proxy_Traffic_Ent).
+- [**Проксирование трафика**](./Proxy_Traffic).
+- [**Proxy API**](../API/Proxy).

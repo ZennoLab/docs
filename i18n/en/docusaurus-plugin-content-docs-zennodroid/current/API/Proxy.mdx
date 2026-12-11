@@ -164,7 +164,7 @@ var json = proxy.GetExternalIpInBrowser("com.android.chrome", "https://api.ipify
     Returns the proxy set in the project.
     
     **Returns:**  
-    A string with the current proxy value.
+    A string with the current proxy value. For a node link - the link itself, and for a WireGuard config - the `wireguard://` link made from it.
 
 #### Example  
 ```csharp
@@ -181,7 +181,7 @@ var projectProxy = proxy.GetProxy(); // Get project proxy
     Sets a proxy without extra parameters - the proxying method comes from the ZennoDroid settings.
     
     **Parameters:**
-    - `proxy` — proxy value (format: `protocol://login:pass@IP:port` or `protocol://IP:port`). Starting from ZennoDroid 2.6.4.0, a proxy link will do as well: `ss://`, `vmess://`, `vless://`, `trojan://`, `hysteria2://`, `wireguard://` or an AmneziaVPN key `vpn://`.
+    - `proxy` — proxy value (format: `protocol://login:pass@IP:port` or `protocol://IP:port`) or a node link.
 
 - **`void SetProxy(string proxy, IDroidProxySettings settings)`**  
     Sets a proxy with connection parameters.
@@ -189,6 +189,10 @@ var projectProxy = proxy.GetProxy(); // Get project proxy
     **Parameters:**
     - `proxy` — proxy value (format: `protocol://login:pass@IP:port`);
     - `settings` — proxy parameters (e.g. `new DroidProxySettings.ClashViaPC()`).
+
+:::info **Node links - starting from ZennoDroid 2.6.4.0.**
+Instead of a proxy you can pass a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node, an AmneziaVPN `vpn://` key, or a whole WireGuard or AmneziaWG config. The Clash and ClashViaPC methods on a phone, ProxyBridge and Proxifier accept a link. If the link can't be read or the method doesn't support it, the call ends with an exception that gives the reason, and the device's proxy doesn't change. See [**Proxy Links**](../Settings/Proxy_Links) for details.
+:::
 
 #### Example  
 ```csharp
@@ -198,6 +202,13 @@ var proxy = instance.DroidInstance.Proxy;
 var settings = new DroidProxySettings.ClashViaPC();
 settings.DnsServers = "1.1.1.1";
 instance.DroidInstance.Proxy.SetProxy("socks5://login:pass@100.20.30.40:8080", settings);
+```  
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// A VLESS node through Clash on the phone, to the node's server through the computer's internet connection
+proxy.SetProxy("vless://<uuid>@vpn.example.com:443?security=reality&sni=www.microsoft.com&pbk=<key>&sid=<id>&flow=xtls-rprx-vision&type=tcp#node",
+    new DroidProxySettings.ClashViaPC());
 ```
 
 _______________________________________________

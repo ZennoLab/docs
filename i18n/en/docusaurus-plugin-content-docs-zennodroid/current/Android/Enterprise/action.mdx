@@ -50,6 +50,22 @@ This action stops a running device.
 
 ![Stop](../assets/action/action_pic9.png)   
 _______________________________________________
+## How to reboot a phone?  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+The *Reboot phone* action closes every ZennoDroid connection to the phone, as *Stop* does, and reboots it.  
+
+#### Available settings:  
+- ***Pause after the action, seconds***. How long to wait after the reboot command, so that the next action does not reach for the phone while it shuts down. 30 seconds by default.  
+
+The action does not wait for the phone to boot and does not start it: the phone is stopped afterwards. Put [*Run/restart device*](#how-to-start-or-restart-a-device) next: it waits until the phone boots, within the [**Timeout waiting for device loading**](../../Settings/Settings_for_Enterprise#timeout-waiting-for-device-loading).  
+
+:::warning **A phone connected over Wi-Fi comes back after a reboot only if adb over Wi-Fi stays on.**
+For example, after *Enable adb over Wi-Fi* in the [**device window**](../../pm/Interface/DeviceWindow). Otherwise connect the phone over USB.
+:::
+
+In code the same is done by the [**Reboot**](../../API/Action#reboot) method.  
+_______________________________________________
 ## How to rename a device?  
 Lets you change the name of the current device.  
 

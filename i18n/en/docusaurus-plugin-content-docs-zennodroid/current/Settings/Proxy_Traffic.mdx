@@ -14,6 +14,8 @@ ZennoDroid lets you choose how you want to proxy traffic when running the [**Set
 
 You set this up on the [**Android Settings**](../Android/pro-lite/setting#how-to-set-up-a-proxy) tab. By default, **Proxifier** is used.
 
+Starting from version 2.6.4.0 you can give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node instead of a proxy. On an emulator the ProxyBridge and Proxifier methods accept it - see [**Proxy Links**](./Proxy_Links) for details.
+
 ![Description](./assets/Proxy_Traffic/Proxy_Traffic_pic1.png)
 
 **If you enable both options at once,** traffic proxying will automatically switch based on the device image:
@@ -36,7 +38,7 @@ _______________________________________________
 :::
 An alternative to Proxifier: the emulator is proxied by the PID of its process in Windows as well, but its traffic is intercepted at the packet level. So UDP doesn't get past the proxy either: through a SOCKS5 proxy with UDP support it goes through the proxy, and through the others it is blocked. Behind a proxy without UDP the emulator's DNS requests go through the proxy over TCP. Works on MEmu, LDPlayer 9 and 14, and MuMu.
 
-HTTP and SOCKS5 proxies are supported, with or without authorization. SOCKS4 is set up only through Proxifier.
+HTTP and SOCKS5 proxies are supported, with or without authorization, and starting from version 2.6.4.0 [**node links**](./Proxy_Links) as well. SOCKS4 is set up only through Proxifier.
 
 The ZennoDroid installer puts everything needed in place: no separate program or Windows service is required. ProxyBridge needs administrator rights, and ProjectMaker and ZennoDroid already run with them.
 _______________________________________________
@@ -52,27 +54,6 @@ _______________________________________________
 Clash is an advanced proxy client that routes traffic based on customizable rules. It uses a powerful rule-based approach to decide which server your traffic should go through, depending on how you set it up.
 
 It easily and fully proxies all UDP traffic—in contrast to redsocks, you don't have to configure proxying for each IP separately. This means when you use a proxy that supports UDP, even your IP address through WebRTC shows as the proxy address.
-_______________________________________________
-## Proxy links
-:::info **Available starting from ZennoDroid 2.6.4.0.**
-:::
-Besides HTTP and SOCKS5 proxies, you can set a proxy from a link that a service or a VPN app gives you:
-
-| Protocol | What to paste |
-| --- | --- |
-| Shadowsocks | an `ss://...` link |
-| VMess | a `vmess://...` link |
-| VLESS | a `vless://...` link |
-| Trojan | a `trojan://...` link |
-| Hysteria2 | a `hysteria2://...` or `hy2://...` link |
-| WireGuard | a `wireguard://...` link or the text of a WireGuard config |
-| AmneziaWG | an AmneziaVPN `vpn://...` key or the text of an AmneziaWG config |
-
-The link is pasted whole wherever a regular proxy goes: into the **Proxy address** field of the [**Set proxy**](../pm/Interface/DeviceWindowEmulator#proxy) window, into the [**Proxy setup**](../Android/pro-lite/setting#how-to-set-up-a-proxy) action or into the [**SetProxy**](../API/Proxy#setproxy) method.
-
-Such proxies work with the ProxyBridge and Proxifier methods. With Redsocks and Clash, setting the proxy fails with an error that names the methods that will do.
-
-From AmneziaVPN, a connection key with the AmneziaWG or WireGuard protocol will do: the **Share** button creates it. An Amnezia subscription key (Premium or Free) and a full-access key to the server hold no connection settings. For the XRay protocol, export a `vless://` link from AmneziaVPN.
 _______________________________________________
 ## Useful links
 - [**Android Settings. Setting up a proxy.**](../Android/pro-lite/setting#how-to-set-up-a-proxy)

@@ -52,6 +52,8 @@ App requests other than Chrome's are encrypted. ZennoDroid decrypts them on the 
 
 Without a proxy and without the connection through the computer there is no content: traffic can only be decrypted on its way through the computer or Clash. The phone's external IP doesn't change during the recording: the traffic still leaves through the proxy. The apps' fingerprint doesn't change either.
 
+Starting from ZennoDroid 2.6.4.0 the content is decrypted under a [**link to a node**](../../Settings/Proxy_Links#traffic-recording) of Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard too, with the same methods. With Clash the phone's traffic goes to the node's server from the computer for the time of the recording.
+
 Some requests, those of Google Play services for one, aren't decrypted even then: only their connections show in the window.
 
 Decryption starts a few seconds after the window opens: what the phone sent before stays without content. If you change the proxy or stop the device during the recording, decryption stops: close the Traffic window and open it again.

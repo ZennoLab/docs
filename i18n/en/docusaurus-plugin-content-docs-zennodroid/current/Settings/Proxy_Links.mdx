@@ -1,0 +1,88 @@
+---
+sidebar_position: 11.5
+sidebar_label: Proxy Links
+title: Proxy Links | ZennoDroid Documentation | ZennoLab
+description: Proxy Links - section of the official ZennoDroid documentation by ZennoLab. Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard and AmneziaWG nodes on phones and emulators
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Proxy Links: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard
+<DisclaimerNotice />
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+## Description
+Instead of an HTTP or SOCKS proxy you can give a link to a node, as VPN services and server panels hand it out, or a whole WireGuard config. The device's traffic then goes through that node.
+
+A link is accepted by:
+- the **Set Proxy** action - on [phones](../Android/Enterprise/setting#how-to-set-up-a-proxy) and [emulators](../Android/pro-lite/setting#how-to-set-up-a-proxy);
+- the **Set proxy** window of the device window - of a [phone](../pm/Interface/DeviceWindow) and of an [emulator](../pm/Interface/DeviceWindowEmulator);
+- the [**SetProxy**](../API/Proxy#setproxy) method in C# code.
+_______________________________________________
+## Which links fit
+
+| Protocol | What to give |
+| --- | --- |
+| Shadowsocks | an `ss://` link in the SIP002 format or in the old one, all in base64; the `obfs-local` (simple-obfs) and `v2ray-plugin` plugins |
+| VMess | a `vmess://` link in the v2rayN format (JSON in base64) or in the Xray one |
+| VLESS | a `vless://` link with TLS or REALITY, `flow=xtls-rprx-vision` included; the TCP (raw), HTTP, HTTP/2, WebSocket, HTTPUpgrade, gRPC or XHTTP transport |
+| Trojan | a `trojan://` link with TLS or REALITY; the TCP, WebSocket, HTTPUpgrade or gRPC transport |
+| Hysteria2 | a `hysteria2://` or `hy2://` link, with `salamander` obfuscation and port hopping too |
+| WireGuard | a `wireguard://` or `wg://` link, or the whole config with its `[Interface]` and `[Peer]` sections |
+| AmneziaWG | the whole config, with `Jc`, `Jmin`, `Jmax`, `S1`-`S4`, `H1`-`H4`, `I1`-`I5` and its other parameters |
+| AmneziaVPN | a `vpn://` connection key with the AmneziaWG or WireGuard protocol |
+
+- A link has to name one node. A subscription address with a list of nodes doesn't fit: take the link of the node you need from a VPN client.
+- If a VMess, VLESS or Trojan link with TLS sets no TLS fingerprint (`fp`), ZennoDroid connects to the node with the Chrome fingerprint.
+- Of AmneziaVPN keys, only the one made on your own Amnezia server with the Share button fits. Premium and Free subscription keys and the full access key to a server carry no connection settings. For the XRay protocol, export a `vless://` link from AmneziaVPN.
+
+If a link can't be read, setting the proxy fails with an error that names the link's scheme and the parameter, for example: "The proxy link vless:// lacks the required parameter pbk". The device's proxy doesn't change then.
+_______________________________________________
+## Proxying methods
+
+| Method | Phone | Emulator |
+| --- | --- | --- |
+| Clash, including with the computer's internet connection (ClashViaPC) | yes, root needed | no |
+| ProxyBridge | yes | yes |
+| Proxifier | yes | yes |
+| Redsocks | no | no |
+
+If the chosen method doesn't support the link, setting the proxy fails with a hint, for example: "On an emulator the Clash proxy way does not support VLESS. Choose ProxyBridge or Proxifier". The device keeps its proxy.
+
+- **Clash.** The node runs in Clash on the phone itself. With the "Use computer's internet connection" checkbox on, the phone connects to the node's server through the computer.
+- **ProxyBridge and Proxifier.** The computer holds the connection to the node: ProxyBridge or Proxifier send the device's traffic there, and from the computer it goes to the node's server. The phone needs no root for this.
+_______________________________________________
+## UDP and DNS
+- **Clash.** The apps' UDP, QUIC and WebRTC included, goes through the node if the node's server lets it through. DNS goes as set in the [**Clash**](../Android/Enterprise/setting#clash) settings.
+- **ProxyBridge.** The device's UDP goes through the node. The emulator's DNS goes through the node as well. If the node's server is unreachable, neither connections nor DNS nor UDP go around it.
+- **Proxifier.** TCP goes through the node, and UDP goes the way it does with a plain proxy through Proxifier. To have UDP go through the node as well, choose ProxyBridge.
+
+With ProxyBridge and Proxifier the phone's DNS goes through the node to the servers of the **DNS addresses** field, as with a plain proxy through the [**computer's internet connection**](./Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet).
+_______________________________________________
+## Traffic recording
+In the [**Traffic**](../pm/Interface/Traffic_Window#content-decryption) window the phone's requests are decrypted under a link as well - with ProxyBridge, Proxifier and Clash. With Clash the phone's traffic goes to the node's server from the computer, not from the phone, for the time of the recording. Sites still see the node's address.
+_______________________________________________
+## C# example
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// A VLESS node through Clash on the phone, to the node's server through the computer's internet connection
+proxy.SetProxy("vless://<uuid>@vpn.example.com:443?security=reality&sni=www.microsoft.com&fp=chrome&pbk=<key>&sid=<id>&flow=xtls-rprx-vision&type=tcp#node",
+    new DroidProxySettings.ClashViaPC());
+```
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// A WireGuard or AmneziaWG config from a file - through ProxyBridge, on a phone or an emulator
+var config = System.IO.File.ReadAllText(@"C:\VPN\wg0.conf");
+proxy.SetProxy(config, new DroidProxySettings.ProxyBridge());
+
+// What the device has: the link, and for a config the wireguard:// link made from it
+var current = proxy.GetProxy();
+```
+_______________________________________________
+## Useful links
+- [**Traffic Proxying (Enterprise)**](./Proxy_Traffic_Ent).
+- [**Traffic Proxying**](./Proxy_Traffic).
+- [**Proxy API**](../API/Proxy).

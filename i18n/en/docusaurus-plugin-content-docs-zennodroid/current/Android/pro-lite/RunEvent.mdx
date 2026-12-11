@@ -91,11 +91,13 @@ If the element doesn't appear within the specified number of seconds, the action
 ### Screen scrolling
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
-If the element is not on the screen, the action scrolls the screen in the given direction and searches again until the element appears. It works when the element is found by search conditions, not by coordinates.  
+If the element is not on the screen, the action scrolls the screen in the given direction and searches again until the element appears. It works with the classic element search and with the XPath search, but not with coordinates. The largest scrollable element of the screen is scrolled, or the whole screen if there is none.  
 - **No**, **Down**, **Up**, **To the right**, **To the left** - where to scroll. **Down** reveals what is below the screen, like a swipe from bottom to top. **No** - don't scroll.  
 - **Swipes at most** - the maximum number of swipes (10 by default). Scrolling also stops earlier, when the list has ended and a swipe no longer changes the screen.  
 - **Swipe time, ms** - the duration of one swipe (600 by default): the shorter it is, the faster and farther the screen scrolls.  
 - **Pause after a swipe, ms** - how long to wait after each swipe before searching for the element again (1000 by default).  
+
+First the element is searched for on the current screen. If it isn't there, the action scrolls to it once, and if it still doesn't find it, waits on the last screen until the time of [**Wait no longer than**](#wait-no-longer-than) runs out.  
 
 The [**Set Value**](./SetValue), [**Get Value**](./GetValue), [**Recognize Captcha**](./CaptchaSolving) and [**Check for Text**](./Text_Checker) actions scroll the same way. In code, you can scroll to an element with the [**ScrollToElementByXPath**](../../API/AppiumDriver#scrolltoelementbyxpath) method.
 _______________________________________________  
