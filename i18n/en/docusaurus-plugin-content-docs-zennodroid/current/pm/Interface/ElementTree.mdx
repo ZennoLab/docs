@@ -51,7 +51,7 @@ The mode is chosen in the device window with [**Other actions → OCR text in th
 
 OCR text shows wherever the tree is used: in this window, in the XPath of actions (`//*[@text='Sign in']`, for example), in recording by elements and in [`GetLayout`](../../API/Hierarchy#getlayout). Text on the screen can be found without the tree with [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext).  
 
-The text is recognized by a separate **ZennoOcr** process on the same computer. ZennoDroid and ProjectMaker start it themselves, and it runs while at least one of them does. What was read is kept by the picture of the screen, so a screen that has not changed is not recognized again.  
+The text is recognized by a separate **ZennoOcr** process. ZennoDroid and ProjectMaker start it themselves on the same computer, and it runs while at least one of them does. What was read is kept by the picture of the screen, so a screen that has not changed is not recognized again. The recognition runs on the processor or on the graphics card, as the **Text recognition** setting chooses ([Enterprise](../../Settings/Settings_for_Enterprise#text-recognition), [Lite/Pro](../../Settings/Settings_for_Android#text-recognition)), or it can be handed to [**another computer**](#recognition-on-another-computer).  
 
 :::warning **Limitations.**
 - A screen the app protects from capture (`FLAG_SECURE`: banking apps, payment and password screens) shows black, and there is no text on it.  
@@ -60,6 +60,29 @@ The text is recognized by a separate **ZennoOcr** process on the same computer. 
 - With the mode on, the tree updates slower: a new screen adds a recognition, usually about a second.  
 - The text of web pages in WebView and Chrome can also be taken from the page itself, with the [**WebView API**](../../API/WebView). OCR is for what the page does not give: canvas, closed shadow roots.  
 :::
+
+#### Recognition on another computer.
+Recognition takes processor time. On a farm with many devices it can be handed to one computer of the local network, one with a graphics card, for example: ZennoDroid and ProjectMaker on the other computers send it screen images and get the text back.  
+
+1. Copy the `Progs\Android\ZennoOcr` folder from the ZennoDroid installation folder to that computer, for example to `C:\ZennoOcr`. Neither ZennoDroid nor .NET has to be installed there.  
+2. In a command prompt run as administrator, run:
+
+   ```
+   C:\ZennoOcr\ZennoOcr.exe --install --listen 0.0.0.0 --grpc-web-port 7790 --secret-file C:\ZennoOcr\key.txt
+   ```
+
+   The command installs the **ZennoOcr** Windows service, which starts with the computer, opens port 7790 in Windows Firewall and creates `key.txt` with the access key. Its last line gives the address of the service: the computer name and the port. To recognize on the graphics card of this computer, add `--device gpu` to the command.  
+3. On every computer with ZennoDroid set the **Recognition host** setting ([Enterprise](../../Settings/Settings_for_Enterprise#recognition-host), [Lite/Pro](../../Settings/Settings_for_Android#recognition-host)) to **At an address**. Enter the name or IP address of the computer with the service and the port, for example `192.168.1.5:7790`, and the contents of `key.txt` in the **Key** field.  
+
+The setting applies at once, without a restart, and is shared by ZennoDroid and ProjectMaker on one computer. With an address set, no recognition process of its own starts on the computer. If the computer with the service is unreachable or the key is wrong, no text is recognized: the tree comes without OCR text, and [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext) throw the exception "Could not recognize the text on the screen". The reason goes to the log, the next attempt comes no sooner than 30 seconds later, and once the service is reachable again, recognition resumes on its own.  
+
+One service serves all the computers at once. Screen images travel over the network losslessly, as PNG, so the text is recognized just as on the computer itself. The connection is not encrypted and only the key protects it: install the service in a trusted local network only.  
+
+- To change the key, edit `key.txt` (one line of at least 16 Latin letters, digits and symbols, no spaces), restart the **ZennoOcr** service and enter the new key on all the computers.  
+- To update the service after a ZennoDroid update, run `C:\ZennoOcr\ZennoOcr.exe --uninstall`, copy the `ZennoOcr` folder of the new version over the old one and run the install command again.  
+- To remove the service, run `C:\ZennoOcr\ZennoOcr.exe --uninstall`. It removes the firewall rule as well.  
+
+The service can also be installed on the computer with ZennoDroid itself - with the same command from the `Progs\Android\ZennoOcr` folder, without `--listen`, `--grpc-web-port` and `--secret-file`. ZennoDroid and ProjectMaker of all the users of this computer then recognize through it, and the `--device` key of the install command chooses the graphics card or the processor instead of the **Text recognition** setting. The service runs `ZennoOcr.exe` from the folder it was installed from, so after a ZennoDroid update run the command again from the folder of the new version.  
 _______________________________________________ 
 ### Only visible elements.  
 ![Visible](./assets/ElementTree/ElementTree_pic5.png)  

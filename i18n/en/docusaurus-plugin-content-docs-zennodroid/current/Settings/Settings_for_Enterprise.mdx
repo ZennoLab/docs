@@ -36,6 +36,25 @@ Three levels: **Very low**, **Low** and **High**. The lower the quality, the lig
 
 The setting is unavailable while the capture method is **Manually**. In code the quality is changed with the [**SetCaptureScreenQuality**](../API/Screen#setcapturescreenquality) method.
 _______________________________________________ 
+### Text recognition  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Where the **ZennoOcr** process recognizes the text on the screen - for the [**OCR text in the element tree**](../pm/Interface/ElementTree#ocr-text) and the [**FindText**](../API/Screen#findtext) and [**RecognizeText**](../API/Screen#recognizetext) methods:  
+- **On CPU**. The default.  
+- **On GPU**. A discrete graphics card recognizes several times faster than the processor and loads the processor much less for the same number of screens, which tells when there are many devices. A Radeon RX 5700, for example, recognizes about 10 screens a second, and the processor with the default settings about 2. ZennoOcr then takes about 2 GB of memory, though, and about 1 GB more on the card itself. It needs a DirectX 12 graphics card and Windows 10 version 1903 or later. Without a suitable card the recognition runs on the processor, and the reason is written to the log `%LOCALAPPDATA%\ZennoLab\ZennoOcr\host.log`.  
+
+The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart: ZennoOcr restarts on the chosen device. The boxes of the lines on the graphics card are the same as on the processor, and the text matched in 92% of the lines on our set of screens.  
+With the [**Recognition host**](#recognition-host) set to **At an address** the setting is unavailable: the graphics card or the processor of the remote host is chosen by the `--device` key of its install command.  
+_______________________________________________ 
+### Recognition host  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Where the ZennoOcr recognition process runs:  
+- **On this computer**. The default: ZennoDroid and ProjectMaker start ZennoOcr themselves.  
+- **At an address**. The ZennoOcr service on another computer of the local network recognizes, and the processor of this computer spends nothing on recognition. In the address field enter the name or IP address of the computer with the service and the port after a colon, for example `192.168.1.5:7790`, and the access key of the service in the **Key** field. No recognition process of its own starts on this computer then. If the service is unreachable or the key is wrong, no text is recognized, and the log says why.  
+
+The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart. How to install the service and where to get its address and key is told in [**Recognition on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer).  
+_______________________________________________ 
 ### Timeout waiting for device loading  
 This setting lets you set a timeout for connecting to the device.
 _______________________________________________ 
