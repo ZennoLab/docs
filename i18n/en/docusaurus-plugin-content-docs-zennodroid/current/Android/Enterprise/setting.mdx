@@ -372,11 +372,13 @@ ___________________________________________
 ## Disable proxy
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
+![Disable proxy](../assets/setting/Android_Setting_pic40.png)  
 Removes a proxy of any method, closes the tunnel through the computer and brings private DNS back: the phone goes online directly. The **Proxy setup** action with an empty field works differently: it leaves the tunnel through the computer in place, and the traffic doesn't go out directly. In code, the [**DisableProxy**](../../API/Proxy#disableproxy) method does the same.  
 ___________________________________________  
 ## Reset device spoofing
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
+![Reset device spoofing](../assets/setting/Android_Setting_pic41.png)  
 Deletes the whole ZennoDroid module profile on the phone, and apps see the real values again. What gets reset is what [**Generate a device**](#generate-a-device) and the actions of this page stored in the module profile have set: identifiers, model, mobile operator, Wi-Fi MAC address, Bluetooth, Media DRM ID, GSF ID, serial number, GPU, performance, WebView access and Wi-Fi emulation, as well as the network name from [**WiFi Settings**](./Utilities_Ent#wifi-settings). The system language, time zone, date and time are settings of the system itself and stay.  
 
 The **Clear device profile** item in the actions menu of the [**device window**](../../pm/Interface/DeviceWindow) and the [**ClearLSPosedSettings**](../../API/Settings#clearlsposedsettings) method do the same.  
