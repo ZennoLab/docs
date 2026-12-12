@@ -176,6 +176,7 @@ _______________________________________________
 ### ADB Shell script
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
+![ADB Shell script](../assets/Utilities/Utilities_pic19.png)  
 Runs a multi-line script in a single shell on the device. Unlike [**Console Command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, `cd`, functions, loops and conditions carry over from line to line.
 #### Available parameters:
 - *Text* or *File on the computer*. Where to take the script from: the *Script* field or the file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are. The file is read as UTF-8, and Windows line breaks are converted by themselves.
@@ -193,6 +194,7 @@ _______________________________________________
 :::
 The app gets frames of a picture or a video from the camera as if they came from the phone's camera. The camera is replaced by the **ZennoVCam** module: enable it for the app with the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action, with `com.zennolab.zennovcam` as the module name.
 #### "Basic settings" tab
+![Fake camera](../assets/Utilities/Utilities_pic20.png)  
 - *Application name*. The app whose camera is replaced. You can find it with the [**Installed Applications**](../../Tools/Installed_App) tool.
 - *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. A picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, or a video Android can play (`.mp4`, `.mkv`, `.webm` and others) will do. An empty field gives the real camera back.
 - *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
@@ -200,6 +202,7 @@ The app gets frames of a picture or a video from the camera as if they came from
 - *Let the app save photos*. Let a camera app save a shot. For scanners and KYC apps leave it off: otherwise they get the real camera image.
 - *The module's camera instead of the device's one*. Needed when the cameras are listed but deliver no frames.
 #### "Framing" tab
+![Framing](../assets/Utilities/Utilities_pic21.png)  
 *Keep* leaves the framing as it is, *Reset* returns it to the default, and *Set* opens the *Anchor X (0-1)*, *Anchor Y (0-1)*, *Zoom (0.1-10)*, *Rotate* and *Whole video* fields. What they mean is described for the [**SetFakeCameraFraming**](../../API/App#setfakecameraframing) method.
 
 You can change the video on the fly: neither the app nor its camera restarts.
@@ -209,6 +212,7 @@ _______________________________________________
 ### Get external IP
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
+![Get external IP](../assets/Utilities/Utilities_pic22.png)  
 Finds out the external IP address the device goes online with: the easiest way to check that the proxy works.
 #### Available parameters:
 - *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic.
