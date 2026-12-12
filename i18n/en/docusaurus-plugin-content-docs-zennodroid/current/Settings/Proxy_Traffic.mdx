@@ -16,11 +16,9 @@ You set this up on the [**Android Settings**](../Android/pro-lite/setting#how-to
 
 Starting from version 2.6.4.0 you can give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node instead of a proxy. On an emulator the ProxyBridge and Proxifier methods accept it - see [**Proxy Links**](./Proxy_Links) for details.
 
-![Description](./assets/Proxy_Traffic/Proxy_Traffic_pic1.png)
+![Traffic proxying methods](./assets/Proxy_Traffic/Proxy_Traffic_pic1.png)
 
-**If you enable both options at once,** traffic proxying will automatically switch based on the device image:
-- Android 7x64 and Android 9.0: **Redsocks2**
-- Android 5.1 and Android 7x86: **Proxifier**
+**If several methods are checked,** the proxy is set by the first of them in this order: **Redsocks**, **Clash**, **ProxyBridge**, **Proxifier**. On MEmu with an image where Redsocks doesn't work (Android 5.1 and 7x86), the next checked method sets the proxy.
 _______________________________________________
 ### [Proxifier](https://proxifier.com/)
 This is a powerful and flexible app that redirects internet traffic through a proxy server. It lets applications that don't normally support proxy work with one.

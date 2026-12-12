@@ -43,11 +43,19 @@ _______________________________________________
 :::
 Sometimes the tree gives the elements but not their text: the text is drawn on a canvas, the app is built with Flutter or Compose without semantics, it is a game or a web page hidden from accessibility. The tree then shows empty nodes, and the one needed cannot be found by its text. For such screens ZennoDroid recognizes the text on the screen (OCR) and puts it into the tree. Russian and English text is recognized, mixed in one line as well.  
 
+For example, in the 2048 game the whole board is one empty `View` element, and the tree knows nothing of the numbers in the cells:  
+![The tree without OCR text](./assets/ElementTree/ElementTree_pic12.png)  
+
 The mode is chosen in the device window with [**Other actions → OCR text in the tree**](./DeviceWindow#other-actions), and in a project with the [`OcrTreeMode`](../../API/Hierarchy#ocrtreemode) property. The mode belongs to the device, is off by default, and can be changed at any moment, in the middle of a project as well.  
+
+![The OCR text in the tree menu](./assets/ElementTree/ElementTree_pic14.png)  
 
 - **Off** - the tree as the device gives it.  
 - **Fill the nodes** - a line of text goes to the deepest element its centre falls on. An element with no children and no text, description or hint of its own takes the text of its lines, top to bottom and left to right, with the attributes `text-source="ocr"` and `confidence` - how sure the recognition is, from 0 to 1. Elements with text of their own stay as they are.  
 - **Fill and add nodes** - the same, and a line no element takes becomes an element of class `ocr.Text` with the line's bounds. An element that took several lines also gets an `ocr.Text` element for each of them, so every line has a place to tap. When the device gave no tree at all, the tree is made of such elements alone.  
+
+With **Fill and add nodes** the same board gets the text of all its lines, and every number gets its own `ocr.Text` element (`Text` in the tree) with a frame. An element selected in the tree is highlighted on the device screen, and it can be found by its text, `//*[@text='16']` for example:  
+![The tree with OCR text](./assets/ElementTree/ElementTree_pic13.png)  
 
 OCR text shows wherever the tree is used: in this window, in the XPath of actions (`//*[@text='Sign in']`, for example), in recording by elements and in [`GetLayout`](../../API/Hierarchy#getlayout). Text on the screen can be found without the tree with [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext).  
 
