@@ -220,7 +220,7 @@ _______________________________________________
 **Magisk:**
 - **Open Magisk** — opens the Magisk app, even when it is hidden under another name.
 - **Install module...** — installs a Magisk module from a file **On the computer** or **On the device**. The module works after the device reboots.
-- **Modules...** — opens the [**list of modules**](#magisk-modules).
+- **Magisk settings...** — opens the [**Magisk settings window**](#magisk-settings): Magisk info, modules and the denylist.
 - **Quick setup...** — installs every Magisk module (`.zip`) and app (`.apk`) from a folder on the computer, in the order of the file names.
 
 ![The Install Magisk module window](./assets/DeviceWindow/DeviceWindow_pic20.png)
@@ -236,36 +236,107 @@ In the **Magisk quick setup** window, choose the folder: ZennoDroid shows how ma
 
 **LSPosed:**
 - **Open LSPosed** — opens the LSPosed manager.
-- **Module settings...** — turns an LSPosed module on for the chosen apps: [**more**](#lsposed-module-settings).
+- **LSPosed settings...** — opens the [**LSPosed settings window**](#lsposed-settings): the LSPosed state, turning modules on for apps, and inline hooks.
 - **Generate device...** — picks the parameters of a new device by filters and applies them to the phone: [**more**](#device-generator).
 - **Clear device profile** — removes the parameters the ZennoDroid module spoofs, and the phone shows apps its own ones again. In code the [**ClearLSPosedSettings**](../../API/Settings#clearlsposedsettings) method does the same.
 
-#### Magisk modules.
+Starting from ZennoDroid 2.6.4.0, the module settings are gathered in two windows with tabs: **Magisk settings...** replaced the **Modules...** item, and **LSPosed settings...** replaced **Module settings...**.
+
+#### Magisk settings.
+The window is laid out like the Magisk app: it has three tabs, and each one is read from the device the first time it is opened. The colour shows the state: on is green, off is red, and what changes after a reboot is orange. The window needs root.
+
 <details>
-<summary>**The Magisk modules window.**</summary>
+<summary>**The Info tab.**</summary>
 <!--All you need is a blank line-->
 
-![The Magisk modules window](./assets/DeviceWindow/DeviceWindow_pic22.png)
+![The Info tab](./assets/DeviceWindow/DeviceWindow_pic48.png)
 </details>
 
-The table lists the installed modules with their name, ID, version and state. A module can be switched with **Turn on** and **Turn off**, removed with **Delete**, or brought back after removal with **Restore**. Changes take effect after a reboot, and until then the **State** column shows what will happen: *Works after a reboot*, *Removed at the next reboot*.
+**Info** — the Magisk version, whether Zygisk is on, and the package of the Magisk app, marked *hidden* if the app is hidden under another name. If the built-in Zygisk is off and Zygisk Next is running (see [**Enabling a third-party Zygisk**](../../Enterprise/LSPosed#enabling-a-third-party-zygisk)), the **Zygisk** line reads *On (Zygisk Next)*.
 
-The **Install...** button opens a list of two items, **Install Busybox** and **Install LSPosed**. They install the modules that come with ZennoDroid, so you don't need to download them separately (see [**BusyBox**](../../Enterprise/BusyBox) and [**LSPosed**](../../Enterprise/LSPosed)). Working with modules needs root.
-
-#### LSPosed module settings.
 <details>
-<summary>**The LSPosed module settings window.**</summary>
+<summary>**The Modules tab.**</summary>
 <!--All you need is a blank line-->
 
-![The LSPosed module settings window](./assets/DeviceWindow/DeviceWindow_pic23.png)
+![The Modules tab](./assets/DeviceWindow/DeviceWindow_pic22.png)
 </details>
 
+**Modules** — the installed modules with their name, ID, version and state. A module can be switched with **Turn on** and **Turn off**, removed with **Delete**, or brought back after removal with **Restore**. Changes take effect after a reboot, and until then the **State** column shows what will happen: *Works after a reboot*, *Removed at the next reboot*.
+
+Modules that have a settings window of their own are in bold. The **Settings** button opens it over the Magisk window: for Zygisk Next it is [**Zygisk Next settings**](#zygisk-next-settings), for LSPosed it is [**LSPosed settings**](#lsposed-settings). For other modules the button is unavailable.
+
+The **Install...** button opens a list:
+- **Install Busybox** and **Install LSPosed** — install the modules that come with ZennoDroid, so you don't need to download them separately (see [**BusyBox**](../../Enterprise/BusyBox) and [**LSPosed**](../../Enterprise/LSPosed)).
+- **Install another module...** — opens the window that installs a module from a file, like the **Install module...** menu item. When that window closes, the list of modules is read again.
+
+<details>
+<summary>**The Denylist tab.**</summary>
+<!--All you need is a blank line-->
+
+![The Denylist tab](./assets/DeviceWindow/DeviceWindow_pic49.png)
+</details>
+
+**Denylist** — the apps Magisk hides root from.
+- **Enforce DenyList** — the Magisk setting of the same name: Magisk reverts its changes in the apps of the denylist.
+- The list of apps — check the apps for the denylist. At the top are the apps already chosen. A square instead of a check mark means that only some of the app's processes are in the denylist: as long as you leave the checkbox alone, it stays that way. The **Launchable apps only** checkbox leaves only the apps that can be opened.
+- **Close the changed apps** — after **Apply**, close the apps added to the denylist or removed from it, and all the apps of the denylist when **Enforce DenyList** changes. The new settings work once the app starts again.
+
+The **Apply** button changes the denylist on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Magisk denylist" with this list and the **Enforce DenyList** value to the canvas, even if recording is off.
+
+#### Zygisk Next settings.
+<details>
+<summary>**The Zygisk Next settings window.**</summary>
+<!--All you need is a blank line-->
+
+![The Zygisk Next settings window](./assets/DeviceWindow/DeviceWindow_pic50.png)
+</details>
+
+The window opens with the **Settings** button on the **Modules** tab of the **Magisk settings** window when Zygisk Next is selected in the table. At the top are the Zygisk Next version and whether it is injected into the zygote process. The settings are the same as in the module's web UI:
+- **Non-root apps as the denylist** — the **Denylist policy** applies to every app not granted root, as if it were in the denylist. **Enforce DenyList** of Magisk still takes the denylist only.
+- **Denylist policy** — what Zygisk Next does with the apps of the denylist. **Disabled** — nothing, the denylist is left to Magisk. **Unmount only** — reverts the root changes, but Zygisk modules still load into the apps. **Enforced** — reverts the root changes and does not load Zygisk modules.
+- **Use anonymous memory** — modules are loaded into anonymous memory and are not seen in the process's memory map. Works only with the Zygisk Next linker. The change sticks once the device restarts.
+- **Use the Zygisk Next linker** — modules are loaded by the Zygisk Next linker instead of the system one.
+
+The **Apply** button writes the settings to the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Zygisk Next settings" with these settings to the canvas, even if recording is off.
+
+#### LSPosed settings.
+The window has three tabs, and each one is read from the device the first time it is opened.
+
+<details>
+<summary>**The General info tab.**</summary>
+<!--All you need is a blank line-->
+
+![The General info tab](./assets/DeviceWindow/DeviceWindow_pic51.png)
+</details>
+
+**General info** — the LSPosed version and its state: *Running*, *Running, updated at the next reboot*, *Works after a reboot*, *Off*, *Removed at the next reboot* or *Not running, reboot the device*. Without LSPosed it reads *LSPosed is not installed*.
+
+<details>
+<summary>**The Modules tab.**</summary>
+<!--All you need is a blank line-->
+
+![The Modules tab](./assets/DeviceWindow/DeviceWindow_pic23.png)
+</details>
+
+**Modules** — turning an LSPosed module on for the chosen apps:
 - **Module** — the module name, that is its package name, for example `com.zennolab.zennodroid`. Starting from ZennoDroid 2.6.4.0, the Zenno modules are always in the list, even if they are not on the phone: the line at the bottom of the window tells whether the module is installed and whether it is on, and **Apply** installs a module that is missing.
 - **Enable the module** — turn the module on or off.
 - The list of apps — check the apps to enable the module for. At the top are the apps already chosen and the app open on the screen. The **Launchable apps only** checkbox leaves only the apps that can be opened.
 - The buttons in an app's row — copy its ID or name, open or close the app, and clear its data.
+- **Close the changed apps** — after **Apply**, close the apps the module was turned on or off for: the module picks them up or lets them go at their next start.
 
 The **Apply** button sets up the module on the device right away. The **Add to project** button adds the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action with the chosen values to the canvas, even if recording is off.
+
+<details>
+<summary>**The Inline hooks tab.**</summary>
+<!--All you need is a blank line-->
+
+![The Inline hooks tab](./assets/DeviceWindow/DeviceWindow_pic52.png)
+</details>
+
+**Inline hooks** — the apps in which LSPosed removes its inline hooks from `libart.so`. It acts from the next start of the app. The list of apps and the **Launchable apps only** and **Close the changed apps** checkboxes work as on the **Modules** tab.
+
+The **Apply** button changes the list on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "LSPosed Invalidate inline hooks" with this list to the canvas, even if recording is off.
 
 #### Device generator.
 ![The Generate device window](./assets/DeviceWindow/DeviceWindow_pic24.png)
@@ -331,7 +402,7 @@ _______________________________________________
 Items for decrypting content in the [**Traffic window**](./Traffic_Window#content-decryption):
 - **Import a certificate** — sets your own root certificate instead of the one that comes with ZennoDroid: a PKCS#12 file and its password.
 - **Install the certificate on the device** — puts the certificate into the phone's system store; root is required. The Traffic window installs it by itself on the first recording, and this item prepares a phone in advance. The certificate stays on the phone until it reboots.
-- **Disable certificate pinning** — gives the certificate to the ZennoDroid module, and apps that check their server's certificate accept it. The app has to be in the scope of the module (the [**LSPosed module**](#lsposed-module-settings) item) and restarted afterwards.
+- **Disable certificate pinning** — gives the certificate to the ZennoDroid module, and apps that check their server's certificate accept it. The app has to be in the scope of the module (the **Modules** tab of the [**LSPosed settings**](#lsposed-settings) window) and restarted afterwards.
 - **Restore certificate pinning** — undoes the previous item. The app has to be restarted too.
 - **Certificate information** — who the certificate was issued to and by, its validity, thumbprint, where it was taken from and whether it is installed on the device.
 
@@ -422,6 +493,7 @@ _______________________________________________
 | **Clear device profile** | [**Device Settings**](../../Android/Enterprise/setting#reset-device-spoofing) → Reset device spoofing |
 | **Take a screenshot** | [**Image Processing**](../../Data/Images): the screenshot is saved to the chosen file |
 | **Zoom in**, **Zoom out** | [**Utils**](../../Android/Enterprise/Utilities_Ent#scaling) → Scaling |
+| **OCR text in the tree** | [**C# code**](../../project-editor/custom-code/С) "OCR text in the tree" with the chosen mode: `instance.DroidInstance.Hierarchy.OcrTreeMode = DroidOcrTreeMode.FillNodes;`, see [**OcrTreeMode**](../../API/Hierarchy#ocrtreemode) |
 | **Start**, **Restart** | [**Actions with Device**](../../Android/Enterprise/action#how-to-start-or-restart-a-device) → Run/restart device |
 | **Stop** | [**Actions with Device**](../../Android/Enterprise/action#how-to-stop-a-device) → Stop device |
 | **Reboot** | [**Actions with Device**](../../Android/Enterprise/action#how-to-reboot-a-phone) → Reboot phone |
@@ -430,11 +502,14 @@ _______________________________________________
 | **Check the IP address in Chrome** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From Chrome*), the answer goes to the `ExternalIp` variable |
 | **Run command...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#console-command-adb-shell) → Console Command (ADB Shell), the answer goes to the `AdbResult` variable |
 | **Run script...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) → ADB Shell script, the output goes to the `ScriptOutput` variable, the exit code to `ScriptExitCode` |
-| **Module settings...** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
+| **LSPosed settings...** → **Modules** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
+| **LSPosed settings...** → **Inline hooks** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "LSPosed Invalidate inline hooks": `new LSPosedHelper(instance.DroidInstance).SetInvalidateInlineHooks(...)` with the list of apps |
+| **Magisk settings...** → **Denylist** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Magisk denylist": `SetDenyList(...)` and `SetDenyListEnforced(...)` of `new ModulesHelper(instance.DroidInstance).Magisk` |
+| **Zygisk Next settings** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Zygisk Next settings": `new ModulesHelper(instance.DroidInstance).ZygiskNext.Set(...)` with all four settings of the window |
 | **Generate device...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#generate-a-device) → Generate a device, the result goes to the `GeneratedDevice` variable |
 | **Change system language...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#system-language-selection) → System language selection |
 
-The last three items add the action with the **Add to project** button in their window, even if recording is off. The others are recorded only while **Recording** is on.
+The items with the **Add to project** button add the action from their window, even if recording is off. The others are recorded only while **Recording** is on.
 _______________________________________________
 ## Context menu.
 Right-click an element on the device screen to open the context menu. Its items depend on the element. For example, this is the menu on an input field:
