@@ -550,4 +550,38 @@ a[class*='cardContainer'] {
 100% {
     transform: rotate(360deg);
 }
-} 
+}
+
+/* Поиск (DocSearch): круглый крестик очистки в конце поля, как в Google.
+   Текстовую подпись прячем (у кнопки остаётся aria-label для скринридеров),
+   отдельную кнопку закрытия окна убираем: окошко закрывается по Esc или
+   клику мимо него. */
+.DocSearch-Clear {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border: 1px solid var(--docsearch-muted-color, #c4c8cc);
+  border-radius: 50% !important;
+  font-size: 0 !important;
+  cursor: pointer;
+  background: transparent !important;
+}
+
+.DocSearch-Clear::after {
+  content: "\00D7" !important;
+  font-size: 16px !important;
+  line-height: 1;
+  color: var(--docsearch-muted-color, #6b7278);
+}
+
+.DocSearch-Close {
+  display: none !important;
+}
+
+/* На узких экранах возвращаем кнопку закрытия: модалка занимает почти
+   весь экран, тапнуть мимо неё некуда, а Esc на тач-устройствах нет. */
+@media (max-width: 768px) {
+  .DocSearch-Close {
+    display: flex !important;
+  }
+}
