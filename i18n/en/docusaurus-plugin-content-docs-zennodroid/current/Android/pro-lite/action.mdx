@@ -44,8 +44,10 @@ On MuMu the device name and number are shown in the MuMuPlayer window.
 Here, a random device will be picked from the list according to the Regex expression you set.
 This way you can group devices by adding prefixes to their names (like OK_1, OK_2, VK_1, VK_2)
 and pick randomly by setting a mask (like OK or VK).
-- ***Save index/name to a variable***  
-This option lets you save the name or index of the selected device to variables.
+- ***List***  
+A random free device is taken from a project list, where each line holds a device name. If the list is empty or none of its devices is free, the action ends with an error.
+- ***Put index into variable*** and ***Put name into variable***  
+These save the index and name of the selected device to variables.
 _______________________________________________
 <Link id="как-запустить-или-перезапустить-устройство" />
 
@@ -54,6 +56,9 @@ _______________________________________________
 This action starts the device you picked earlier, or restarts an already running device.
 
 ![Restart](../assets/action/action_pic10.png)
+
+***Image capture method***  
+**Default** uses the method from the [**program settings**](../../Settings/Settings_for_Android#image-capture-method). **H.264**, **MJPEG** and **Manually** set the method for this start only.
 
 ***Apply profile settings on startup***  
 If you check this box, the settings from the current profile will be applied when starting, such as model, device ID, carrier, and more.
