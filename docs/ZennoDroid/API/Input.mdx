@@ -434,6 +434,47 @@ input.Shell(adb, 1000, true); // Выполнить команду переза�
 
 ---
 
+### ShellScript
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`ShellScriptResult ShellScript(string script, bool asRoot, int timeout)`**  
+    Выполняет на устройстве скрипт из нескольких строк в одной оболочке `sh`. В отличие от [`Shell`](#shell), который выполняет одну команду, переменные, `cd`, циклы и условия действуют на весь скрипт.
+    
+    **Параметры:**
+    - `script` — текст скрипта;
+    - `asRoot` — выполнить с правами суперпользователя, как [`RootShell`](#rootshell);
+    - `timeout` — наибольшее время выполнения (мс), `0` — 60 секунд. Если время вышло, скрипт и всё, что он запустил, останавливаются, а метод завершается ошибкой.
+    
+    **Возвращает:**  
+    `ShellScriptResult`: в `Output` всё, что вывел скрипт, в `ExitCode` его код выхода. Ненулевой код выхода исключения не вызывает.
+
+- **`ShellScriptResult ShellScriptFromFile(string path, bool asRoot, int timeout)`**  
+    То же самое для скрипта из файла на компьютере. Файл читается в кодировке UTF-8.
+    
+    **Параметры:**
+    - `path` — путь к файлу скрипта на компьютере;
+    - `asRoot` и `timeout` — как в `ShellScript`.
+
+#### Пример.  
+```csharp
+var input = instance.DroidInstance.Input;
+
+var script = @"cd /sdcard/Download
+for f in *.jpg; do
+  echo $f
+done";
+var result = input.ShellScript(script, false, 0); // Список картинок в папке загрузок
+project.Variables["files"].Value = result.Output;
+
+var fromFile = input.ShellScriptFromFile(@"C:\scripts\prepare.sh", true, 120000); // Скрипт из файла с правами root, не дольше 2 минут
+if (fromFile.ExitCode != 0)
+    throw new Exception(fromFile.Output);
+```
+
+---
+
 ### Swipe
 
 - **`void Swipe(int x1, int y1, int x2, int y2)`**  

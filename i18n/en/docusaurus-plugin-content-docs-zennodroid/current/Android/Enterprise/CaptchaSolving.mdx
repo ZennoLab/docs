@@ -41,7 +41,7 @@ There are two ways:
 ### Through the context menu.  
 **Add action → Android → Recognize captcha.**
 
-![Via context menu](../assets/CaptchaSolving/CaptchaSolving_pic7.png)  
+![Via context menu](../assets/CaptchaSolving/CaptchaSolving_pic20.png)  
 
 :::tip **Downside of the second way.**
 You'll have to download the captcha image to your computer first, then specify its file path in the action.
@@ -91,6 +91,9 @@ Specify a *FROM* and *TO* range in seconds. The delay before starting will be ch
 - **Wait no longer than**  
 If the captcha isn't found within the time here (in seconds), the action will finish with an error (exit via the red branch).
   
+#### Screen scrolling  
+Starting from ZennoDroid 2.6.4.0, if the captcha is not on the screen, the action scrolls the screen and searches again. The settings are the same as in the [**Rise Event**](./RunEvent#screen-scrolling) action.  
+
 #### Module Settings 
 You can use this field to provide extra parameters or conditions for solving the captcha, such as:  
 - *Case sensitivity*;  

@@ -14,7 +14,7 @@ This action brings together a variety of functions that can be useful when worki
 ## How do you add utilities to a project?
 ***Right-click → Add Action → Android → Utilities***
 
-![Add Utility](../assets/Utilities/Utilities_pic1.png)
+![Add Utility](../assets/Utilities/Utilities_pic27.png)
 _______________________________________________
 ## Available Utilities
 ### Console Command (ADB Shell)
@@ -50,6 +50,17 @@ _______________________________________________
 With this action, you can spoof the **network name (SSID)** and **MAC address (BSSID)** of the WiFi network your device is connected to.
 
 :::warning You'll need the [ZennoDroid module for LSPosed](../../Enterprise/LSPosed) installed.
+:::
+_______________________________________________
+### Reset Google Advertising ID
+:::info **Available starting from ZennoDroid 2.6.3.0.**
+:::
+![Reset Google Advertising ID](../assets/Utilities/Utilities_pic24.png)  
+Resets the Google advertising ID (Advertising ID): the old one is deleted, and Google Play services issue a new one. Google Play services are closed for this, and the Google account stays on the phone.
+
+In code, the [**ResetGoogleAdvertId**](../../API/Settings#resetgoogleadvertid) method does the same.
+
+:::danger **Root access and Google Play services are required for this action.**
 :::
 _______________________________________________
 ### Set Geo-location
@@ -143,7 +154,7 @@ Lets you set the clipboard content on the device.
 Afterward, using the [**Keyboard Emulation**](./Keyboard) action, you can paste the content into any field using the `{AndroidKeys.PASTE}` macro.
 _______________________________________________
 ### Execute SQLite3 Query
-![SQL Query](../assets/Utilities/Utilities_pic13.png)  
+![SQL Query](../assets/Utilities/Utilities_pic28.png)  
 
 Lets you run an SQL query on a database located on the device. On first launch, any needed files will be automatically installed on your device, depending on its architecture.
 #### Available parameters:
@@ -154,7 +165,7 @@ Lets you run an SQL query on a database located on the device. On first launch, 
 :::
 _______________________________________________
 ### Execute Frida Script
-![Frida Script](../assets/Utilities/Utilities_pic14.png)  
+![Frida Script](../assets/Utilities/Utilities_pic29.png)  
 
 A utility to run a Frida script. On first launch, all necessary files will be installed automatically depending on your device's architecture. After that, the Frida server will be started.
 #### Available parameters:
@@ -162,6 +173,61 @@ A utility to run a Frida script. On first launch, all necessary files will be in
 - *Script*. Script content. Macros are supported.
 :::danger You'll need root access to use this action.
 :::
+_______________________________________________
+### ADB Shell script
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![ADB Shell script](../assets/Utilities/Utilities_pic19.png)  
+Runs a script of several lines on the device. Unlike [**Console Command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, changing the folder (`cd`), loops and conditions work across the whole script.
+#### Available parameters:
+- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the UTF-8 file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are.
+- *Run as Root*. Run the script as root.
+- *Running timeout (seconds)*. How many seconds the script may run, 60 if the field is empty. If the time runs out, the script and everything it started are stopped, and the action ends with an error.
+- *Output to the variable*. Everything the script printed, error messages included, as in a terminal.
+- *Exit code to the variable*. `0` means success, another number means an error in the script. The action doesn't end with an error then: the project decides what to do with the code.
+
+The action ends with an error if the timeout runs out, the device has no root (for a script run as root), the device is not connected, or the script file doesn't exist.
+
+In code, the [**ShellScript**](../../API/Input#shellscript) and **ShellScriptFromFile** methods do the same.
+_______________________________________________
+### Fake camera
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Instead of the phone's camera, the app sees a picture or a video. The camera is replaced by the **ZennoVCam** module: enable it for the app with the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action, with `com.zennolab.zennovcam` as the module name.
+#### "Basic settings" tab
+![Fake camera](../assets/Utilities/Utilities_pic20.png)  
+- *Application name*. The app whose camera is replaced. You can find it with the [**Installed Applications**](../../Tools/Installed_App) tool.
+- *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. A picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, or a video Android can play (`.mp4`, `.mkv`, `.webm` and others) will do. An empty field gives the real camera back.
+- *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
+- *With sound*. Play the audio track of the video.
+- *Let the app save photos*. Let a camera app save a shot. For scanners and identity check (KYC) apps leave it off: otherwise they get the real camera image.
+- *The module's camera instead of the device's one*. Turn it on if the app sees the camera but gets no image from it.
+#### "Framing" tab
+![Framing](../assets/Utilities/Utilities_pic21.png)  
+*Keep* leaves the framing as it is, *Reset* returns it to the default, and *Set* opens the *Anchor X (0-1)*, *Anchor Y (0-1)*, *Zoom (0.1-10)*, *Rotate* and *Whole video* fields. What they mean is described for the [**SetFakeCameraFraming**](../../API/App#setfakecameraframing) method.
+
+You can change the video on the fly: neither the app nor its camera restarts.
+
+In code, the [**SetVideoForFakeCamera**](../../API/App#setvideoforfakecamera) method does the same.
+_______________________________________________
+### Get external IP
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Get external IP](../assets/Utilities/Utilities_pic22.png)  
+Finds out the external IP address the device goes online with: the easiest way to check that the proxy works.
+#### Available parameters:
+- *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic.
+- *IP check services*. Optional. Service addresses separated by commas or on separate lines: they are asked in turn until one answers. If the field is empty, `https://ipinfo.io/json` is used.
+
+The variable gets a JSON with the `ip` address and the `source` service that answered, and, if the service reports them, also the city, country, time zone and other data. You can parse it with the [**Working with JSON and XML**](../../Data/JSON_XML) action. If no service answers, the action ends with an error.
+
+In code, the [**GetExternalIp**](../../API/Proxy#getexternalip) and [**GetExternalIpInBrowser**](../../API/Proxy#getexternalipinbrowser) methods do the same.
+_______________________________________________
+### Reset GSF ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Reset GSF ID](../assets/Utilities/Utilities_pic25.png)  
+Resets the phone's real GSF ID (the Google Services Framework identifier): a few seconds later Google issues a new one. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
 _______________________________________________
 ## Useful Links
 - [**Frida server**](../../Tools/Frida)

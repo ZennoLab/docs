@@ -1,0 +1,178 @@
+---
+sidebar_position: 175
+sidebar_label: Modules API
+title: Modules API | Документация ZennoDroid | ZennoLab
+description: Modules API - раздел официальной документации ZennoDroid от ZennoLab. Подробные инструкции, примеры использования и руководство по настройке
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Modules API
+<DisclaimerNotice />
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+## Описание
+
+`ModulesHelper` меняет настройки модулей, установленных на устройстве через Magisk или KernelSU: Zygisk Next и денилист Magisk. Каждый из них - отдельное свойство помощника. Нужен root: без него все методы завершаются ошибкой.
+
+Те же настройки есть в окне устройства, в группе [**Magisk / LSPosed**](../pm/Interface/DeviceWindow#magisk--lsposed) меню действий.
+
+### Пример.
+```csharp
+var modules = new ModulesHelper(instance.DroidInstance);
+var zygisk = modules.ZygiskNext.Get(); // Состояние Zygisk Next
+modules.Magisk.SetDenyList("com.example.app1"); // Денилист Magisk из одного приложения
+```
+
+## Свойства
+
+- **`ZygiskNextAPI ZygiskNext { get; }`** - настройки модуля [**Zygisk Next**](#zygisk-next), как в его веб-интерфейсе.
+- **`MagiskAPI Magisk { get; }`** - [**денилист Magisk**](#magisk) и настройка **Enforce DenyList**.
+
+_______________________________________________
+## Zygisk Next
+
+### ZygiskNext.Get
+
+- **`ZygiskNextState Get()`**  
+    Читает, установлен ли Zygisk Next и включён ли он, его версию, работает ли он и четыре его настройки.
+    
+    **Возвращает:**  
+    [`ZygiskNextState`](#zygisknextstate). Если модуль не установлен, `Installed` равно `false`, а остальные поля - значения по умолчанию.
+
+#### Пример.
+```csharp
+var zygisk = new ModulesHelper(instance.DroidInstance).ZygiskNext.Get();
+return zygisk.Installed && zygisk.Injected; // Zygisk Next установлен и работает
+```
+
+---
+
+### ZygiskNext.Set
+
+- **`void Set(bool? nonRootAppsAsDenyList = null, ZygiskNextDenyListPolicy? denyListPolicy = null, bool? anonymousMemory = null, bool? builtinLinker = null)`**  
+    Меняет заданные настройки Zygisk Next, остальные оставляет как есть. Настройки те же, что в окне [**Настройки Zygisk Next**](../pm/Interface/DeviceWindow#настройки-zygisk-next). Метод завершается, когда модуль подтвердил новые значения, иначе - ошибкой. Ошибка и тогда, когда модуль не установлен или выключен.
+    
+    Настройки действуют на приложения, запущенные после изменения, перезагрузка не нужна. Только анонимная память полностью вступает в силу после перезагрузки устройства.
+    
+    **Параметры:**
+    - `nonRootAppsAsDenyList` — **Приложения без root как денилист**: политика денилиста действует на все приложения, которым не выдан root, как будто они в денилисте.
+    - `denyListPolicy` — **Политика денилиста**, см. [`ZygiskNextDenyListPolicy`](#zygisknextdenylistpolicy).
+    - `anonymousMemory` — **Использовать анонимную память**: модули Zygisk труднее обнаружить в памяти приложения. Работает только вместе с линкером Zygisk Next.
+    - `builtinLinker` — **Использовать линкер Zygisk Next**: модули загружает собственный линкер Zygisk Next, а не системный.
+    
+    `null` оставляет настройку как есть.
+
+#### Пример.
+```csharp
+new ModulesHelper(instance.DroidInstance).ZygiskNext.Set(denyListPolicy: ZygiskNextDenyListPolicy.Enforced); // Остальные настройки не меняются
+```
+
+_______________________________________________
+## Magisk
+
+### Magisk.AddDenyList
+
+- **`void AddDenyList(params string[] packageNames)`**  
+    Добавляет приложения в денилист Magisk со всеми их процессами, как галка у приложения в приложении Magisk.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов установленных приложений, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+new ModulesHelper(instance.DroidInstance).Magisk.AddDenyList("com.example.app1");
+```
+
+---
+
+### Magisk.GetDenyList
+
+- **`string[] GetDenyList()`**  
+    Получает приложения денилиста: каждое, у которого в денилисте есть хотя бы один процесс.
+    
+    **Возвращает:**  
+    Имена пакетов.
+
+#### Пример.
+```csharp
+return string.Join(",", new ModulesHelper(instance.DroidInstance).Magisk.GetDenyList());
+```
+
+---
+
+### Magisk.GetDenyListEnforced
+
+- **`bool GetDenyListEnforced()`**  
+    Включена ли настройка **Enforce DenyList**.
+
+#### Пример.
+```csharp
+return new ModulesHelper(instance.DroidInstance).Magisk.GetDenyListEnforced();
+```
+
+---
+
+### Magisk.RemoveDenyList
+
+- **`void RemoveDenyList(params string[] packageNames)`**  
+    Убирает приложения из денилиста со всеми их процессами. Записи других приложений остаются, в том числе отдельные процессы, добавленные вручную.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+new ModulesHelper(instance.DroidInstance).Magisk.RemoveDenyList("com.example.app1");
+```
+
+---
+
+### Magisk.SetDenyList
+
+- **`void SetDenyList(params string[] packageNames)`**  
+    Задаёт денилист целиком: другие приложения убираются из него со всеми процессами, недостающие добавляются со всеми процессами, а те, что уже есть, остаются как есть. Отдельные процессы, добавленные вручную для приложения, главного процесса которого в списке нет, остаются, и [`GetDenyList`](#magiskgetdenylist) возвращает и это приложение.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов, например `com.android.chrome`. Без них в денилисте остаются только отдельные процессы, добавленные вручную.
+
+#### Пример.
+```csharp
+var magisk = new ModulesHelper(instance.DroidInstance).Magisk;
+magisk.SetDenyList("com.example.app1", "com.example.app2"); // В денилисте только эти приложения
+magisk.SetDenyListEnforced(true);
+```
+
+---
+
+### Magisk.SetDenyListEnforced
+
+- **`void SetDenyListEnforced(bool enforced)`**  
+    Включает или выключает **Enforce DenyList**. Когда настройка включена, Magisk убирает свои изменения из приложений денилиста. Модули Zygisk Next при этом в них всё равно загружаются, если его **Политика денилиста** не [`Enforced`](#zygisknextdenylistpolicy).
+
+#### Пример.
+```csharp
+new ModulesHelper(instance.DroidInstance).Magisk.SetDenyListEnforced(true);
+```
+
+_______________________________________________
+## Типы результатов
+
+### ZygiskNextState
+
+- **`bool Installed`** - модуль установлен. Если нет, остальные поля - значения по умолчанию.
+- **`bool Enabled`** - модуль включён в Magisk или KernelSU: не выключен и не ждёт удаления.
+- **`string Version`** - версия модуля, например `1.5.3-880-22a1bf5-release`.
+- **`bool Injected`** - Zygisk Next работает: приложения, запущенные сейчас, загружают его модули.
+- **`bool NonRootAppsAsDenyList`** - **Приложения без root как денилист**.
+- **`ZygiskNextDenyListPolicy DenyListPolicy`** - **Политика денилиста**.
+- **`bool AnonymousMemory`** - **Использовать анонимную память**.
+- **`bool BuiltinLinker`** - **Использовать линкер Zygisk Next**.
+
+### ZygiskNextDenyListPolicy
+
+- `Disabled` - **Отключена**: денилист остаётся за Magisk, Zygisk Next обращается с его приложениями как с любыми другими.
+- `UnmountOnly` - **Только размонтирование**: изменения root в приложениях денилиста убираются, но модули Zygisk в них загружаются.
+- `Enforced` - **Принудительно**: изменения root убираются, и модули Zygisk в приложения денилиста не загружаются.
+

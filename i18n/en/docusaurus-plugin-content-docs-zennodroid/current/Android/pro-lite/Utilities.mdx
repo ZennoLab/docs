@@ -154,6 +154,57 @@ A utility for running a Frida script. On the first launch, all required files wi
 - *App name*. The app you want to inject the script into.
 - *Script*. The script's contents. Macros are supported.
 _______________________________________________
+### ADB Shell script
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![ADB Shell script](../assets/Utilities/Utilities_pic19.png)  
+Runs a script of several lines on the device. Unlike [**Console command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, changing the folder (`cd`), loops and conditions work across the whole script.
+#### Available options:
+- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the UTF-8 file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are.
+- *Run as Root*. Run the script as root.
+- *Running timeout (seconds)*. How many seconds the script may run, 60 if the field is empty. If the time runs out, the script and everything it started are stopped, and the action ends with an error.
+- *Output to the variable*. Everything the script printed, error messages included, as in a terminal.
+- *Exit code to the variable*. `0` means success, another number means an error in the script. The action doesn't end with an error then: the project decides what to do with the code.
+
+The action ends with an error if the timeout runs out, the device has no root (for a script run as root), the device is not connected, or the script file doesn't exist.
+
+In code, the [**ShellScript**](../../API/Input#shellscript) and **ShellScriptFromFile** methods do the same.
+_______________________________________________
+### Fake camera
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Fake camera](../assets/Utilities/Utilities_pic23.png)  
+Instead of the camera, apps see a picture or a video. The substitution covers the whole device: every app on it sees the replaced camera.
+
+:::warning **On LDPlayer, turn on *Virtual camera from a file* first.**
+The switch is in the [**Android settings**](../../Settings/Settings_for_Android#virtual-camera-from-a-file) and takes effect at the next start of the device. MEmu and MuMu need nothing turned on.
+:::
+#### Available options:
+- *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. For a QR code or document scanner a picture is the better choice. An empty field gives the real camera back.
+- *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
+- *First frame of the video only*. Show the first frame of the video as a still picture instead of the video.
+
+In code, the [**SetVideoForFakeCamera**](../../API/App#on-emulators-zennodroid-pro) method does the same.
+_______________________________________________
+### Get external IP
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Get external IP](../assets/Utilities/Utilities_pic22.png)  
+Finds out the external IP address the device goes online with: the easiest way to check that the proxy works.
+#### Available options:
+- *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic. If Chrome is not installed, the request is sent from the built-in Chromium browser.
+- *IP check services*. Optional. Service addresses separated by commas or on separate lines: they are asked in turn until one answers. If the field is empty, `https://ipinfo.io/json` is used.
+
+The variable gets a JSON with the `ip` address and the `source` service that answered, and, if the service reports them, also the city, country, time zone and other data. You can parse it with the [**Working with JSON and XML**](../../Data/JSON_XML) action. If no service answers, the action ends with an error.
+
+In code, the [**GetExternalIp**](../../API/Proxy#getexternalip) and [**GetExternalIpInBrowser**](../../API/Proxy#getexternalipinbrowser) methods do the same.
+_______________________________________________
+### Reset GSF ID
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Reset GSF ID](../assets/Utilities/Utilities_pic26.png)  
+Resets the device's GSF ID (the Google Services Framework identifier): a few seconds later Google issues a new one. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
+_______________________________________________
 ## Useful links
 - [**Frida Server**](../../Tools/Frida).
 - [**X/JSON Path Tester**](../../Tools/JSON_Tester).

@@ -37,8 +37,8 @@ This field is automatically filled in when you use *Pixel Search* from the conte
 
 If you need to search for **several** pixels of different colors at the same time, just specify those colors here. To do that, without closing this window, click **Pixel Search** in the context menu again in another place on the screen. The new color will be added to the table.  
 
-### Search area.  
-![Search Area](./assets/SearchByPix/SearchByPix_pic5.png)  
+### Look in.  
+![Look in](./assets/SearchByPix/SearchByPix_pic5.png)  
 
 In this section you can set the area where the pixel search will be performed.  
 
@@ -51,16 +51,16 @@ In this section you can set the area where the pixel search will be performed.
 You can set the default search area in [**Recording Settings**](../../Settings/Record_and_InputMethods#search-area).  
 
 #### How do you set the area?  
-After selecting **Selected area** mode, a frame will appear in the [Device Window](../Interface/DeviceWindow). You can use this frame to select the area in which the search will be done.  
+After selecting **Highlighted area** mode, a frame will appear in the [Device Window](../Interface/DeviceWindow). You can use this frame to select the area in which the search will be done.  
 
 ![Selected Area](./assets/SearchByPix/SearchByPix_pic6.png)  
 
 ### Search.  
-**Color tolerance**. This setting determines the search accuracy. The higher the value, the more difference from the exact color is allowed.  
+**Color variation**. This setting determines the search accuracy. The higher the value, the more difference from the exact color is allowed.  
 
 If you set the value to *0*, it will search only for the exact color.  
 
-![Color tolerance](./assets/SearchByPix/SearchByPix_pic7.png)  
+![Color variation](./assets/SearchByPix/SearchByPix_pic7.png)  
 
 Click **Search** to start a test run. If everything works, click **Yes**.  
 
@@ -75,11 +75,11 @@ If the search ends with an error, a red cross will appear next to the **Search**
 ![Red cross](./assets/SearchByPix/SearchByPix_pic9.png)  
 
 ### Hiding parts of the image.  
-You can hide part of the image to make sure the search doesn't pick up anything extra. To do this, click the butterfly button at the bottom of the [Device Window](../Interface/DeviceWindow). Then click on the area you want to hide, and click **Search** again.  
+You can hide part of the image to make sure the search doesn't pick up anything extra. To do this, click the **"…"** button under the [Device Window](../Interface/DeviceWindow) and choose **Other actions → Cover part of image**: a covered area appears in the middle of the screen. Click the spot you want to hide to move the area there, and click **Search** again.  
 
 ![Hiding part of the image](./assets/SearchByPix/SearchByPix_pic10.png)
 
-To exit this mode, just click the butterfly button again.  
+To remove the covered area, choose **Cover part of image** again.  
 _______________________________________________
 
 ## Adding to your project.  
@@ -107,18 +107,19 @@ Depending on your settings, this will click on the screen at the found coordinat
 ### Add to Project.  
 When everything is set up, you can click this button to add this action to the project.  
 _______________________________________________
-## The "Advanced" tab.  
+## The "More" tab.  
 This tab appears after you add the action to your project.  
 
-![Advanced](./assets/SearchByPix/SearchByPix_pic14.png)  
+![More](./assets/SearchByPix/SearchByPix_pic14.png)  
 
 ### Available settings:  
 #### Waiting for element.  
-Set the number of seconds for the action to wait for the element to appear.  
+- **Wait before execution**. Pause in seconds before the action runs; if "from" and "to" differ, the pause is picked at random between them.
+- **Wait no longer than**. Time (in seconds) the action will wait for the element to appear.  
 
 In [**Recording Settings**](../../Settings/Record_and_InputMethods) there's a default search time you can set for all new actions.  
 
-#### Search area.  
+#### Look in.  
 Here you can manually (or using variables) set the search area.
 
 Starting with ZennoDroid 2.6.3.0, the borders can also be set in percent of the screen: X of the width, Y of the height. For example, X from `0%` to `100%` and Y from `50%` to `100%` is the lower half of the screen. Pixels and percent can be mixed; separate the decimal part of a percent with a dot here: `12.5%`.

@@ -10,7 +10,7 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 ## Description
 
-`IDroidScreenAPI` provides methods for analyzing the device screen: searching for images and pixels, taking screenshots, and managing screen capture.
+`IDroidScreenAPI` provides methods for analyzing the device screen: searching for images, pixels and text, recognizing text, taking screenshots, and managing screen capture.
 
 _______________________________________________
 ## Methods
@@ -333,6 +333,52 @@ if (point.IsEmpty)
 
 ---
 
+### FindText
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+- **`DroidTextMatch FindText(string text, Rectangle[] rectangles, int searchTime)`**  
+    Searches the screen for the text with text recognition (OCR) until the text shows up or the search time runs out. The text is looked for within one line of the screen. Case, spaces and look-alike Latin and Cyrillic letters make no difference: `OKHTTP` finds `ОКНТТР`.
+    
+    **Parameters:**
+    - `text` - the text to find;
+    - `rectangles` - the screen areas to search in; `null` or an empty array searches the whole screen;
+    - `searchTime` - how long to keep searching, in seconds; less than 1 counts as 1.
+    
+    **Returns:**  
+    [`DroidTextMatch`](#droidtextmatch) - the text found and its box on the screen: a tap at `Center` lands right on the words found. When the text was not found, `Found` is `false`.
+
+- **`DroidTextMatch FindText(string[] texts, Rectangle[] rectangles, int searchTime)`**  
+    Searches for any of the texts. If several are on the screen, the first one in the list is chosen, and `Query` returns it.
+    
+    **Parameters:**
+    - `texts` - the texts to find, the preferred first;
+    - `rectangles` - the search areas;
+    - `searchTime` - how long to keep searching, in seconds.
+    
+    **Returns:**  
+    [`DroidTextMatch`](#droidtextmatch); when none of the texts was found, `Found` is `false`.
+    
+    **Description:**  
+    When the screen could not be recognized (the [**recognition host on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer) is unreachable, for example), the method throws an exception "Could not recognize the text on the screen". How recognition works and where it doesn't help is told in [**OCR text**](../pm/Interface/ElementTree#ocr-text).
+
+#### Example  
+```csharp
+var screen = instance.DroidInstance.Screen;
+var input = instance.DroidInstance.Input;
+
+var login = screen.FindText("Sign in", null, 10); // Wait up to 10 seconds for "Sign in" to show up
+if (!login.Found)
+	throw new Exception("The Sign in button was not found");
+input.Tap(login.Center.X, login.Center.Y); // Tap the word found
+
+var result = screen.FindText(new[] { "Done", "Error" }, null, 30); // Whichever shows up first
+project.SendInfoToLog("On the screen: " + result.Query);
+```
+
+---
+
 ### GetScreenSize
 
 - **`Size GetScreenSize()`**  
@@ -412,6 +458,44 @@ var lowerHalf = screen.PercentToRectangle(0, 50, 100, 100); // The lower half of
 var point = screen.FindPixel("#FF0000", new[] { lowerHalf }, 10); // Look for a red pixel only there
 if (point.IsEmpty)
 	throw new Exception("Pixel not found");
+```
+
+---
+
+### RecognizeText
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+- **`DroidScreenText RecognizeText(Rectangle[] rectangles)`**  
+    Recognizes the text on the screen (OCR) and returns its lines and words with their boxes in screen pixels. The result can be searched without recognizing the screen again. Text that is not in the element tree, in games for example, is read too. Russian and English text is recognized.
+    
+    **Parameters:**
+    - `rectangles` - screen areas to recognize the text in; `null` or an empty array reads the whole screen. With areas, recognition is faster.
+    
+    **Returns:**  
+    [`DroidScreenText`](#droidscreentext) - the recognized text of the screen. A screen the app protects from screenshots reads as empty.
+    
+    **Description:**  
+    When the screen could not be recognized, the method throws an exception "Could not recognize the text on the screen", as [`FindText`](#findtext) does.
+
+#### Example  
+```csharp
+var screen = instance.DroidInstance.Screen;
+
+var text = screen.RecognizeText(null); // The whole screen
+project.SendInfoToLog(text.Text); // All the text, one line of the screen per line
+
+if (text.Contains("Confirm sign-in")) // A search on the snapshot does not read the screen again
+{
+	var ok = text.Find("OK");
+	if (ok.Found)
+		instance.DroidInstance.Input.Tap(ok.Center.X, ok.Center.Y);
+}
+
+var lowerHalf = screen.RecognizeText(new[] { screen.PercentToRectangle(0, 50, 100, 100) }); // Only the lower half of the screen
+foreach (var line in lowerHalf.Lines)
+	project.SendInfoToLog(line.Text + " " + line.Bounds);
 ```
 
 ---
@@ -521,4 +605,39 @@ screen.SetCaptureScreenQuality(10); // Highest quality - more accurate search, b
 screen.SetCaptureScreenQuality(0); // Lowest quality - faster
 ```
 
+_______________________________________________
+## Recognized text.
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+### DroidScreenText
+
+The recognized text of the screen that [`RecognizeText`](#recognizetext) returns. Searching it does not recognize the screen again.
+
+- **`DroidTextLine[] Lines`** - the lines, top to bottom and left to right; empty when nothing was read.  
+- **`string Text`** - all the text read, one line of the screen per line.  
+- **`bool Contains(string text)`** - whether the text is on the screen, compared as `Find` does.  
+- **`DroidTextMatch Find(string text)`** - finds the text within one line. Case, spaces and look-alike Latin and Cyrillic letters make no difference.  
+- **`DroidTextMatch Find(string[] texts)`** - finds the first of the texts, in the order of the list, that is on the screen.  
+
+### DroidTextLine and DroidTextWord
+
+A line of the screen and a word of a line.
+
+- **`string Text`** - the text as read.  
+- **`double Score`** - how sure the recognition is, from 0 to 1.  
+- **`Rectangle Bounds`** - the box in screen pixels.  
+- **`DroidTextWord[] Words`** - the words of the line with their own boxes, left to right; only `DroidTextLine` has them.  
+
+### DroidTextMatch
+
+What a search found: which of the texts asked for, the fragment of the line and its box.
+
+- **`bool Found`** - whether the text was found.  
+- **`string Query`** - the text asked for that was found; for a list, the one chosen from it.  
+- **`string Text`** - the fragment of the line as read.  
+- **`Rectangle Bounds`** - the box of the fragment found, in screen pixels.  
+- **`Point Center`** - the centre of `Bounds`: a tap there lands on the fragment.  
+- **`DroidTextLine Line`** - the whole line the fragment is in.  
 _______________________________________________

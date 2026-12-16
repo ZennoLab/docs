@@ -274,7 +274,7 @@ Proxy settings via **Clash** — an advanced proxy client with traffic routing r
     DNS servers.
     
     **Description:**  
-    Specifies the DNS list (e.g. `8.8.8.8, 1.1.1.1`). The addresses are separated by a comma, a semicolon, a space or a line break. Clash queries servers with a `tcp://`, `tls://` or `https://` prefix through the proxy, and servers without a prefix or with `udp://` directly.
+    Specifies the DNS list (e.g. `8.8.8.8, 1.1.1.1`). The addresses are separated by a comma, a semicolon, a space or a line break. Clash queries servers with a `tcp://`, `tls://` or `https://` prefix through the proxy, and servers without a prefix or with `udp://` directly. With an HTTP proxy `https://` is the safer choice, for example `https://dns.google/dns-query`: many HTTP proxies don't let `tcp://` and `tls://` through. When the proxy refuses the server, a warning appears in the log.
 
 ---
 

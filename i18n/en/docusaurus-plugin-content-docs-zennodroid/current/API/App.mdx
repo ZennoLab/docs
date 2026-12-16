@@ -993,10 +993,12 @@ The camera is replaced by the **ZennoVCam** module for LSPosed: the substitution
     
     **Parameters:**
     - `packageName` — package name of the target app;
-    - `videoSource` — path to the video. Either a local path on the PC (e.g. `c:\source.mp4`), which is pushed to the device, or a path that already exists on the device (starts with `/`, e.g. `/sdcard/Download/source.mp4`), which is copied without a PC transfer. An empty string disables the substitution and returns the real camera.
+    - `videoSource` — path to the video or picture. Either a local path on the PC (e.g. `c:\source.mp4`), which is pushed to the device, or a path that already exists on the device (starts with `/`, e.g. `/sdcard/Download/source.mp4`), which is copied without a PC transfer. An empty string disables the substitution and returns the real camera.
     
     **Description:**  
     Any container MediaCodec can decode works (`.mp4`, `.mkv`, `.webm`, `.3gp`, `.m4v`, `.mov`), and the resolution of the video need not match what the app requests.
+    
+    Starting from ZennoDroid 2.6.4.0, a picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, can be passed instead of a video. Windows N editions need the Media Feature Pack installed for that. If the file is neither a picture nor a video, the method fails with an error right away.
     
     The video is cached on the device by its content hash, so pushing the same file again — or reusing it for another app — does not transfer it a second time.
     
@@ -1018,7 +1020,7 @@ The package name of the default Camera app differs from device to device. To fin
     
     **Parameters:**
     - `packageName` — package name of the target app;
-    - `videoSource` — path to the video on the PC or on the device, or an empty string to disable the substitution;
+    - `videoSource` — path to the video or picture on the PC or on the device, or an empty string to disable the substitution;
     - `loop` — restart the video when it ends. When `false`, the last frame remains on screen;
     - `mute` — suppress the audio track of the video. Pass `false` to play the sound;
     - `photo` — let a camera app finish saving a photo.
@@ -1028,7 +1030,7 @@ The package name of the default Camera app differs from device to device. To fin
     
     **Parameters:**
     - `packageName` — package name of the target app;
-    - `videoSource` — path to the video on the PC or on the device, or an empty string to disable the substitution;
+    - `videoSource` — path to the video or picture on the PC or on the device, or an empty string to disable the substitution;
     - `loop` — restart the video when it ends;
     - `mute` — suppress the audio track of the video;
     - `photo` — let a camera app finish saving a photo;

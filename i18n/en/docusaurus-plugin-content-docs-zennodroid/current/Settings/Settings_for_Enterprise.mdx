@@ -10,12 +10,15 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 
 ## Description  
-This tab has various options for configuring a real Android device. They're also suitable if you're working with a Bluestacks emulator.
+Here are the settings for real Android devices, and they suit the BlueStacks emulator as well. Starting from ZennoDroid 2.6.4.0 they are split into two tabs:
+- [**General**](#the-general-tab) - the device, image capture, text recognition, taps, character input delays, animation and mock locations.
+- [**Advanced**](#the-advanced-tab) - the method of traffic proxying, the character input method and the settings for devices with root access.
 
-![for Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic2.png)
+![The General tab of the Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic2.png)
 :::info An asterisk `*` next to a setting means it only works on rooted devices
 :::
 _______________________________________________     
+## The General tab  
 ### Use default device  
 This setting lets you pick the device that will be used by default in Project Maker, as long as you haven't chosen another device. When selected, this device will be ignored by ZennoDroid when randomly picking from the available list.
 
@@ -36,6 +39,25 @@ Three levels: **Very low**, **Low** and **High**. The lower the quality, the lig
 
 The setting is unavailable while the capture method is **Manually**. In code the quality is changed with the [**SetCaptureScreenQuality**](../API/Screen#setcapturescreenquality) method.
 _______________________________________________ 
+### Text recognition  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Where the text on the screen is recognized - for the [**OCR text in the element tree**](../pm/Interface/ElementTree#ocr-text) and the [**FindText**](../API/Screen#findtext) and [**RecognizeText**](../API/Screen#recognizetext) methods:  
+- **On CPU**. The default.  
+- **On GPU**. Several times faster, and loads the processor less, which tells when there are many devices. It needs a discrete graphics card with DirectX 12 and Windows 10 version 1903 or later. Recognition then takes about 2 GB of memory and about 1 GB of the card's memory. If the card doesn't fit, the text is recognized on the processor.  
+
+The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart.  
+With the [**Recognition host**](#recognition-host) set to **At an address** the setting is unavailable: the processor or the graphics card is chosen when the service is installed on the other computer.  
+_______________________________________________ 
+### Recognition host  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+Where the text recognition runs:  
+- **On this computer**. The default.  
+- **At an address**. The ZennoOcr service on another computer of the local network recognizes the text, and the processor of this computer spends nothing on recognition. Enter the name or IP address of the computer with the service and the port after a colon, for example `192.168.1.5:7790`, and the access key of the service in the **Key** field. If the service is unreachable or the key is wrong, no text is recognized.  
+
+The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart. How to install the service and where to get its address and key is told in [**Recognition on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer).  
+_______________________________________________ 
 ### Timeout waiting for device loading  
 This setting lets you set a timeout for connecting to the device.
 _______________________________________________ 
@@ -55,7 +77,7 @@ _______________________________________________
 ### Random click margin from the edge  
 :::info **Available starting from ZennoDroid 2.6.3.0.**
 :::
-Keeps a tap with the **At random** offset in the [**Perform event**](../Android/Enterprise/RunEvent#coordinates-of-touch-point) action off the element's edges: the point is chosen no closer to each edge than the set percent of the element's width and height. 10% by default, from 0 to 50%. An element too small for that margin is tapped in its center.
+Keeps a tap at a random point (the **At random** option in the [**Perform event**](../Android/Enterprise/RunEvent#coordinates-of-touch-point) action) off the element's edges: the margin from each edge is the set percent of the element's width and height. 10% by default, from 0 to 50%. A too small element is tapped in its center.
 _______________________________________________
 ### Random delay deviation when entering characters  
 Used in [**Keyboard emulation**](../Android/pro-lite/Keyboard) and [**Set value**](../Android/pro-lite/SetValue) actions. Lets you set a variation in the delay from the specified value.
@@ -65,19 +87,23 @@ _______________________________________________
 ### Delay before and after entering characters  
 Just like the previous setting, this one is used in [**Keyboard emulation**](../Android/pro-lite/Keyboard) and [**Set value**](../Android/pro-lite/SetValue) actions to set up delays.
 _______________________________________________ 
+### Disable animation 
+This option lets you turn off all system animations. We recommend checking this box since smooth transitions really slow the device down.
+_______________________________________________
+### Enable mock locations  
+This option is used for setting a custom device location with the [**Set Geo-location**](../Android/Enterprise/Utilities_Ent#set-geo-location) action.
+_______________________________________________ 
+## The Advanced tab  
+![The Advanced tab of the Enterprise version](./assets/Settings_for_Android/Settings_for_Android_pic5.png)
+
 ### The method of traffic proxying  
 ZennoDroid lets you pick how to proxy traffic for the [**Set proxy**](../Android/Enterprise/setting#how-to-set-up-a-proxy) action. By default, it uses Proxifier.
-
-![Traffic proxying](./assets/Settings_for_Android/Settings_for_Android_pic4.png)
 - **Proxifier** — the traffic is routed to the computer and proxied there.
-- **Use ProxyBridge** (starting from 2.6.3.0) — the phone's traffic goes through the computer too, but there it is intercepted at the packet level instead of by Proxifier: SOCKS5 and HTTP proxies, and UDP goes through the proxy or is blocked when the proxy doesn't carry it. The checkbox turns off Proxifier, Redsocks and Clash. Administrator rights are required, and ProjectMaker and ZennoDroid already run with them.
-- **Redsocks** — a transparent redirector of TCP/UDP connections into a proxy, on the device itself.
+- **Use ProxyBridge** (starting from 2.6.3.0) — works instead of Proxifier: the phone's traffic goes through the computer too, but without Proxifier. Supports SOCKS5 and HTTP proxies; UDP goes through the proxy, or is blocked when the proxy doesn't carry it. The checkbox unchecks Proxifier, Redsocks and Clash.
+- **Redsocks** — sends connections into the proxy right on the device.
 - **Clash** — rule-based proxying that wraps the whole of the UDP traffic.
 
 Every method is described in detail in [**Traffic Proxying (Enterprise)**](./Proxy_Traffic_Ent).
-_______________________________________________ 
-### Disable animation 
-This option lets you turn off all system animations. We recommend checking this box since smooth transitions really slow the device down.
 _______________________________________________ 
 ### Character input method  
 Lets you pick the best way to emulate text input:
@@ -90,9 +116,6 @@ Lets you pick the best way to emulate text input:
 :::
 
 Every method is described in detail in [**Input Methods**](./InputMethods).
-_______________________________________________
-### Enable mock locations  
-This option is used for setting a custom device location with the [**Set Geo-location**](../Android/Enterprise/Utilities_Ent#set-geo-location) action.
 _______________________________________________
 ### Settings for devices with root access
 These settings are needed for the [**Save/Restore app data**](../Android/Enterprise/App#save-applications-data) actions. We don't recommend changing them unless necessary.

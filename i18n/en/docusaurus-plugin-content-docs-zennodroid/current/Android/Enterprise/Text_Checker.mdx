@@ -18,7 +18,7 @@ There are two ways:
 - Through the canvas right-click menu:  
 **Add Action → Android → Check for text**.
 
-![How to add it to the project?](../assets/Text_Checker/Text_Checker_pic1.png)
+![How to add it to the project?](../assets/Text_Checker/Text_Checker_pic4.png)
 
 - Through the device window right-click menu:  
 **Hover your mouse over the text → Right-click → Create text presence check**.
@@ -40,4 +40,12 @@ An array of strings that contains text displayed on the screen, meaning the valu
 
 ### Wait before execution
 Set the number of seconds for the action to wait before it starts.
+
+### Wait for the text no longer than
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+How many seconds to keep checking the screen until the text you need appears on it. If the field is empty, the action checks the screen once and picks a branch right away.
+
+### Screen scrolling
+Starting from ZennoDroid 2.6.4.0, if the text is not on the screen, the action scrolls the screen once (no more than the set number of swipes) and then keeps waiting. The settings are the same as in the [**Rise Event**](./RunEvent#screen-scrolling) action.
 _______________________________________________

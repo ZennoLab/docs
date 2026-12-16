@@ -14,7 +14,10 @@ ZennoDroid lets you choose how to proxy traffic when running the [**Set Proxy**]
 
 You can set up your preferences under the [**Android Settings**](../Android/Enterprise/setting#how-to-set-up-a-proxy) tab. By default, **Proxifier** is used.
 
-![Description](./assets/Proxy_Traffic/Proxy_Traffic_pic2.png)
+Starting from version 2.6.4.0 you can give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node instead of a proxy. The Clash, ProxyBridge and Proxifier methods accept it - see [**Proxy Links**](./Proxy_Links) for details.
+
+![Traffic proxying methods](./assets/Proxy_Traffic/Proxy_Traffic_pic3.png)  
+An asterisk `*` next to a method means it only works on rooted devices.
 _______________________________________________
 ### [Proxifier](https://proxifier.com/)
 This is a powerful and flexible program that reroutes internet traffic through a proxy server. It even lets apps that don't have built-in proxy support use one.
@@ -32,9 +35,9 @@ __________________________________________
 :::
 An alternative to Proxifier. The phone's traffic is tunneled into a VPN with Gnirehtet and passed to the PC as well, but there it is intercepted at the packet level. So UDP doesn't get past the proxy either: through a SOCKS5 proxy with UDP support it goes through the proxy, and through the others it is blocked.
 
-HTTP and SOCKS5 proxies are supported, with or without authorization. SOCKS4 is set up only through Proxifier. The phone doesn't need root.
+HTTP and SOCKS5 proxies are supported, with or without authorization, and starting from version 2.6.4.0 [**node links**](./Proxy_Links) as well. SOCKS4 is set up only through Proxifier. The phone doesn't need root.
 
-The ZennoDroid installer puts everything needed in place: no separate program or Windows service is required. ProxyBridge needs administrator rights, and ProjectMaker and ZennoDroid already run with them. Changing the proxy restarts the tunnel, and the phone's open connections drop.
+The ZennoDroid installer puts everything needed in place: no separate program or Windows service is required. When the proxy changes, the phone's open connections drop.
 __________________________________________
 ### Redsocks
 This utility is used to redirect network traffic through a proxy server, so you don't have to manually set up a proxy for each app. It transparently redirects TCP/UDP connections to the proxy.

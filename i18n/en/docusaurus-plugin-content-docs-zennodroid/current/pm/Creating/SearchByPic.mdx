@@ -26,7 +26,7 @@ _______________________________________________
 ### Search area.  
 ![Selecting area](./assets/SearchByPic/SearchByPic_pic3.png)  
 
-You can change the area with a special dashed square. Move your cursor over the white dots, hold and drag to resize as needed. The bigger the search area, the more resources are needed. **You should highlight a unique part of the element**, something that stands out in color. For example, if you're highlighting a button, you don't need to highlight the whole thing—it usually has a lot of flat color.
+You can change the area with a special dashed square. Move your cursor over the white dots, hold and drag to resize as needed. The bigger the search area, the more resources are needed. **You should highlight a unique part of the element**, something that stands out in color. For example, if you're highlighting a button, you don't need to highlight the whole thing—it usually has a lot of flat color. The size of the area is limited; to move it, hold the cursor inside the square and drag.
 
 ![Target](./assets/SearchByPic/SearchByPic_pic4.png)  
 
@@ -59,11 +59,11 @@ _______________________________________________
 Choose the color mode for the image search.  
 - **RGB**. Searches by colored image.  
 - **Gray**. Image with gray shades only.  
-- **Black**. Black and white mode. It's best to keep *Match accuracy* at 90% or lower here.
+- **Black**. Black and white mode. It's best to keep *Accuracy* at 90% or lower here.
 :::tip **Search in Gray and Black modes is faster and loads the CPU less.**
 ::: 
 
-| RGB              | Gray | Black (Threshold 140) |
+| RGB              | Gray | Black |
 | :----------------: | :------: | :----: |
 | ![RGB](./assets/SearchByPic/SearchByPic_pic9.png)        |   ![Gray](./assets/SearchByPic/SearchByPic_pic10.png)   | ![Black](./assets/SearchByPic/SearchByPic_pic11.png) |
   
@@ -87,19 +87,20 @@ Once you've highlighted the area you want, click "Search". If the target fragmen
 </details>
 
 ### Hiding part of the image.  
-To make sure the search doesn't find anything extra, you can hide part of the image. Just click **the butterfly button** at the bottom of the device window, then click the area you want to hide, and run the search again.
+To make sure the search doesn't find anything extra, you can hide part of the image. Click the **"…"** button under the device window and choose **Other actions → Cover part of image**: a covered area appears in the middle of the screen. Click the spot you want to hide to move the area there, and run the search again. Choosing **Cover part of image** once more removes the covered area.
 
-![Hiding](./assets/SearchByPic/SearchByPic_pic14.png)
+![Hiding](./assets/SearchByPic/SearchByPic_pic14.gif)
 ## "More" tab.  
 ![Advanced](./assets/SearchByPic/SearchByPic_pic15.png)  
 This tab shows up once you've added the action to your project. The options:
-- **Waiting for element**. Time (in seconds) the action will wait for the element to appear. In [*Recording settings*](../../Settings/Record_and_InputMethods) you can set the default search time for all new actions.
+- **Wait before execution**. Pause in seconds before the action runs; if "from" and "to" differ, the pause is picked at random between them.
+- **Wait no longer than**. Time (in seconds) the action will wait for the element to appear. In [*Recording settings*](../../Settings/Record_and_InputMethods) you can set the default search time for all new actions.
 - **Look in**. Here you can set the area manually or using variables. Starting with ZennoDroid 2.6.3.0, the borders can also be set in percent of the screen: X of the width, Y of the height, for example X from `0%` to `50%` is the left half of the screen. Pixels and percent can be mixed; separate the decimal part of a percent with a dot here: `12.5%`.
 - **Save found coordinates.** This section lets you save the coordinates of the top-left corner of the found element as variables.
 _______________________________________________
 ## Example of use.  
-Let's say you need to make a new note in the **Notes** app:
-1. Highlight a unique area on the new note button. The left screenshot shows a good selection, the right one shows what you shouldn't do.  
+Let's say you need to add an alarm in the **Clock** app:
+1. Highlight a unique area on the add alarm button. The left screenshot shows a good selection, the right one shows what you shouldn't do.  
 
 ![Right](./assets/SearchByPic/SearchByPic_pic16.png) ![Wrong](./assets/SearchByPic/SearchByPic_pic17.png)  
 

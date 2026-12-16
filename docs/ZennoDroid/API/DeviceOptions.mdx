@@ -17,6 +17,19 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 ## Свойства
 
 
+### AccessibilityVisible
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`bool? AccessibilityVisible { get; set; }`**  
+    Показывает приложениям настоящее состояние специальных возможностей.
+    
+    **Описание:**  
+    По умолчанию, пока модель устройства подменена, приложения видят специальные возможности выключенными и не замечают автоматизацию. Но некоторые приложения тогда не показывают свои элементы в дереве элементов - для них задайте `true`. `false` или пустое значение - как по умолчанию. Действует на приложения, запущенные после применения настроек.
+
+---
+
 ### AddCanvasNoise
 
 - **`bool? AddCanvasNoise { get; set; }`**  
@@ -65,6 +78,7 @@ options.AddCanvasNoise = true; // Добавить шум Canvas
 options.AddGpu = true; // Добавить поддельный GPU
 options.AddWebView = true; // Включить доступ JavaScript к WebView
 options.AddWiFiEmulation = true; // Эмулировать WiFi при отключенном интернете
+options.AccessibilityVisible = true; // Показать приложениям настоящее состояние специальных возможностей
 
 var json = instance.DroidInstance.Settings.GenerateRandomLSPosedSettings(filter, options); // Сгенерировать случайные данные для подмены LSPosed на основе фильтра и опций
 instance.DroidInstance.Settings.SetLSPosedSettings(json); // Применить подменённые данные

@@ -1,0 +1,87 @@
+---
+sidebar_position: 11.5
+sidebar_label: Proxy Links
+title: Proxy Links | ZennoDroid Documentation | ZennoLab
+description: Proxy Links - section of the official ZennoDroid documentation by ZennoLab. Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard and AmneziaWG nodes on phones and emulators
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Proxy Links: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard
+<DisclaimerNotice />
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+## Description
+Instead of an HTTP or SOCKS proxy you can give a link to a node, as VPN services and server panels hand it out, or a whole WireGuard config. The device's traffic then goes through that node.
+
+A link is accepted by:
+- the **Set Proxy** action - on [phones](../Android/Enterprise/setting#how-to-set-up-a-proxy) and [emulators](../Android/pro-lite/setting#how-to-set-up-a-proxy);
+- the **Set proxy** window of the device window - of a [phone](../pm/Interface/DeviceWindow) and of an [emulator](../pm/Interface/DeviceWindowEmulator);
+- the [**SetProxy**](../API/Proxy#setproxy) method in C# code.
+_______________________________________________
+## Which links fit
+
+| Protocol | What to give |
+| --- | --- |
+| Shadowsocks | an `ss://` link, with the `obfs-local` and `v2ray-plugin` plugins too |
+| VMess | a `vmess://` link |
+| VLESS | a `vless://` link, with REALITY too |
+| Trojan | a `trojan://` link |
+| Hysteria2 | a `hysteria2://` or `hy2://` link |
+| WireGuard | a `wireguard://` or `wg://` link, or the text of the whole config |
+| AmneziaWG | the text of the whole config |
+| AmneziaVPN | a `vpn://` connection key with the AmneziaWG or WireGuard protocol |
+
+- A link has to name one node. A subscription address with a list of nodes doesn't fit: take the link of the node you need from a VPN client.
+- Only an AmneziaVPN key made with the Share button on your own Amnezia server fits: Premium and Free subscription keys and the full access key to a server won't do. For the XRay protocol, take a `vless://` link from AmneziaVPN.
+
+If a link has an error, setting the proxy fails with a message about it, for example: "The proxy link vless:// lacks the required parameter pbk". The device's proxy doesn't change then.
+_______________________________________________
+## Proxying methods
+
+| Method | Phone | Emulator |
+| --- | --- | --- |
+| Clash, including through the computer's internet connection | yes, root needed | no |
+| ProxyBridge | yes | yes |
+| Proxifier | yes | yes |
+| Redsocks | no | no |
+
+If the chosen method doesn't support the link, setting the proxy fails with a hint, for example: "On an emulator the Clash proxy way does not support VLESS. Choose ProxyBridge or Proxifier". The device keeps its proxy.
+
+- **Clash.** The node runs in Clash on the phone itself. With the "Use computer's internet connection" checkbox on, the phone connects to the node's server through the computer.
+- **ProxyBridge and Proxifier.** The computer connects to the node: the device's traffic goes through it to the node's server. The phone needs no root.
+_______________________________________________
+## UDP and DNS
+- **Clash.** The apps' UDP (QUIC and WebRTC, for example) goes through the node if the node's server lets it through. DNS goes as set in the [**Clash**](../Android/Enterprise/setting#clash) settings.
+- **ProxyBridge.** UDP and DNS go through the node. If the node's server is unreachable, no traffic goes around the node.
+- **Proxifier.** TCP goes through the node, and UDP goes as with a plain proxy through Proxifier. To have UDP go through the node as well, choose ProxyBridge.
+
+On a phone with ProxyBridge and Proxifier the DNS queries go through the node to the servers of the **DNS addresses** field, as with a plain proxy through the [**computer's internet connection**](./Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet).
+_______________________________________________
+## Traffic recording
+The [**Traffic**](../pm/Interface/Traffic_Window#content-decryption) window decrypts the phone's requests with a proxy link as well - with ProxyBridge, Proxifier and Clash. With Clash the traffic goes to the node's server through the computer while recording, and sites still see the node's address.
+_______________________________________________
+## C# example
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// A VLESS node through Clash on the phone, to the node's server through the computer's internet connection
+proxy.SetProxy("vless://<uuid>@vpn.example.com:443?security=reality&sni=www.microsoft.com&fp=chrome&pbk=<key>&sid=<id>&flow=xtls-rprx-vision&type=tcp#node",
+    new DroidProxySettings.ClashViaPC());
+```
+```csharp
+var proxy = instance.DroidInstance.Proxy;
+
+// A WireGuard or AmneziaWG config from a file - through ProxyBridge, on a phone or an emulator
+var config = System.IO.File.ReadAllText(@"C:\VPN\wg0.conf");
+proxy.SetProxy(config, new DroidProxySettings.ProxyBridge());
+
+// What the device has: the link, and for a config the wireguard:// link made from it
+var current = proxy.GetProxy();
+```
+_______________________________________________
+## Useful links
+- [**Traffic Proxying (Enterprise)**](./Proxy_Traffic_Ent).
+- [**Traffic Proxying**](./Proxy_Traffic).
+- [**Proxy API**](../API/Proxy).

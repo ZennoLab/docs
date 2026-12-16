@@ -60,6 +60,19 @@ Use this action to wipe all user data.
 
 If you check ***Clear only cache***, only the cache will be deleted, leaving everything else intact.
 _______________________________________________
+### Reset App Set ID.
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Reset App Set ID](../assets/App/App_pic29.png)  
+Resets the App Set ID of an app, the ID Google Play services give the app. The old value is dropped, and the app gets a new one the next time it asks. Google Play services and the app itself are closed for this.
+
+Apps of one developer installed from Google Play can share an App Set ID: resetting it for one of them resets it for all.
+
+In code the same is done by the [**ResetAppSetId**](../../API/App#resetappsetid) method.
+
+:::danger **Root mode and Google Play services are required for this action.**
+:::
+_______________________________________________
 <Link id="сохранить-данные-приложения" />
 
 ### Saving of application's data.  
@@ -102,6 +115,29 @@ _______________________________________________
 
 This action collects cookies from apps that display web content; the cookies are returned in json format.
 You can then work with this data using the [**JSON and XML processing**](../../Data/JSON_XML) action.
+
+Starting from ZennoDroid 2.6.4.0, the cookies it gets can be filtered:
+- *Domains*. Comma-separated domains, together with their subdomains. An empty field means any domain.
+- *Names*. Exact cookie names, comma-separated. An empty field means any name.
+- *Persistent only*, *Secure only*, *HttpOnly only*. Take only persistent cookies (no session ones), only cookies with the Secure flag or only those with the HttpOnly flag.
+_______________________________________________
+### Import cookies to the app.
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Import cookies to the app](../assets/App/App_pic26.png)  
+Writes cookies to Chrome or to another app with a built-in browser (WebView).
+- *Cookies (JSON)*. An array of cookies in the form [**Get cookies from the app**](#get-cookies-from-the-app) returns it, usually a variable macro.
+- *Clear the storage before the import*. Delete all the app's cookies first. Without the checkbox the cookies are added to the ones already there, and matching ones are updated.
+
+The action puts a JSON report into the variable. The app is closed for the import. Root is required, and the app must have been launched at least once.
+_______________________________________________
+### Delete the app's cookies.
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Delete the app's cookies](../assets/App/App_pic30.png)  
+Deletes cookies from the app's storage. Which cookies to delete is set by the same fields as in [**Get cookies from the app**](#get-cookies-from-the-app): *Domains*, *Names*, *Persistent only*, *Secure only* and *HttpOnly only*. With all of them empty, every cookie of the app is deleted.
+
+The action puts a JSON report into the variable. The app is closed for the deletion. Root is required.
 _______________________________________________
 ### Get notifications.
 ![Get notifications](../assets/App/App_pic11.png)  

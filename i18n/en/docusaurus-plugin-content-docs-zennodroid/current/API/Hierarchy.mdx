@@ -14,12 +14,39 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 `IDroidHierarchyAPI` provides access to the UI element tree of the current device screen. Used to retrieve the UI structure as an XML tree of all elements and their relationships.
 
 _______________________________________________
+## Properties
+
+### OcrTreeMode
+
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+
+- **`DroidOcrTreeMode OcrTreeMode { get; set; }`**  
+    Whether to add the text recognized on the screen (OCR) to the element tree. This is the tree `GetLayout` and [`AppiumDriver.GetRawSource()`](./AppiumDriver#getrawsource) return, the one XPath searches and element actions use. The mode is off by default and can be changed at any moment.
+    
+    **Values:**
+    - `DroidOcrTreeMode.Off` - the tree as the device gives it;
+    - `DroidOcrTreeMode.FillNodes` - empty elements get the recognized text that falls on them, with the attributes `text-source="ocr"` and `confidence` (how sure the recognition is, 0 to 1);
+    - `DroidOcrTreeMode.FillAndAddNodes` - the same, and lines that found no place are added to the tree as separate `ocr.Text` elements.
+    
+    **Description:**  
+    The mode is for screens whose tree has the elements but not their text, in games and in some apps and web pages, for example. The modes and the limits of recognition are told in [**OCR text**](../pm/Interface/ElementTree#ocr-text). In the device window the mode is switched by [**Other actions → OCR text in the tree**](../pm/Interface/DeviceWindow#other-actions).
+
+#### Example  
+```csharp
+var hierarchy = instance.DroidInstance.Hierarchy;
+
+hierarchy.OcrTreeMode = DroidOcrTreeMode.FillNodes; // Nodes without text take the text off the screen
+var xml = hierarchy.GetLayout(); // //*[@text='Sign in'] now finds a button that has no text in the tree, too
+hierarchy.OcrTreeMode = DroidOcrTreeMode.Off; // Back to the tree as it is
+```
+_______________________________________________
 ## Methods
 
 ### GetLayout
 
 - **`string GetLayout()`**  
-    Returns the XML tree of the current screen with the full UI element hierarchy and element attributes (`bounds`, `text`, `resource-id`, `class`, etc.). The XML is post-processed: fully-qualified Java package prefixes are stripped from element tag names, so node names stay short and human-readable (e.g. `android.widget.TextView` becomes `TextView`). To get the unprocessed XML, use [`AppiumDriver.GetRawSource()`](./AppiumDriver#getrawsource).
+    Returns the XML tree of the current screen with the full UI element hierarchy and element attributes (`bounds`, `text`, `resource-id`, `class`, etc.). The XML is post-processed: fully-qualified Java package prefixes are stripped from element tag names, so node names stay short and human-readable (e.g. `android.widget.TextView` becomes `TextView`). To get the unprocessed XML, use [`AppiumDriver.GetRawSource()`](./AppiumDriver#getrawsource). With [`OcrTreeMode`](#ocrtreemode) on, the tree carries the text recognized on the screen too.
     
     **Returns:**  
     An XML string with the UI element hierarchy (with package-name prefixes removed from tag names).

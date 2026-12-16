@@ -10,7 +10,7 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 ## Описание
 
-`ILSPosedAPI` предназначен для управления модулями **LSPosed** на Android-устройстве в среде ZennoDroid. Позволяет включать/отключать модули, управлять списком приложений, к которым они применяются, а также выполнять резервное копирование и восстановление.
+`ILSPosedAPI` предназначен для управления модулями **LSPosed** на Android-устройстве в среде ZennoDroid. Позволяет включать/отключать модули, управлять списком приложений, к которым они применяются, а также выполнять резервное копирование и восстановление. Методы `*InvalidateInlineHooks` задают приложения, в которых LSPosed снимает свои inline-хуки.
 ## Свойства
 
 ### ModuleName
@@ -40,6 +40,27 @@ lspHelper.EnableModule(); // Включить модуль
 _______________________________________________
 ## Методы
 
+
+### AddInvalidateInlineHooks
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`void AddInvalidateInlineHooks(params string[] packageNames)`**  
+    Добавляет приложения в список **Invalidate inline hooks** LSPosed 2.2.1 (настройки LSPosed, раздел **Framework**). В этих приложениях LSPosed снимает свои inline-хуки: так запускаются приложения, которые не работают под LSPosed или замечают его. Действует со следующего запуска приложения, перезагрузка не нужна. LSPosed предупреждает, что некоторые приложения с этой настройкой могут работать неправильно.
+    
+    Список общий для LSPosed и не зависит от [`ModuleName`](#modulename). В окне устройства он на вкладке [**Inline hooks**](../pm/Interface/DeviceWindow#настройки-lsposed) окна **Настройки LSPosed**.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+var lspHelper = new LSPosedHelper(instance.DroidInstance);
+lspHelper.AddInvalidateInlineHooks("com.example.app1"); // LSPosed снимет свои хуки в приложении при следующем запуске
+```
+
+---
 
 ### AddPackages
 
@@ -145,6 +166,25 @@ return lspHelper.GetCLIStatus();
 
 ---
 
+### GetInvalidateInlineHooks
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`string[] GetInvalidateInlineHooks()`**  
+    Получает список **Invalidate inline hooks** LSPosed: приложения, в которых LSPosed снимает свои inline-хуки (см. [`AddInvalidateInlineHooks`](#addinvalidateinlinehooks)).
+    
+    **Возвращает:**  
+    Имена пакетов, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+var lspHelper = new LSPosedHelper(instance.DroidInstance);
+return string.Join(",", lspHelper.GetInvalidateInlineHooks()); // Приложения списка через запятую
+```
+
+---
+
 ### Open
 
 - **`void Open()`**  
@@ -153,6 +193,25 @@ return lspHelper.GetCLIStatus();
 #### Пример.
 ```csharp
 new LSPosedHelper(instance.DroidInstance).Open(); // Открыть интерфейс LSPosed
+```
+
+---
+
+### RemoveInvalidateInlineHooks
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`void RemoveInvalidateInlineHooks(params string[] packageNames)`**  
+    Убирает приложения из списка **Invalidate inline hooks** LSPosed, остальные приложения остаются. Действует со следующего запуска приложения, перезагрузка не нужна.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+var lspHelper = new LSPosedHelper(instance.DroidInstance);
+lspHelper.RemoveInvalidateInlineHooks("com.example.app1"); // Со следующего запуска LSPosed снова ставит хуки в приложении
 ```
 
 ---
@@ -202,6 +261,25 @@ lspHelper.RestoreAllModules(@"C:\lsposed\all_modules.gz"); // Восстанов
 var lspHelper = new LSPosedHelper(instance.DroidInstance);
 lspHelper.ModuleName = "com.zennolab.zennovcam"; // Модуль, настройки которого восстанавливаем
 lspHelper.RestoreModule("/sdcard/Download/zennovcam.gz"); // Восстановить из архива на устройстве
+```
+
+---
+
+### SetInvalidateInlineHooks
+
+:::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
+:::
+
+- **`void SetInvalidateInlineHooks(params string[] packageNames)`**  
+    Задаёт список **Invalidate inline hooks** LSPosed целиком: в нём остаются ровно эти приложения. Действует со следующего запуска приложений, перезагрузка не нужна.
+    
+    **Параметры:**
+    - `packageNames` — имена пакетов, например `com.android.chrome`.
+
+#### Пример.
+```csharp
+var lspHelper = new LSPosedHelper(instance.DroidInstance);
+lspHelper.SetInvalidateInlineHooks("com.example.app1", "com.example.app2"); // В списке останутся только эти приложения
 ```
 
 ---

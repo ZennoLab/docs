@@ -16,7 +16,7 @@ This action is used to set a value in an input field.
 Right-click on the workspace:
 **Add Action → Android → Set Value**
 
-![Add to Project](../assets/SetValue/SetValue_pic1.png)
+![Add to Project](../assets/SetValue/SetValue_pic11.png)
 _______________________________________________
 ## Working with the action
 ### Choosing the field to set the value  
@@ -74,11 +74,14 @@ Set the range **FROM** and **TO** (in seconds), and a random wait time will be c
 #### Wait no longer than
 If the element doesn't show up in the set time (in seconds), the action will fail with an error.
 
+#### Screen scrolling
+Starting from ZennoDroid 2.6.4.0, if the element is not on the screen, the action scrolls the screen and searches again. The settings are the same as in the [**Rise Event**](./RunEvent#screen-scrolling) action.
+
 #### Emulation
 You can set a delay for interacting with the emulator, from 15 to 5000 milliseconds. For this action, it means the text will be entered slowly, as if typing by hand. After all, it's almost impossible to type any word instantly in real life.
 _______________________________________________
 ## Example of use
-By default, there's a search box for Google Play on the main screen of the emulator. So let's try entering some text into it.
+For example, open Google Play on the **Search** tab and tap the search box at the top of the screen. Let's enter some text into it.
 
 ![Example of use](../assets/SetValue/SetValue_pic8.png)
 

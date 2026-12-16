@@ -21,7 +21,7 @@ export const VideoSample = ({source}) => (
 To open the context menu, right-click on an empty space.  
 Then select **Add Action → Android → Actions with Device**.  
 
-![Add Action](../assets/action/action_pic0.png)  
+![Add Action](../assets/action/action_pic15.png)  
 _______________________________________________
 ## How to select a device?  
 
@@ -34,14 +34,20 @@ This action lets you pick a device to work with.
 Enter the device's serial number or index (starts from zero). If you leave this empty, a random device will be chosen.
 - ***Regex***  
 If you choose this option, a random device will be picked from the list of all connected devices whose serial numbers match your Regex expression.
-- ***Put index/name in variable***  
-This lets you save the chosen device's name or index to variables. Usually this is used with random selection, so you know which device was picked.
+- ***List***  
+A random free device is taken from a project list, where each line holds a device serial number. If the list is empty or none of its devices is free, the action ends with an error.
+- ***Put index into variable*** and ***Put name into variable***  
+These save the index and name of the chosen device to variables. Usually they are used with random selection, so you know which device was picked.
 _______________________________________________
 ## How to start or restart a device?  
 This action starts a connection to the selected device and begins interacting with it, or restarts an existing connection.
 
-![Restart](../assets/action/action_pic10.png) 
-  
+![Restart](../assets/action/action_pic14.png) 
+
+#### Available settings:  
+- ***Image capture method***  
+**Default** uses the method from the [**program settings**](../../Settings/Settings_for_Enterprise#image-capture-method). **H.264**, **MJPEG** and **Manually** set the method for this start only.
+
 :::danger Before you start, make sure you've *selected* the device you want the program to work with.
 :::
 _______________________________________________
@@ -49,6 +55,23 @@ _______________________________________________
 This action stops a running device.   
 
 ![Stop](../assets/action/action_pic9.png)   
+_______________________________________________
+## How to reboot a phone?  
+:::info **Available starting from ZennoDroid 2.6.4.0.**
+:::
+![Reboot phone](../assets/action/action_pic13.png)  
+The *Reboot phone* action closes every ZennoDroid connection to the phone, as *Stop* does, and reboots it.  
+
+#### Available settings:  
+- ***Pause after the action, seconds***. How long to wait after the reboot command, so that the next action does not reach for the phone while it shuts down. 30 seconds by default.  
+
+The action does not wait for the phone to boot: afterwards the phone counts as stopped. Put [*Run/restart device*](#how-to-start-or-restart-a-device) next - it waits for the phone to boot, but no longer than the [**Timeout waiting for device loading**](../../Settings/Settings_for_Enterprise#timeout-waiting-for-device-loading).  
+
+:::warning **A phone connected over Wi-Fi comes back after a reboot only if adb over Wi-Fi stays on.**
+For example, after *Enable adb over Wi-Fi* in the [**device window**](../../pm/Interface/DeviceWindow). Otherwise connect the phone over USB.
+:::
+
+In code the same is done by the [**Reboot**](../../API/Action#reboot) method.  
 _______________________________________________
 ## How to rename a device?  
 Lets you change the name of the current device.  
