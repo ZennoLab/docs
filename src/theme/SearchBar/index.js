@@ -18,9 +18,10 @@ let defaultButtonText = null;
 
 /**
  * Миниатюра прошлого запроса в свёрнутой кнопке поиска: текст пишется прямо
- * в подпись кнопки (тот же стиль, что у «Поиск»/«Search»), длинный запрос
- * обрезается CSS-многоточием, кнопка не раздувается - её ширину по базовой
- * подписи замораживаем один раз. Полный запрос - в подсказке title.
+ * в подпись кнопки (тот же стиль, что у «Поиск»/«Search») и занимает всю
+ * свободную строку между лупой и клавишами - кнопка фиксированной ширины,
+ * поэтому запрос обрезается многоточием только у края строки, а не заранее.
+ * Полный запрос - в подсказке title.
  * Обновление строго императивное (без setState): перерисовка React во время
  * набора затирает поле ввода (см. референс search-ui-customization).
  */
@@ -32,22 +33,6 @@ function updateButtonPreview() {
   }
   if (defaultButtonText === null) {
     defaultButtonText = label.textContent;
-  }
-  // Слот подписи замораживаем по ШИРИНЕ ТЕКСТА базовой подписи: меряем
-  // canvas'ом, потому что замер layout'а на маунте врёт - шапка ещё узкая
-  // и флекс сжимает слот до паддингов. Длинный запрос обрезается
-  // многоточием, а лупа, клавиши и кнопка размер не меняют.
-  if (!label.dataset.znTextWidth) {
-    const cs = window.getComputedStyle(label);
-    const ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-    const textWidth = ctx.measureText(defaultButtonText || '').width;
-    if (textWidth > 0) {
-      const slot = Math.ceil(textWidth + pad);
-      label.dataset.znTextWidth = String(slot);
-      label.style.maxWidth = `${slot}px`;
-    }
   }
   const next = savedQuery || defaultButtonText;
   if (label.textContent !== next) {
