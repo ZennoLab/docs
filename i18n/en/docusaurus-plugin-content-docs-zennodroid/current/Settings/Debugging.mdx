@@ -56,10 +56,6 @@ Some differences, like headers appearing for example:
 Extra warnings will show up in the log. For example:
 - `If statement execution Result: false` if the [**IF**](../project-editor/logic/IF) action follows the red branch.
 
-### Notify about an incompatible browser version
-:::warning Not relevant for ZennoDroid. Doesn't affect anything.
-:::
-
 ### Navigate to Bad/GoodEnd at multiple debugging
 If this option is enabled, an action can transfer execution to [**BadEnd**](../project-editor/logic/BadEnd) or [**GoodEnd**](../project-editor/logic/GoodEnd), depending on whether errors occur or things are going smoothly.
 
@@ -71,6 +67,10 @@ This setting helps, in some cases, **prevent memory leaks** in *ProjectMaker* wh
 :::warning Disables use of ThreadStatic.
 If you use [**ThreadStatic**](https://www.c-sharpcorner.com/article/overview-of-threadstatic-attribute-in-c-sharp/) in your C# project, you should turn this option off.
 :::
+_______________________________________________
+## AI action block settings
+### Log progress step by step
+The steps of the [**AI Agent**](../project-editor/AI_Agent) action and its tool calls will be written to the log. If you turn this option off, only the final entry goes to the log.
 _______________________________________________
 ## Alert settings
 This controls [**Notifications**](../project-editor/logic/Notification) that pop up on your desktop.
