@@ -10,7 +10,7 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 
 ## Description  
-This tool helps you find an action in your project by its id or by a variable it uses.
+The **Search in project** panel finds actions, groups and notes by id, name, parameters, results and element search conditions. It opens at the bottom of the ProjectMaker window.
 
 ![Description](./assets/Search/Search_pic1.png)
 
@@ -21,7 +21,7 @@ It can come in handy for:
 
 ### How do you start searching?
 **There are two ways:**
-- Using the keyboard shortcut **`CTRL+F`**.
+- Using the keyboard shortcut **`CTRL+F`** or the **Edit → Search in project** menu item.
 - Through the Toolbar, if you’ve added the relevant button there.  
 ![Via the Toolbar](./assets/Search/Search_pic2.png)
 _______________________________________________
@@ -29,11 +29,13 @@ _______________________________________________
 ### Steps to follow
 ![Steps to follow](./assets/Search/Search_pic3.png)
 
-**1**. Enter the action id or variable name in the field.  
-**2**. Check the box if you have more than one project open and want to search through all of them.  
-**3**. Start the search, or close the window if you’ve changed your mind.  
+**1**. Enter the action id, a variable name or any other text in the field. Previous queries are kept in the drop-down list.  
+**2**. Press **Find** or Enter.  
+**3**. Check **Search in all open projects** if you have more than one project open and want to search through all of them.  
+**4**. Filter the results by action type.  
+**5**. Click a found row, and ProjectMaker will jump to that action on the canvas. The **Found in** column shows the field where the match was found.    
 
-:::tip **In our example, we’re entering an error id.**
+:::tip **To find the action where an error occurred, search by its id.**
 We’ll explain how to get it in a bit.
 :::
 
@@ -49,14 +51,16 @@ They appear in the [**Log**](../pm/Interface/Log_window) when running a template
 
 :::tip **You can copy an id from any log message.**
 Not just errors.
-::: 
+:::
+
+The same menu has a **Show action** item: it jumps straight to the action that wrote the message. 
 _______________________________________________
 ## Example of Use
 Let’s say that after creating your project in ProjectMaker, you decide to run it in ZennoDroid. During execution, you get an error that you need to find and fix. Here’s how you’d do it:
 1. Copy the error code.
-2. Open **Project Search**.
+2. Open **Search in project**.
 3. Paste in the error id you got earlier.
-4. You’ll be taken to the action where the error occurred.
+4. Click the found row, and you’ll be taken to the action where the error occurred.
 5. Now you can fix the error or change the logic for that particular flow.
 
 You can use this method for paid templates too. Authors often sell products in closed format. You won’t be able to just look inside and fix the problem yourself. You’ll need to copy the error code and send it to the developer.
