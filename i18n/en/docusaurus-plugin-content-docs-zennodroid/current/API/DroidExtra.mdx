@@ -33,6 +33,7 @@ IFridaScriptAPI FridaScriptAPI;
 IFridaSessionAPI FridaSessionAPI;
 IDeviceSummaryInfo IDeviceSummaryInfo;
 ILSPosedAPI LSPosedHelper;
+ModulesHelper ModulesHelper;
 IQRCodeManager QRCodeManager;
 ISqlite3API Sqlite3Helper;
 ```
@@ -254,6 +255,7 @@ void Detach();
 [**`ILSPosedAPI LSPosedHelper`**](./LSPosed)
 ```csharp
 string ModuleName { get; set; }
+void AddInvalidateInlineHooks(params string[] packageNames);
 void AddPackages(params string[] packageNames);
 void BackupAllModules(string fileName);
 void BackupModule(string fileName);
@@ -261,11 +263,39 @@ void Close();
 void DisableModule();
 void EnableModule();
 string GetCLIStatus();
+string[] GetInvalidateInlineHooks();
 void Open();
+void RemoveInvalidateInlineHooks(params string[] packageNames);
 void RemovePackages(params string[] packageNames);
 void RestoreAllModules(string fileName);
 void RestoreModule(string fileName);
+void SetInvalidateInlineHooks(params string[] packageNames);
 void SetPackages(params string[] packageNames);
+```
+
+### ModulesHelper
+[**`ModulesHelper ModulesHelper`**](./Modules)
+```csharp
+MagiskAPI Magisk { get; }
+ZygiskNextAPI ZygiskNext { get; }
+```
+
+### MagiskAPI
+[**`MagiskAPI Magisk`**](./Modules#magisk)
+```csharp
+void AddDenyList(params string[] packageNames);
+string[] GetDenyList();
+bool GetDenyListEnforced();
+void RemoveDenyList(params string[] packageNames);
+void SetDenyList(params string[] packageNames);
+void SetDenyListEnforced(bool enforced);
+```
+
+### ZygiskNextAPI
+[**`ZygiskNextAPI ZygiskNext`**](./Modules#zygisk-next)
+```csharp
+ZygiskNextState Get();
+void Set(bool? nonRootAppsAsDenyList = null, ZygiskNextDenyListPolicy? denyListPolicy = null, bool? anonymousMemory = null, bool? builtinLinker = null);
 ```
 
 ### IQRCodeManager

@@ -146,6 +146,7 @@ void RestoreAppData(string packageName, string pathToBackup, bool restorePermiss
 void RestoreAppData(string packageName, string pathToBackup, bool restorePermissions, bool restoreAccount);
 void RestoreDetachedAppData(string packageName, string pathToBackup, bool restorePermissions, bool restoreAccount);
 void RestoreFlutterLib(string packageName);
+void ResetAppSetId(string packageName);
 void ResetFakeCameraFraming(string packageName);
 void SetFakeCameraFraming(string packageName, double anchorX, double anchorY, double zoom, int rotate, bool fit);
 void SetVideoForFakeCamera(string packageName, string videoSource);
@@ -156,6 +157,7 @@ string Uid(string packageName);
 ### IDroidHierarchyAPI
 [**`IDroidHierarchyAPI Hierarchy`**](./Hierarchy)  
 ```csharp
+DroidOcrTreeMode OcrTreeMode { get; set; }
 string GetLayout();
 ```  
 ### IDroidInfoAPI
@@ -225,6 +227,7 @@ void ZoomOut(int centerX, int centerY, double ratio);
 ```csharp
 void ClearProxy();
 void DisablePrivateDns();
+void DisableProxy();
 void EnablePrivateDns(string address);
 string GetExternalIp(params string[] addresses);
 string GetExternalIpInBrowser();
@@ -259,6 +262,8 @@ Point FindPixels(string[] htmlColors, Rectangle[] rectangles, int variation, int
 DroidTextMatch FindText(string text, Rectangle[] rectangles, int searchTime);
 DroidTextMatch FindText(string[] texts, Rectangle[] rectangles, int searchTime);
 Size GetScreenSize();
+Point PercentToPoint(double x, double y);
+Rectangle PercentToRectangle(double left, double top, double right, double bottom);
 DroidScreenText RecognizeText(Rectangle[] rectangles);
 void RefreshScreen();
 void ResetScreen();
@@ -274,6 +279,8 @@ void SetCaptureScreenQuality(int quality);
 void ClearLSPosedSettings();
 string GenerateRandomLSPosedSettings(IDeviceFilter filter, IDeviceOptions options);
 bool GetAirplaneMode();
+void ResetGoogleAdvertId();
+void ResetGsfId();
 void SetAirplaneMode(bool enabled);
 void SetBaseband(string version);
 void SetGeo(double longitude, double latitude);
