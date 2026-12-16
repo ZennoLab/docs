@@ -585,3 +585,29 @@ a[class*='cardContainer'] {
     display: flex !important;
   }
 }
+
+/* Поиск: миниатюра прошлого запроса в свёрнутой кнопке (текст пишется в
+   подпись кнопки вместо «Поиск»/«Search» темой). Длинный запрос обрезается
+   многоточием внутри слота подписи - слот по базовой подписи замораживает
+   SearchBar-обёртка. Лупа и клавиши Ctrl/K не сжимаются ни при каком тексте.
+   Стили DocSearch грузятся позже custom.css и перекрывают совпадающие
+   селекторы - ключевые свойства с !important, применимость проверять
+   computed style'om. */
+.DocSearch-Button-Container {
+  min-width: 0 !important;
+}
+
+.DocSearch-Button-Container svg {
+  flex: none !important;
+}
+
+.DocSearch-Button-Keys {
+  flex: none !important;
+}
+
+.DocSearch-Button-Placeholder {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
