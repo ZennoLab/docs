@@ -552,7 +552,7 @@ a[class*='cardContainer'] {
 }
 }
 
-/* Поиск (DocSearch): круглый крестик очистки в конце поля, как в Google.
+/* Поиск (DocSearch): крестик очистки в конце поля, как в Google.
    Текстовую подпись прячем (у кнопки остаётся aria-label для скринридеров),
    отдельную кнопку закрытия окна убираем: окошко закрывается по Esc или
    клику мимо него. */
@@ -560,18 +560,23 @@ a[class*='cardContainer'] {
   width: 24px !important;
   height: 24px !important;
   padding: 0 !important;
-  border: 1px solid var(--docsearch-muted-color, #c4c8cc);
-  border-radius: 50% !important;
+  border: none !important;
   font-size: 0 !important;
   cursor: pointer;
   background: transparent !important;
 }
 
+/* Крестик рисуем эталонным SVG 20x20 (как у .DocSearch-Close): Unicode-глиф
+   на этом месте даёт мелкий бледный значок, который бракуется по скриншоту.
+   Путь - из виджета, цвет маски наследует тему. */
 .DocSearch-Clear::after {
-  content: "\00D7" !important;
-  font-size: 16px !important;
-  line-height: 1;
-  color: var(--docsearch-muted-color, #6b7278);
+  content: "" !important;
+  display: inline-block !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: var(--docsearch-muted-color, #6b7278) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 10l5.09-5.09L10 10l5.09 5.09L10 10zm0 0L4.91 4.91 10 10l-5.09 5.09L10 10z' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 10l5.09-5.09L10 10l5.09 5.09L10 10zm0 0L4.91 4.91 10 10l-5.09 5.09L10 10z' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat !important;
 }
 
 .DocSearch-Close {
@@ -584,4 +589,33 @@ a[class*='cardContainer'] {
   .DocSearch-Close {
     display: flex !important;
   }
+}
+
+/* Поиск: миниатюра прошлого запроса в свёрнутой кнопке (текст пишется в
+   подпись кнопки вместо «Поиск»/«Search» темой). Кнопка фиксированной ширины,
+   подпись занимает всю свободную строку между лупой и клавишами, длинный
+   запрос обрезается многоточием только у края - кнопка не раздувается.
+   Лупа и клавиши Ctrl/K не сжимаются ни при каком тексте.
+   Стили DocSearch грузятся позже custom.css и перекрывают совпадающие
+   селекторы - ключевые свойства с !important, применимость проверять
+   computed style'ом. */
+.DocSearch-Button-Container {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.DocSearch-Button-Container svg {
+  flex: none !important;
+}
+
+.DocSearch-Button-Keys {
+  flex: none !important;
+}
+
+.DocSearch-Button-Placeholder {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
