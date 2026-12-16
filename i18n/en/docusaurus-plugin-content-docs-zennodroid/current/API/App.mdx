@@ -998,7 +998,7 @@ The camera is replaced by the **ZennoVCam** module for LSPosed: the substitution
     **Description:**  
     Any container MediaCodec can decode works (`.mp4`, `.mkv`, `.webm`, `.3gp`, `.m4v`, `.mov`), and the resolution of the video need not match what the app requests.
     
-    Starting from ZennoDroid 2.6.4.0, a picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, can be passed instead of a video: it is turned into a short video before it is sent. This needs the Windows multimedia components (Media Foundation), which Windows N editions lack without the Media Feature Pack. A file that is neither a picture nor a video causes an error before anything is sent.
+    Starting from ZennoDroid 2.6.4.0, a picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, can be passed instead of a video. Windows N editions need the Media Feature Pack installed for that. If the file is neither a picture nor a video, the method fails with an error right away.
     
     The video is cached on the device by its content hash, so pushing the same file again — or reusing it for another app — does not transfer it a second time.
     

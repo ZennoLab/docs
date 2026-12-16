@@ -124,7 +124,7 @@ project.SendInfoToLog(json); // {"ip":"203.0.113.7","source":"https://api.ipify.
 :::
 
 - **`string GetExternalIpInBrowser()`**  
-    То же, что [`GetExternalIp`](#getexternalip), но запрос отправляется из Chrome (`com.android.chrome`) на устройстве. Начиная с версии ZennoDroid 2.6.4.0 на устройстве без Chrome запрос отправляется из встроенного браузера Chromium (`com.android.chromium`), например на MuMu Player.
+    То же, что [`GetExternalIp`](#getexternalip), но запрос отправляется из Chrome (`com.android.chrome`) на устройстве. Начиная с версии ZennoDroid 2.6.4.0 на устройстве без Chrome запрос отправляется из встроенного браузера Chromium (`com.android.chromium`).
     
     **Возвращает:**  
     JSON в том же виде, что и `GetExternalIp`.
@@ -191,7 +191,7 @@ var projectProxy = proxy.GetProxy(); // Получить прокси проек
     - `settings` — параметры прокси (например: `new DroidProxySettings.ClashViaPC()`).
 
 :::info **Ссылки на узлы - начиная с версии ZennoDroid 2.6.4.0.**
-Вместо прокси можно передать ссылку на узел Shadowsocks, VMess, VLESS, Trojan, Hysteria2 или WireGuard, ключ AmneziaVPN `vpn://` или конфиг WireGuard и AmneziaWG целиком. Ссылку принимают способы Clash и ClashViaPC на телефоне, ProxyBridge и Proxifier. Если ссылка не разбирается или способ её не поддерживает, метод завершается исключением с причиной, а прокси устройства не меняется. Подробнее - в статье [**Прокси-ссылки**](../Settings/Proxy_Links).
+Вместо прокси можно передать ссылку на узел Shadowsocks, VMess, VLESS, Trojan, Hysteria2 или WireGuard, ключ AmneziaVPN `vpn://` или конфиг WireGuard и AmneziaWG целиком. Ссылку принимают способы Clash и ClashViaPC на телефоне, ProxyBridge и Proxifier. Если в ссылке ошибка или способ её не поддерживает, метод выбрасывает исключение с причиной, а прокси устройства не меняется. Подробнее - в статье [**Прокси-ссылки**](../Settings/Proxy_Links).
 :::
 
 #### Пример.  

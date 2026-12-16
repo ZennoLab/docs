@@ -124,7 +124,7 @@ project.SendInfoToLog(json); // {"ip":"203.0.113.7","source":"https://api.ipify.
 :::
 
 - **`string GetExternalIpInBrowser()`**  
-    The same as [`GetExternalIp`](#getexternalip), but the request is sent from Chrome (`com.android.chrome`) on the device. Starting from ZennoDroid 2.6.4.0, on a device without Chrome the request is sent from the built-in Chromium browser (`com.android.chromium`), as on MuMu Player.
+    The same as [`GetExternalIp`](#getexternalip), but the request is sent from Chrome (`com.android.chrome`) on the device. Starting from ZennoDroid 2.6.4.0, on a device without Chrome the request is sent from the built-in Chromium browser (`com.android.chromium`).
     
     **Returns:**  
     JSON of the same shape as `GetExternalIp` returns.
@@ -191,7 +191,7 @@ var projectProxy = proxy.GetProxy(); // Get project proxy
     - `settings` — proxy parameters (e.g. `new DroidProxySettings.ClashViaPC()`).
 
 :::info **Node links - starting from ZennoDroid 2.6.4.0.**
-Instead of a proxy you can pass a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node, an AmneziaVPN `vpn://` key, or a whole WireGuard or AmneziaWG config. The Clash and ClashViaPC methods on a phone, ProxyBridge and Proxifier accept a link. If the link can't be read or the method doesn't support it, the call ends with an exception that gives the reason, and the device's proxy doesn't change. See [**Proxy Links**](../Settings/Proxy_Links) for details.
+Instead of a proxy you can pass a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node, an AmneziaVPN `vpn://` key, or a whole WireGuard or AmneziaWG config. The Clash and ClashViaPC methods on a phone, ProxyBridge and Proxifier accept a link. If the link has an error or the method doesn't support it, the call throws an exception that gives the reason, and the device's proxy doesn't change. See [**Proxy Links**](../Settings/Proxy_Links) for details.
 :::
 
 #### Example  

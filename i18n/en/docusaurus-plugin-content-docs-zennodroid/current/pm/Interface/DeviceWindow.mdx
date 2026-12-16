@@ -85,7 +85,7 @@ The button shows the proxy set on the device, or **Without proxy**. Clicking it 
 
 ![The Set proxy window](./assets/DeviceWindow/DeviceWindow_pic7.png)
 
-- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)). The field has three lines, and Enter in it works as **OK**. If the link can't be read or the chosen proxy type doesn't support it, the window stays open and an error icon with the reason shows by the field.
+- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)). Enter in the field works as **OK**. If the link has an error or the chosen proxy type doesn't support it, an error icon with the reason shows by the field.
 - **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Proxy_Traffic_Ent)), **Proxifier**, **ProxyBridge**, **Redsocks** or **Clash**. ProxyBridge is available starting from ZennoDroid 2.6.3.0, and it has no "Use the computer's Internet connection" checkbox: the phone's traffic always goes through the computer.
 - **Use the computer's Internet connection** — route the phone's traffic through the computer ([**more**](../../Settings/Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet)). The checkbox is there for Redsocks and Clash only.
 
@@ -243,7 +243,7 @@ In the **Magisk quick setup** window, choose the folder: ZennoDroid shows how ma
 Starting from ZennoDroid 2.6.4.0, the module settings are gathered in two windows with tabs: **Magisk settings...** replaced the **Modules...** item, and **LSPosed settings...** replaced **Module settings...**.
 
 #### Magisk settings.
-The window is laid out like the Magisk app: it has three tabs, and each one is read from the device the first time it is opened. The colour shows the state: on is green, off is red, and what changes after a reboot is orange. The window needs root.
+The window looks like the Magisk app and has three tabs. The colour shows the state: green is on, red is off, orange changes after a reboot. The window needs root.
 
 <details>
 <summary>**The Info tab.**</summary>
@@ -267,7 +267,7 @@ Modules that have a settings window of their own are in bold. The **Settings** b
 
 The **Install...** button opens a list:
 - **Install Busybox** and **Install LSPosed** — install the modules that come with ZennoDroid, so you don't need to download them separately (see [**BusyBox**](../../Enterprise/BusyBox) and [**LSPosed**](../../Enterprise/LSPosed)).
-- **Install another module...** — opens the window that installs a module from a file, like the **Install module...** menu item. When that window closes, the list of modules is read again.
+- **Install another module...** — opens the window that installs a module from a file, like the **Install module...** menu item. After the install the list of modules is refreshed.
 
 <details>
 <summary>**The Denylist tab.**</summary>
@@ -278,7 +278,7 @@ The **Install...** button opens a list:
 
 **Denylist** — the apps Magisk hides root from.
 - **Enforce DenyList** — the Magisk setting of the same name: Magisk reverts its changes in the apps of the denylist.
-- The list of apps — check the apps for the denylist. At the top are the apps already chosen. A square instead of a check mark means that only some of the app's processes are in the denylist: as long as you leave the checkbox alone, it stays that way. The **Launchable apps only** checkbox leaves only the apps that can be opened.
+- The list of apps — check the apps for the denylist; the ones already chosen are at the top. A square instead of a check mark means only some of the app's processes are in the denylist, and it stays that way until you change the mark. The **Launchable apps only** checkbox leaves only the apps that can be opened.
 - **Close the changed apps** — after **Apply**, close the apps added to the denylist or removed from it, and all the apps of the denylist when **Enforce DenyList** changes. The new settings work once the app starts again.
 
 The **Apply** button changes the denylist on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Magisk denylist" with this list and the **Enforce DenyList** value to the canvas, even if recording is off.
@@ -291,16 +291,16 @@ The **Apply** button changes the denylist on the device right away. The **Add to
 ![The Zygisk Next settings window](./assets/DeviceWindow/DeviceWindow_pic50.png)
 </details>
 
-The window opens with the **Settings** button on the **Modules** tab of the **Magisk settings** window when Zygisk Next is selected in the table. At the top are the Zygisk Next version and whether it is injected into the zygote process. The settings are the same as in the module's web UI:
-- **Non-root apps as the denylist** — the **Denylist policy** applies to every app not granted root, as if it were in the denylist. **Enforce DenyList** of Magisk still takes the denylist only.
+The window opens with the **Settings** button on the **Modules** tab of the **Magisk settings** window when Zygisk Next is selected in the table. At the top are the Zygisk Next version and whether it is running. The settings are the same as in the module's web UI:
+- **Non-root apps as the denylist** — the **Denylist policy** applies to every app not granted root, as if it were in the denylist. **Enforce DenyList** of Magisk still applies to the denylist only.
 - **Denylist policy** — what Zygisk Next does with the apps of the denylist. **Disabled** — nothing, the denylist is left to Magisk. **Unmount only** — reverts the root changes, but Zygisk modules still load into the apps. **Enforced** — reverts the root changes and does not load Zygisk modules.
-- **Use anonymous memory** — modules are loaded into anonymous memory and are not seen in the process's memory map. Works only with the Zygisk Next linker. The change sticks once the device restarts.
+- **Use anonymous memory** — Zygisk modules are harder to find in the app's memory. Works only together with the Zygisk Next linker and takes effect after the device restarts.
 - **Use the Zygisk Next linker** — modules are loaded by the Zygisk Next linker instead of the system one.
 
 The **Apply** button writes the settings to the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Zygisk Next settings" with these settings to the canvas, even if recording is off.
 
 #### LSPosed settings.
-The window has three tabs, and each one is read from the device the first time it is opened.
+The window has three tabs.
 
 <details>
 <summary>**The General info tab.**</summary>
@@ -319,11 +319,11 @@ The window has three tabs, and each one is read from the device the first time i
 </details>
 
 **Modules** — turning an LSPosed module on for the chosen apps:
-- **Module** — the module name, that is its package name, for example `com.zennolab.zennodroid`. Starting from ZennoDroid 2.6.4.0, the Zenno modules are always in the list, even if they are not on the phone: the line at the bottom of the window tells whether the module is installed and whether it is on, and **Apply** installs a module that is missing.
+- **Module** — the LSPosed module, for example `com.zennolab.zennodroid`. Starting from ZennoDroid 2.6.4.0, the Zenno modules are always in the list: the bottom of the window shows whether the module is installed and whether it is on, and if it is not on the phone, **Apply** installs it.
 - **Enable the module** — turn the module on or off.
 - The list of apps — check the apps to enable the module for. At the top are the apps already chosen and the app open on the screen. The **Launchable apps only** checkbox leaves only the apps that can be opened.
 - The buttons in an app's row — copy its ID or name, open or close the app, and clear its data.
-- **Close the changed apps** — after **Apply**, close the apps the module was turned on or off for: the module picks them up or lets them go at their next start.
+- **Close the changed apps** — after **Apply**, close the apps the module was turned on or off for: the change works at their next start.
 
 The **Apply** button sets up the module on the device right away. The **Add to project** button adds the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action with the chosen values to the canvas, even if recording is off.
 
@@ -334,7 +334,7 @@ The **Apply** button sets up the module on the device right away. The **Add to p
 ![The Inline hooks tab](./assets/DeviceWindow/DeviceWindow_pic52.png)
 </details>
 
-**Inline hooks** — the apps in which LSPosed removes its inline hooks from `libart.so`. It acts from the next start of the app. The list of apps and the **Launchable apps only** and **Close the changed apps** checkboxes work as on the **Modules** tab.
+**Inline hooks** — the apps in which LSPosed removes its inline hooks. It acts from the next start of the app. The list of apps and the **Launchable apps only** and **Close the changed apps** checkboxes work as on the **Modules** tab.
 
 The **Apply** button changes the list on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "LSPosed Invalidate inline hooks" with this list to the canvas, even if recording is off.
 
@@ -357,7 +357,7 @@ _______________________________________________
 - **Cover part of image** — covers part of the screen picture. Used to test image search. The checkmark at the item shows whether a part is covered right now.
 - **Zoom in** and **Zoom out** — zoom the picture in and out in the app open on the device.
 - **Mouse movements record** — records the mouse movements over the device screen. While recording, the window shows a recording icon with the tooltip *Recording mouse movements. Click to stop*: clicking it stops the recording.
-- **OCR text in the tree** — whether the text recognized on the screen joins the element tree: **Off**, **Fill the nodes** or **Fill and add nodes**. The device's current mode is checked; it is read again each time the menu opens, so a mode set from a project shows too. The mode can be changed at any moment: [**more**](./ElementTree#ocr-text). Available starting from ZennoDroid 2.6.4.0.
+- **OCR text in the tree** — whether to add the text recognized on the screen to the element tree: **Off**, **Fill the nodes** or **Fill and add nodes**. The current mode is checked, including one set from a project. The mode can be changed at any moment: [**more**](./ElementTree#ocr-text). Available starting from ZennoDroid 2.6.4.0.
 _______________________________________________
 ### Device.
 ![Device](./assets/DeviceWindow/DeviceWindow_pic26.png)
@@ -374,7 +374,7 @@ _______________________________________________
 #### Airplane mode.
 **Turn on airplane mode** switches off cellular, Wi-Fi and Bluetooth, and **Turn off airplane mode** brings back cellular and whatever was on before airplane mode. The network doesn't connect at once: wait a few seconds before checking the IP.
 
-The proxy and the internet through the computer keep working in airplane mode: they go over USB. That is why airplane mode turns on only while the phone is connected over USB — it would cut a Wi-Fi connection. Root is required.
+The proxy and the internet through the computer keep working in airplane mode: they go over USB. Airplane mode can be turned on only over a USB connection, otherwise the link to the phone breaks. Root is required.
 
 While recording, the items add the [**Device Settings → Airplane mode**](../../Android/Enterprise/setting#airplane-mode) action to the project.
 
@@ -402,7 +402,7 @@ _______________________________________________
 Items for decrypting content in the [**Traffic window**](./Traffic_Window#content-decryption):
 - **Import a certificate** — sets your own root certificate instead of the one that comes with ZennoDroid: a PKCS#12 file and its password.
 - **Install the certificate on the device** — puts the certificate into the phone's system store; root is required. The Traffic window installs it by itself on the first recording, and this item prepares a phone in advance. The certificate stays on the phone until it reboots.
-- **Disable certificate pinning** — gives the certificate to the ZennoDroid module, and apps that check their server's certificate accept it. The app has to be in the scope of the module (the **Modules** tab of the [**LSPosed settings**](#lsposed-settings) window) and restarted afterwards.
+- **Disable certificate pinning** — lets you record the traffic of apps that check their server's certificate. The ZennoDroid module has to be on for the app (the **Modules** tab of the [**LSPosed settings**](#lsposed-settings) window), and the app has to be restarted.
 - **Restore certificate pinning** — undoes the previous item. The app has to be restarted too.
 - **Certificate information** — who the certificate was issued to and by, its validity, thumbprint, where it was taken from and whether it is installed on the device.
 
@@ -460,16 +460,16 @@ The **Run command...** item opens a window for adb shell commands. The device's 
 - **With superuser privileges** — run the command as root.
 - **Do not check the connection** — don't check the connection to the device before running the command.
 
-Starting from ZennoDroid 2.6.4.0, the command can contain project macros, for example `{-Variable.packageName-}`: they are replaced with their values before the command runs, and the command is recorded in the project as typed, with the macros.
+Starting from ZennoDroid 2.6.4.0, the command can contain project macros, for example `{-Variable.packageName-}`: they are replaced with their values when the command runs, and the command is recorded in the project with the macros.
 _______________________________________________
 ### Run script.
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![The Run script window](./assets/DeviceWindow/DeviceWindow_pic47.png)  
-The **Run script...** item opens a window for a multi-line adb shell script. Unlike **Run command...**, the whole script runs in a single shell: variables, `cd`, functions, loops and conditions carry over from line to line.
+The **Run script...** item opens a window for an adb shell script of several lines. Unlike **Run command...**, the lines run one after another in a single shell: variables, changing the folder (`cd`), loops and conditions work across the whole script.
 - **Script for adb shell** — the script text. The **Open file...** button loads it from a `.sh` file. Project macros in the text are replaced with their values.
 - **With superuser privileges** — run the script as root.
-- **Timeout, s** — how many seconds the script may run. If the time runs out, the script is stopped on the device together with all the processes it started.
+- **Timeout, s** — how many seconds the script may run. If the time runs out, the script and everything it started are stopped.
 
 The output of the script appears in the **Script output** field, with the **Exit code** next to it. While recording, the item adds the [**Utils → ADB Shell script**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) action to the project.
 _______________________________________________
@@ -493,7 +493,7 @@ _______________________________________________
 | **Clear device profile** | [**Device Settings**](../../Android/Enterprise/setting#reset-device-spoofing) → Reset device spoofing |
 | **Take a screenshot** | [**Image Processing**](../../Data/Images): the screenshot is saved to the chosen file |
 | **Zoom in**, **Zoom out** | [**Utils**](../../Android/Enterprise/Utilities_Ent#scaling) → Scaling |
-| **OCR text in the tree** | [**C# code**](../../project-editor/custom-code/С) "OCR text in the tree" with the chosen mode: `instance.DroidInstance.Hierarchy.OcrTreeMode = DroidOcrTreeMode.FillNodes;`, see [**OcrTreeMode**](../../API/Hierarchy#ocrtreemode) |
+| **OCR text in the tree** | [**C# code**](../../project-editor/custom-code/С) "OCR text in the tree" with the chosen mode (see [**OcrTreeMode**](../../API/Hierarchy#ocrtreemode)) |
 | **Start**, **Restart** | [**Actions with Device**](../../Android/Enterprise/action#how-to-start-or-restart-a-device) → Run/restart device |
 | **Stop** | [**Actions with Device**](../../Android/Enterprise/action#how-to-stop-a-device) → Stop device |
 | **Reboot** | [**Actions with Device**](../../Android/Enterprise/action#how-to-reboot-a-phone) → Reboot phone |
@@ -503,9 +503,9 @@ _______________________________________________
 | **Run command...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#console-command-adb-shell) → Console Command (ADB Shell), the answer goes to the `AdbResult` variable |
 | **Run script...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) → ADB Shell script, the output goes to the `ScriptOutput` variable, the exit code to `ScriptExitCode` |
 | **LSPosed settings...** → **Modules** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
-| **LSPosed settings...** → **Inline hooks** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "LSPosed Invalidate inline hooks": `new LSPosedHelper(instance.DroidInstance).SetInvalidateInlineHooks(...)` with the list of apps |
-| **Magisk settings...** → **Denylist** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Magisk denylist": `SetDenyList(...)` and `SetDenyListEnforced(...)` of `new ModulesHelper(instance.DroidInstance).Magisk` |
-| **Zygisk Next settings** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Zygisk Next settings": `new ModulesHelper(instance.DroidInstance).ZygiskNext.Set(...)` with all four settings of the window |
+| **LSPosed settings...** → **Inline hooks** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "LSPosed Invalidate inline hooks" with the list of apps |
+| **Magisk settings...** → **Denylist** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Magisk denylist" with the list of apps and the **Enforce DenyList** value |
+| **Zygisk Next settings** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Zygisk Next settings" with the settings of the window |
 | **Generate device...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#generate-a-device) → Generate a device, the result goes to the `GeneratedDevice` variable |
 | **Change system language...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#system-language-selection) → System language selection |
 

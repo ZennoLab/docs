@@ -208,7 +208,7 @@ Proxy format:
 - **Without authentication**: `protocol://ip:port`
  For **protocol** use: ***http***, ***socks4***, or ***socks5***. If not set, ***http*** is used by default.
 
-Starting from version 2.6.4.0 you can also give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node (`ss://`, `vmess://`, `vless://`, `trojan://`, `hysteria2://`, `wireguard://`), an AmneziaVPN `vpn://` key, or a whole WireGuard or AmneziaWG config. On an emulator the ProxyBridge and Proxifier methods accept such a link - see [**Proxy Links**](../../Settings/Proxy_Links) for details.
+Starting from version 2.6.4.0 you can also give a link to a Shadowsocks, VMess, VLESS, Trojan, Hysteria2 or WireGuard node, an AmneziaVPN key, or a WireGuard or AmneziaWG config. On an emulator the ProxyBridge and Proxifier methods accept such a link - see [**Proxy Links**](../../Settings/Proxy_Links) for details.
 
 :::warning **Important.**
 It's better to turn the proxy on *before* you start the emulator, or some apps might send data over your real IP before the proxy kicks in.
@@ -266,7 +266,7 @@ Here too you can set DNS server addresses. If there are several, separate them w
 
 Clash queries servers with a `tcp://`, `tls://` or `https://` prefix, for example `tls://1.1.1.1`, through the proxy. Servers without a prefix or with `udp://` are queried directly.
 
-Through an HTTP proxy `https://` is the safer choice, for example `https://dns.google/dns-query`: for `tcp://` and `tls://` the proxy has to let CONNECT through to ports 53 and 853, and many HTTP proxies allow 443 only. When the proxy refuses such a server, ZennoDroid writes a warning to its log.
+With an HTTP proxy a DNS server with `https://` is the safer choice, for example `https://dns.google/dns-query`: many HTTP proxies don't let `tcp://` and `tls://` through. When the proxy refuses the server, a warning appears in the log.
 
 #### Local IP
 Set the device's local IP address.
@@ -298,7 +298,7 @@ _______________________________________________
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![Disable proxy](../assets/setting/Android_Setting_pic40.png)  
-Removes a proxy of any method and brings private DNS back: the device goes online directly. In code, the [**DisableProxy**](../../API/Proxy#disableproxy) method does the same.  
+Removes a proxy set by any method, and the device goes online directly. In code, the [**DisableProxy**](../../API/Proxy#disableproxy) method does the same.  
 _______________________________________________  
 ## Useful links      
 - [**Launching the emulator**](../../pro-lite/Memu_Start)   

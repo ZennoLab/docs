@@ -11,7 +11,7 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 <DisclaimerNotice />
 
 ## Description.
-This tab contains various settings for configuring Android in Memu, LDPlayer and MuMu emulators. Starting from ZennoDroid 2.6.4.0 they are split into two tabs:
+Here are the Android settings for the MEmu, LDPlayer and MuMu emulators. Starting from ZennoDroid 2.6.4.0 they are split into two tabs:
 - [**General**](#the-general-tab) - the emulator and the device, image capture, text recognition, taps and character input. Below them come the emulator settings: [**common**](#settings-of-all-emulators) to all of them, then the own settings of [**MEmu**](#memu-settings), [**LDPlayer**](#ldplayer-settings) and [**MuMu**](#mumu-settings). The set of settings changes with the chosen emulator.
 - [**Advanced**](#the-advanced-tab) - the method of traffic proxying.
 
@@ -51,19 +51,19 @@ _______________________________________________
 ### Text recognition.
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
-Where the **ZennoOcr** process recognizes the text on the screen - for the [**OCR text in the element tree**](../pm/Interface/ElementTree#ocr-text) and the [**FindText**](../API/Screen#findtext) and [**RecognizeText**](../API/Screen#recognizetext) methods:  
+Where the text on the screen is recognized - for the [**OCR text in the element tree**](../pm/Interface/ElementTree#ocr-text) and the [**FindText**](../API/Screen#findtext) and [**RecognizeText**](../API/Screen#recognizetext) methods:  
 - **On CPU**. The default.  
-- **On GPU**. A discrete graphics card recognizes several times faster than the processor and loads the processor much less for the same number of screens, which tells when there are many devices. A Radeon RX 5700, for example, recognizes about 10 screens a second, and the processor with the default settings about 2. ZennoOcr then takes about 2 GB of memory, though, and about 1 GB more on the card itself. It needs a DirectX 12 graphics card and Windows 10 version 1903 or later. Without a suitable card the recognition runs on the processor, and the reason is written to the log `%LOCALAPPDATA%\ZennoLab\ZennoOcr\host.log`.  
+- **On GPU**. Several times faster, and loads the processor less, which tells when there are many devices. It needs a discrete graphics card with DirectX 12 and Windows 10 version 1903 or later. Recognition then takes about 2 GB of memory and about 1 GB of the card's memory. If the card doesn't fit, the text is recognized on the processor.  
 
-The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart: ZennoOcr restarts on the chosen device. The boxes of the lines on the graphics card are the same as on the processor, and the text matched in 92% of the lines on our set of screens.  
-With the [**Recognition host**](#recognition-host) set to **At an address** the setting is unavailable: the graphics card or the processor of the remote host is chosen by the `--device` key of its install command.  
+The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart.  
+With the [**Recognition host**](#recognition-host) set to **At an address** the setting is unavailable: the processor or the graphics card is chosen when the service is installed on the other computer.  
 _______________________________________________
 ### Recognition host.
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
-Where the ZennoOcr recognition process runs:  
-- **On this computer**. The default: ZennoDroid and ProjectMaker start ZennoOcr themselves.  
-- **At an address**. The ZennoOcr service on another computer of the local network recognizes, and the processor of this computer, which the emulators need more, spends nothing on recognition. In the address field enter the name or IP address of the computer with the service and the port after a colon, for example `192.168.1.5:7790`, and the access key of the service in the **Key** field. No recognition process of its own starts on this computer then. If the service is unreachable or the key is wrong, no text is recognized, and the log says why.  
+Where the text recognition runs:  
+- **On this computer**. The default.  
+- **At an address**. The ZennoOcr service on another computer of the local network recognizes the text, and the processor of this computer is left to the emulators. Enter the name or IP address of the computer with the service and the port after a colon, for example `192.168.1.5:7790`, and the access key of the service in the **Key** field. If the service is unreachable or the key is wrong, no text is recognized.  
 
 The setting is shared by ZennoDroid and ProjectMaker and applies at once, without a restart. How to install the service and where to get its address and key is told in [**Recognition on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer).  
 _______________________________________________
@@ -85,7 +85,7 @@ _______________________________________________
 ### Random click margin from the edge.
 :::info **Available starting from ZennoDroid 2.6.3.0.**
 :::
-Keeps a tap with the **At random** offset in the [**Run Event**](../Android/pro-lite/RunEvent#coordinates-of-touch-point) action off the element's edges: the point is chosen no closer to each edge than the set percent of the element's width and height. 10% by default, from 0 to 50%. An element too small for that margin is tapped in its center. Each emulator type keeps its own value.
+Keeps a tap at a random point (the **At random** option in the [**Run Event**](../Android/pro-lite/RunEvent#coordinates-of-touch-point) action) off the element's edges: the margin from each edge is the set percent of the element's width and height. 10% by default, from 0 to 50%. A too small element is tapped in its center. Each emulator type has its own value.
 _______________________________________________
 ### Random delay deviation when entering characters.
 Used in the [**Keyboard Emulation**](../Android/pro-lite/Keyboard) and [**Set Value**](../Android/pro-lite/SetValue) actions. Lets you set deviation for the input delay.
@@ -113,11 +113,11 @@ _______________________________________________
 ### Disable ads.
 - **MEmu**. The MEmu launcher has ads built in. They can mess up your templates since the ads show up over all windows. It's always best to turn them off.
 - **LDPlayer**. When a device starts, the built-in LDPlayer app store with its ads is hidden.
-- **MuMu**. The switch removes the ads from the player's loading screen, and the MuMu store with its ads from the devices' home screen. For MuMu it is on by default. The switch changes the shared MuMu system image, so stop all MuMu devices before changing it. While the image is being changed, the settings panel is covered with the message *Changing the MuMu image, please wait...*.
+- **MuMu**. The switch removes the ads from the player's loading screen, and the MuMu store with its ads from the devices' home screen. For MuMu it is on by default. The setting applies to all MuMu devices, so stop them before changing it. While it is being applied, the settings panel is covered with the message *Changing the MuMu image, please wait...*.
 _______________________________________________  
 ### Fix build.prop errors.
-In an emulator some of the device properties are left as `unknown`. With this setting on, ZennoDroid takes the manufacturer, the brand, the model, the board, the `hardware`, the baseband and the fingerprint from the emulator configuration before the first boot completes and writes them into `build.prop`, so that apps and sites do not see `unknown` among the device properties.
-The setting is there only for MEmu and LDPlayer: with the MuMu emulator chosen, it isn't shown.
+In an emulator some of the device properties, such as the manufacturer and the model, are left as `unknown`, and apps and sites see that. The setting fills them in from the emulator configuration at the first boot of the device.
+The setting is there only for MEmu and LDPlayer.
 _______________________________________________  
 ## MEmu settings.
 These settings are shown only when the MEmu emulator is chosen (the screenshot is at the top of the article).
@@ -131,7 +131,7 @@ This fixes screen flickering issues and improves image display.
 :::
 _______________________________________________
 ### Enable GPU spoofing and noise.
-Without this setting the device gives apps and sites the real data of the computer's graphics card: the values of the [**GPU settings**](../Android/pro-lite/setting#gpu-settings) and of [**AddGpu**](../API/DeviceOptions#addgpu) and [**AddCanvasNoise**](../API/DeviceOptions#addcanvasnoise) are not applied. With the setting on, ZennoDroid prepares the device for the substitution when it starts, so the start may take a little longer. The setting is on by default.
+Without this setting apps and sites see the real graphics card of the computer: the values of the [**GPU settings**](../Android/pro-lite/setting#gpu-settings) and of [**AddGpu**](../API/DeviceOptions#addgpu) and [**AddCanvasNoise**](../API/DeviceOptions#addcanvasnoise) are not applied. With the setting on, the device may take a little longer to start. The setting is on by default.
 _______________________________________________
 ### Use a shared system drive when creating devices.
 When you create a new emulator, it'll use the shared system disk. You can use this disk for all emulators at once, which saves a lot of space. For example, a single Android 9 system disk is about 2GB.
@@ -151,26 +151,26 @@ These settings are shown only when the LDPlayer9 or LDPlayer14 emulator is chose
 
 ![The General tab, working with LDPlayer](./assets/Settings_for_Android/Settings_for_Android_pic6.png)
 ### Turn off the notification in the corner of the screen.
-Removes the pop-up notification that LDPlayer shows in the corner of the player window. The setting changes the files of the LDPlayer installation and applies to all its devices, so stop all LDPlayer devices before changing it - the tooltip next to the switch reminds of that.
+Removes the pop-up notification in the corner of the LDPlayer window. The setting applies to all LDPlayer devices, so stop them before changing it.
 _______________________________________________
 ### Enable GPU spoofing and noise (LDPlayer).
 The same as [**for MEmu**](#enable-gpu-spoofing-and-noise): without this setting the [**GPU settings**](../Android/pro-lite/setting#gpu-settings) are not applied on LDPlayer devices. The setting is on by default.
 _______________________________________________
 ### Virtual camera from a file.
-Lets the device's camera be fed a picture or a video - with the action or with [**SetVideoForFakeCamera**](../API/App#setvideoforfakecamera). While the switch is off, or the device hasn't rebooted since it was turned on, the call fails with *Could not turn on the virtual camera*.
+Lets the device's camera be fed a picture or a video - with the action or with [**SetVideoForFakeCamera**](../API/App#setvideoforfakecamera). While the switch is off, the substitution fails with *Could not turn on the virtual camera*.
 
-The switch changes the shared system image of the LDPlayer installation, so stop every device of that installation before changing it, otherwise the message *It is necessary to stop all running devices* appears. Devices pick the change up at their next boot. It costs no disk space - there is one image for the whole installation - and it does not get in the way of devices whose camera is not being replaced. Turning it off puts the image back as it was.
+The setting applies to all LDPlayer devices, so stop them before changing it, otherwise the message *It is necessary to stop all running devices* appears. The change takes effect at the next start of a device. Devices whose camera is not replaced are not affected.
 
-MEmu and MuMu have no such switch and need none: there the call itself turns the substitution on.
+MEmu and MuMu have no such setting: the substitution works there without it.
 _______________________________________________
 ## MuMu settings.
 This setting is shown only when the MuMu emulator is chosen.
 
 ![The General tab, working with MuMu](./assets/Settings_for_Android/Settings_for_Android_pic7.png)
 ### MuMu image patch.
-The **Patch the MuMu image: spoof android_id, the operator and the SIM** switch. Without it MuMu devices don't get the android_id, operator, IMSI and SIM serial number set for them.
+The **Patch the MuMu image: spoof android_id, the operator and the SIM** switch. Without it MuMu devices don't get the android_id, operator and SIM card data set for them.
 
-The patch changes the shared MuMu system image: stop all MuMu devices before changing it, otherwise the message *It is necessary to stop all running devices* appears. A MuMu update replaces the image and removes the patch: the switch is then off again, and it has to be turned on once more. More about working with MuMu is in [**Installing MuMu**](../pro-lite/MuMu_Install).
+The setting applies to all MuMu devices: stop them before changing it, otherwise the message *It is necessary to stop all running devices* appears. After a MuMu update the switch turns off, and it has to be turned on again. More about working with MuMu is in [**Installing MuMu**](../pro-lite/MuMu_Install).
 _______________________________________________
 ## The Advanced tab.
 
@@ -180,10 +180,10 @@ _______________________________________________
 ZennoDroid lets you choose how to proxy traffic for the [**Set Proxy**](../Android/pro-lite/setting#how-to-set-up-a-proxy) action. By default, Proxifier is used.
 
 ![The Advanced tab](./assets/Settings_for_Android/Settings_for_Android_pic3.png)
-- **Proxifier** — the traffic of the emulator is routed to the computer and proxied there.
-- **Use ProxyBridge** (starting from 2.6.3.0) — packet-level interception of the emulator's traffic instead of Proxifier: SOCKS5 and HTTP proxies, and UDP goes through the proxy or is blocked when the proxy doesn't carry it. The checkbox turns off Proxifier, and on LDPlayer also Redsocks and Clash; if Redsocks or Clash is on together with it, they are the ones that work.
-- **Redsocks** — a transparent redirector of TCP/UDP connections into a proxy, on the device itself. Works on Android 7x64, 9 and 12 only.
-- **Clash** — rule-based proxying that wraps the whole of the UDP traffic.
+- **Proxifier**. The emulator's traffic goes through the computer and is proxied there.
+- **Use ProxyBridge** (starting from 2.6.3.0). Works instead of Proxifier: it intercepts the emulator's traffic without it. Supports SOCKS5 and HTTP proxies; UDP goes through the proxy, or is blocked when the proxy doesn't carry it. If Redsocks or Clash is checked together with it, they are the ones that work.
+- **Redsocks**. Sends connections into the proxy right on the device. Works on Android 7x64, 9 and 12 only.
+- **Clash**. Proxies traffic by rules, including all UDP traffic.
 
 Every method is described in detail in [**Traffic Proxying**](./Proxy_Traffic).
 _______________________________________________

@@ -41,36 +41,36 @@ _______________________________________________
 ### OCR text.
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
-Sometimes the tree gives the elements but not their text: the text is drawn on a canvas, the app is built with Flutter or Compose without semantics, it is a game or a web page hidden from accessibility. The tree then shows empty nodes, and the one needed cannot be found by its text. For such screens ZennoDroid recognizes the text on the screen (OCR) and puts it into the tree. Russian and English text is recognized, mixed in one line as well.  
+Sometimes the tree has the elements but not their text - in games and in some apps and web pages, for example. The elements are then empty, and the one needed cannot be found by its text. For such screens ZennoDroid recognizes the text on the screen (OCR) and puts it into the tree. Russian and English text is recognized.  
 
 For example, in the 2048 game the whole board is one empty `View` element, and the tree knows nothing of the numbers in the cells:  
 ![The tree without OCR text](./assets/ElementTree/ElementTree_pic12.png)  
 
-The mode is chosen in the device window with [**Other actions → OCR text in the tree**](./DeviceWindow#other-actions), and in a project with the [`OcrTreeMode`](../../API/Hierarchy#ocrtreemode) property. The mode belongs to the device, is off by default, and can be changed at any moment, in the middle of a project as well.  
+The mode is chosen in the device window with [**Other actions → OCR text in the tree**](./DeviceWindow#other-actions), and in a project with the [`OcrTreeMode`](../../API/Hierarchy#ocrtreemode) property. It is off by default and can be changed at any moment, in the middle of a project as well.  
 
 ![The OCR text in the tree menu](./assets/ElementTree/ElementTree_pic14.png)  
 
 - **Off** - the tree as the device gives it.  
-- **Fill the nodes** - a line of text goes to the deepest element its centre falls on. An element with no children and no text, description or hint of its own takes the text of its lines, top to bottom and left to right, with the attributes `text-source="ocr"` and `confidence` - how sure the recognition is, from 0 to 1. Elements with text of their own stay as they are.  
-- **Fill and add nodes** - the same, and a line no element takes becomes an element of class `ocr.Text` with the line's bounds. An element that took several lines also gets an `ocr.Text` element for each of them, so every line has a place to tap. When the device gave no tree at all, the tree is made of such elements alone.  
+- **Fill the nodes** - the recognized text is written into the empty elements it falls on. Such elements get the attributes `text-source="ocr"` and `confidence` - how sure the recognition is, from 0 to 1. Elements with text of their own stay as they are.  
+- **Fill and add nodes** - the same, and every line that found no place gets a separate `ocr.Text` element in the tree. If several lines fell into one element, each of them gets its own `ocr.Text` element too, so it can be tapped. When the device gave no tree at all, the tree is made of such elements alone.  
 
-With **Fill and add nodes** the same board gets the text of all its lines, and every number gets its own `ocr.Text` element (`Text` in the tree) with a frame. An element selected in the tree is highlighted on the device screen, and it can be found by its text, `//*[@text='16']` for example:  
+With **Fill and add nodes** the board gets the text of all its lines, and every number gets its own `ocr.Text` element (`Text` in the tree). An element selected in the tree is highlighted on the device screen, and it can be found by its text, `//*[@text='16']` for example:  
 ![The tree with OCR text](./assets/ElementTree/ElementTree_pic13.png)  
 
 OCR text shows wherever the tree is used: in this window, in the XPath of actions (`//*[@text='Sign in']`, for example), in recording by elements and in [`GetLayout`](../../API/Hierarchy#getlayout). Text on the screen can be found without the tree with [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext).  
 
-The text is recognized by a separate **ZennoOcr** process. ZennoDroid and ProjectMaker start it themselves on the same computer, and it runs while at least one of them does. What was read is kept by the picture of the screen, so a screen that has not changed is not recognized again. The recognition runs on the processor or on the graphics card, as the **Text recognition** setting chooses ([Enterprise](../../Settings/Settings_for_Enterprise#text-recognition), [Lite/Pro](../../Settings/Settings_for_Android#text-recognition)), or it can be handed to [**another computer**](#recognition-on-another-computer).  
+The text is recognized by the **ZennoOcr** program, which ZennoDroid and ProjectMaker start themselves. A screen that has not changed is not recognized again. The recognition runs on the processor or on the graphics card, as the **Text recognition** setting chooses ([Enterprise](../../Settings/Settings_for_Enterprise#text-recognition), [Lite/Pro](../../Settings/Settings_for_Android#text-recognition)), or it can be handed to [**another computer**](#recognition-on-another-computer).  
 
 :::warning **Limitations.**
-- A screen the app protects from capture (`FLAG_SECURE`: banking apps, payment and password screens) shows black, and there is no text on it.  
+- A screen the app protects from screenshots (banking apps, payment and password screens) shows black, and there is no text on it.  
 - Only what is visible on the screen is read: text beyond its edge or under another window is not recognized.  
 - The picture of the screen capture is recognized: at a low [**capture quality**](../../API/Screen#setcapturescreenquality) small text reads worse.  
-- With the mode on, the tree updates slower: a new screen adds a recognition, usually about a second.  
-- The text of web pages in WebView and Chrome can also be taken from the page itself, with the [**WebView API**](../../API/WebView). OCR is for what the page does not give: canvas, closed shadow roots.  
+- With the mode on, the tree updates slower - usually by about a second on a new screen.  
+- The text of web pages in WebView and Chrome can also be taken from the page itself, with the [**WebView API**](../../API/WebView). OCR is for the text the page does not give.  
 :::
 
 #### Recognition on another computer.
-Recognition takes processor time. On a farm with many devices it can be handed to one computer of the local network, one with a graphics card, for example: ZennoDroid and ProjectMaker on the other computers send it screen images and get the text back.  
+Recognition loads the processor. When there are many devices, it can be handed to one computer of the local network, one with a graphics card, for example: the other computers send it screenshots and get the text back.  
 
 1. Copy the `Progs\Android\ZennoOcr` folder from the ZennoDroid installation folder to that computer, for example to `C:\ZennoOcr`. Neither ZennoDroid nor .NET has to be installed there.  
 2. In a command prompt run as administrator, run:
@@ -79,18 +79,18 @@ Recognition takes processor time. On a farm with many devices it can be handed t
    C:\ZennoOcr\ZennoOcr.exe --install --listen 0.0.0.0 --grpc-web-port 7790 --secret-file C:\ZennoOcr\key.txt
    ```
 
-   The command installs the **ZennoOcr** Windows service, which starts with the computer, opens port 7790 in Windows Firewall and creates `key.txt` with the access key. Its last line gives the address of the service: the computer name and the port. To recognize on the graphics card of this computer, add `--device gpu` to the command.  
+   The command installs the **ZennoOcr** service, which starts with Windows, opens port 7790 in the firewall and creates `key.txt` with the access key. At the end it prints the address of the service: the computer name and the port. To recognize on the graphics card, add `--device gpu` to the command.  
 3. On every computer with ZennoDroid set the **Recognition host** setting ([Enterprise](../../Settings/Settings_for_Enterprise#recognition-host), [Lite/Pro](../../Settings/Settings_for_Android#recognition-host)) to **At an address**. Enter the name or IP address of the computer with the service and the port, for example `192.168.1.5:7790`, and the contents of `key.txt` in the **Key** field.  
 
-The setting applies at once, without a restart, and is shared by ZennoDroid and ProjectMaker on one computer. With an address set, no recognition process of its own starts on the computer. If the computer with the service is unreachable or the key is wrong, no text is recognized: the tree comes without OCR text, and [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext) throw the exception "Could not recognize the text on the screen". The reason goes to the log, the next attempt comes no sooner than 30 seconds later, and once the service is reachable again, recognition resumes on its own.  
+The setting applies at once, without a restart, and is shared by ZennoDroid and ProjectMaker on one computer. If the computer with the service is unreachable or the key is wrong, no text is recognized: the tree comes without OCR text, and [`FindText`](../../API/Screen#findtext) and [`RecognizeText`](../../API/Screen#recognizetext) fail with the error "Could not recognize the text on the screen". Once the service is reachable again, recognition resumes on its own.  
 
-One service serves all the computers at once. Screen images travel over the network losslessly, as PNG, so the text is recognized just as on the computer itself. The connection is not encrypted and only the key protects it: install the service in a trusted local network only.  
+One service serves all the computers at once, and the text is recognized as accurately as on the computer itself. The connection is not encrypted and only the key protects it: install the service in a trusted local network only.  
 
 - To change the key, edit `key.txt` (one line of at least 16 Latin letters, digits and symbols, no spaces), restart the **ZennoOcr** service and enter the new key on all the computers.  
 - To update the service after a ZennoDroid update, run `C:\ZennoOcr\ZennoOcr.exe --uninstall`, copy the `ZennoOcr` folder of the new version over the old one and run the install command again.  
 - To remove the service, run `C:\ZennoOcr\ZennoOcr.exe --uninstall`. It removes the firewall rule as well.  
 
-The service can also be installed on the computer with ZennoDroid itself - with the same command from the `Progs\Android\ZennoOcr` folder, without `--listen`, `--grpc-web-port` and `--secret-file`. ZennoDroid and ProjectMaker of all the users of this computer then recognize through it, and the `--device` key of the install command chooses the graphics card or the processor instead of the **Text recognition** setting. The service runs `ZennoOcr.exe` from the folder it was installed from, so after a ZennoDroid update run the command again from the folder of the new version.  
+The service can also be installed on the computer with ZennoDroid itself - with the same command from the `Progs\Android\ZennoOcr` folder, but without `--listen`, `--grpc-web-port` and `--secret-file`. The processor or the graphics card is then chosen by the `--device` key of the install command instead of the **Text recognition** setting. After a ZennoDroid update, run the command again from the folder of the new version.  
 _______________________________________________ 
 ### Only visible elements.  
 ![Visible](./assets/ElementTree/ElementTree_pic5.png)  

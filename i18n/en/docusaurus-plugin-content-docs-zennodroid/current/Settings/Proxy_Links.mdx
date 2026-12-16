@@ -24,26 +24,25 @@ _______________________________________________
 
 | Protocol | What to give |
 | --- | --- |
-| Shadowsocks | an `ss://` link in the SIP002 format or in the old one, all in base64; the `obfs-local` (simple-obfs) and `v2ray-plugin` plugins |
-| VMess | a `vmess://` link in the v2rayN format (JSON in base64) or in the Xray one |
-| VLESS | a `vless://` link with TLS or REALITY, `flow=xtls-rprx-vision` included; the TCP (raw), HTTP, HTTP/2, WebSocket, HTTPUpgrade, gRPC or XHTTP transport |
-| Trojan | a `trojan://` link with TLS or REALITY; the TCP, WebSocket, HTTPUpgrade or gRPC transport |
-| Hysteria2 | a `hysteria2://` or `hy2://` link, with `salamander` obfuscation and port hopping too |
-| WireGuard | a `wireguard://` or `wg://` link, or the whole config with its `[Interface]` and `[Peer]` sections |
-| AmneziaWG | the whole config, with `Jc`, `Jmin`, `Jmax`, `S1`-`S4`, `H1`-`H4`, `I1`-`I5` and its other parameters |
+| Shadowsocks | an `ss://` link, with the `obfs-local` and `v2ray-plugin` plugins too |
+| VMess | a `vmess://` link |
+| VLESS | a `vless://` link, with REALITY too |
+| Trojan | a `trojan://` link |
+| Hysteria2 | a `hysteria2://` or `hy2://` link |
+| WireGuard | a `wireguard://` or `wg://` link, or the text of the whole config |
+| AmneziaWG | the text of the whole config |
 | AmneziaVPN | a `vpn://` connection key with the AmneziaWG or WireGuard protocol |
 
 - A link has to name one node. A subscription address with a list of nodes doesn't fit: take the link of the node you need from a VPN client.
-- If a VMess, VLESS or Trojan link with TLS sets no TLS fingerprint (`fp`), ZennoDroid connects to the node with the Chrome fingerprint.
-- Of AmneziaVPN keys, only the one made on your own Amnezia server with the Share button fits. Premium and Free subscription keys and the full access key to a server carry no connection settings. For the XRay protocol, export a `vless://` link from AmneziaVPN.
+- Only an AmneziaVPN key made with the Share button on your own Amnezia server fits: Premium and Free subscription keys and the full access key to a server won't do. For the XRay protocol, take a `vless://` link from AmneziaVPN.
 
-If a link can't be read, setting the proxy fails with an error that names the link's scheme and the parameter, for example: "The proxy link vless:// lacks the required parameter pbk". The device's proxy doesn't change then.
+If a link has an error, setting the proxy fails with a message about it, for example: "The proxy link vless:// lacks the required parameter pbk". The device's proxy doesn't change then.
 _______________________________________________
 ## Proxying methods
 
 | Method | Phone | Emulator |
 | --- | --- | --- |
-| Clash, including with the computer's internet connection (ClashViaPC) | yes, root needed | no |
+| Clash, including through the computer's internet connection | yes, root needed | no |
 | ProxyBridge | yes | yes |
 | Proxifier | yes | yes |
 | Redsocks | no | no |
@@ -51,17 +50,17 @@ _______________________________________________
 If the chosen method doesn't support the link, setting the proxy fails with a hint, for example: "On an emulator the Clash proxy way does not support VLESS. Choose ProxyBridge or Proxifier". The device keeps its proxy.
 
 - **Clash.** The node runs in Clash on the phone itself. With the "Use computer's internet connection" checkbox on, the phone connects to the node's server through the computer.
-- **ProxyBridge and Proxifier.** The computer holds the connection to the node: ProxyBridge or Proxifier send the device's traffic there, and from the computer it goes to the node's server. The phone needs no root for this.
+- **ProxyBridge and Proxifier.** The computer connects to the node: the device's traffic goes through it to the node's server. The phone needs no root.
 _______________________________________________
 ## UDP and DNS
-- **Clash.** The apps' UDP, QUIC and WebRTC included, goes through the node if the node's server lets it through. DNS goes as set in the [**Clash**](../Android/Enterprise/setting#clash) settings.
-- **ProxyBridge.** The device's UDP goes through the node. The emulator's DNS goes through the node as well. If the node's server is unreachable, neither connections nor DNS nor UDP go around it.
-- **Proxifier.** TCP goes through the node, and UDP goes the way it does with a plain proxy through Proxifier. To have UDP go through the node as well, choose ProxyBridge.
+- **Clash.** The apps' UDP (QUIC and WebRTC, for example) goes through the node if the node's server lets it through. DNS goes as set in the [**Clash**](../Android/Enterprise/setting#clash) settings.
+- **ProxyBridge.** UDP and DNS go through the node. If the node's server is unreachable, no traffic goes around the node.
+- **Proxifier.** TCP goes through the node, and UDP goes as with a plain proxy through Proxifier. To have UDP go through the node as well, choose ProxyBridge.
 
-With ProxyBridge and Proxifier the phone's DNS goes through the node to the servers of the **DNS addresses** field, as with a plain proxy through the [**computer's internet connection**](./Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet).
+On a phone with ProxyBridge and Proxifier the DNS queries go through the node to the servers of the **DNS addresses** field, as with a plain proxy through the [**computer's internet connection**](./Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet).
 _______________________________________________
 ## Traffic recording
-In the [**Traffic**](../pm/Interface/Traffic_Window#content-decryption) window the phone's requests are decrypted under a link as well - with ProxyBridge, Proxifier and Clash. With Clash the phone's traffic goes to the node's server from the computer, not from the phone, for the time of the recording. Sites still see the node's address.
+The [**Traffic**](../pm/Interface/Traffic_Window#content-decryption) window decrypts the phone's requests with a proxy link as well - with ProxyBridge, Proxifier and Clash. With Clash the traffic goes to the node's server through the computer while recording, and sites still see the node's address.
 _______________________________________________
 ## C# example
 ```csharp

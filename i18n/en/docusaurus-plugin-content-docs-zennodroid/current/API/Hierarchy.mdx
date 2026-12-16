@@ -22,22 +22,22 @@ _______________________________________________
 :::
 
 - **`DroidOcrTreeMode OcrTreeMode { get; set; }`**  
-    How the text recognized on the screen (OCR) joins the element tree: the one `GetLayout` and [`AppiumDriver.GetRawSource()`](./AppiumDriver#getrawsource) return, the XPath searches run on and the element actions use, in projects and in the ProjectMaker element picker alike. The mode belongs to the device, is off by default, and can be changed at any moment.
+    Whether to add the text recognized on the screen (OCR) to the element tree. This is the tree `GetLayout` and [`AppiumDriver.GetRawSource()`](./AppiumDriver#getrawsource) return, the one XPath searches and element actions use. The mode is off by default and can be changed at any moment.
     
     **Values:**
     - `DroidOcrTreeMode.Off` - the tree as the device gives it;
-    - `DroidOcrTreeMode.FillNodes` - elements with no children and no text, description or hint of their own take the text of the lines that fall on them, with the attributes `text-source="ocr"` and `confidence` (0 to 1);
-    - `DroidOcrTreeMode.FillAndAddNodes` - the same, and a line no element takes becomes an element of class `ocr.Text` with the line's bounds.
+    - `DroidOcrTreeMode.FillNodes` - empty elements get the recognized text that falls on them, with the attributes `text-source="ocr"` and `confidence` (how sure the recognition is, 0 to 1);
+    - `DroidOcrTreeMode.FillAndAddNodes` - the same, and lines that found no place are added to the tree as separate `ocr.Text` elements.
     
     **Description:**  
-    The mode is for apps whose tree has the elements but not their text: canvas, Flutter or Compose without semantics, games, web pages hidden from accessibility. The modes and the limits of recognition are told in [**OCR text**](../pm/Interface/ElementTree#ocr-text). In the device window the mode is switched by [**Other actions → OCR text in the tree**](../pm/Interface/DeviceWindow#other-actions).
+    The mode is for screens whose tree has the elements but not their text, in games and in some apps and web pages, for example. The modes and the limits of recognition are told in [**OCR text**](../pm/Interface/ElementTree#ocr-text). In the device window the mode is switched by [**Other actions → OCR text in the tree**](../pm/Interface/DeviceWindow#other-actions).
 
 #### Example  
 ```csharp
 var hierarchy = instance.DroidInstance.Hierarchy;
 
 hierarchy.OcrTreeMode = DroidOcrTreeMode.FillNodes; // Nodes without text take the text off the screen
-var xml = hierarchy.GetLayout(); // //*[@text='Sign in'] now finds a button drawn on a canvas, for example
+var xml = hierarchy.GetLayout(); // //*[@text='Sign in'] now finds a button that has no text in the tree, too
 hierarchy.OcrTreeMode = DroidOcrTreeMode.Off; // Back to the tree as it is
 ```
 _______________________________________________

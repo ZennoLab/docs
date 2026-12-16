@@ -339,7 +339,7 @@ if (point.IsEmpty)
 :::
 
 - **`DroidTextMatch FindText(string text, Rectangle[] rectangles, int searchTime)`**  
-    Searches the screen for the text with text recognition (OCR), reading the screen again until the text shows up or the search time runs out. The text is looked for within one line of the screen. Case, spaces and look-alike Latin and Cyrillic letters do not count, neither in the query nor on the screen: `OKHTTP` finds `ОКНТТР`.
+    Searches the screen for the text with text recognition (OCR) until the text shows up or the search time runs out. The text is looked for within one line of the screen. Case, spaces and look-alike Latin and Cyrillic letters make no difference: `OKHTTP` finds `ОКНТТР`.
     
     **Parameters:**
     - `text` - the text to find;
@@ -347,10 +347,10 @@ if (point.IsEmpty)
     - `searchTime` - how long to keep searching, in seconds; less than 1 counts as 1.
     
     **Returns:**  
-    [`DroidTextMatch`](#droidtextmatch) - the fragment found, with its box. The box is the fragment's own, not its whole line's, so a tap at `Center` lands on the words even in the middle of a line. When the text was not found, `Found` is `false`.
+    [`DroidTextMatch`](#droidtextmatch) - the text found and its box on the screen: a tap at `Center` lands right on the words found. When the text was not found, `Found` is `false`.
 
 - **`DroidTextMatch FindText(string[] texts, Rectangle[] rectangles, int searchTime)`**  
-    Searches for any of the texts the same way. Of the texts on the screen the first one in the list wins, and `Query` names it.
+    Searches for any of the texts. If several are on the screen, the first one in the list is chosen, and `Query` returns it.
     
     **Parameters:**
     - `texts` - the texts to find, the preferred first;
@@ -361,7 +361,7 @@ if (point.IsEmpty)
     [`DroidTextMatch`](#droidtextmatch); when none of the texts was found, `Found` is `false`.
     
     **Description:**  
-    When the screen could not be recognized at all (the ZennoOcr recognition process did not start or the [**host on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer) is unreachable, for example), the method throws an exception "Could not recognize the text on the screen". How recognition works and where it is powerless is told in [**OCR text**](../pm/Interface/ElementTree#ocr-text).
+    When the screen could not be recognized (the [**recognition host on another computer**](../pm/Interface/ElementTree#recognition-on-another-computer) is unreachable, for example), the method throws an exception "Could not recognize the text on the screen". How recognition works and where it doesn't help is told in [**OCR text**](../pm/Interface/ElementTree#ocr-text).
 
 #### Example  
 ```csharp
@@ -468,16 +468,16 @@ if (point.IsEmpty)
 :::
 
 - **`DroidScreenText RecognizeText(Rectangle[] rectangles)`**  
-    Recognizes the text on the screen (OCR) and returns it as a snapshot: lines and words with their boxes in screen pixels, as in [`GetScreenSize`](#getscreensize), and searches that run on the snapshot without recognizing the screen again. Text drawn on a canvas, in a game or hidden from the element tree is read too. Russian and English text is recognized, mixed in one line as well.
+    Recognizes the text on the screen (OCR) and returns its lines and words with their boxes in screen pixels. The result can be searched without recognizing the screen again. Text that is not in the element tree, in games for example, is read too. Russian and English text is recognized.
     
     **Parameters:**
-    - `rectangles` - screen areas: a word gets into the snapshot when its centre lies in one of them; `null` or an empty array reads the whole screen. With areas, not the whole screen is recognized but the box around them, which is faster.
+    - `rectangles` - screen areas to recognize the text in; `null` or an empty array reads the whole screen. With areas, recognition is faster.
     
     **Returns:**  
-    [`DroidScreenText`](#droidscreentext) - the snapshot of the screen's text. A screen the app protects from capture reads as empty.
+    [`DroidScreenText`](#droidscreentext) - the recognized text of the screen. A screen the app protects from screenshots reads as empty.
     
     **Description:**  
-    When the screen could not be recognized at all, the method throws an exception "Could not recognize the text on the screen", as [`FindText`](#findtext) does.
+    When the screen could not be recognized, the method throws an exception "Could not recognize the text on the screen", as [`FindText`](#findtext) does.
 
 #### Example  
 ```csharp
@@ -613,12 +613,12 @@ _______________________________________________
 
 ### DroidScreenText
 
-The snapshot of the screen's text that [`RecognizeText`](#recognizetext) returns. Searches on the snapshot do not read the screen again.
+The recognized text of the screen that [`RecognizeText`](#recognizetext) returns. Searching it does not recognize the screen again.
 
 - **`DroidTextLine[] Lines`** - the lines, top to bottom and left to right; empty when nothing was read.  
 - **`string Text`** - all the text read, one line of the screen per line.  
 - **`bool Contains(string text)`** - whether the text is on the screen, compared as `Find` does.  
-- **`DroidTextMatch Find(string text)`** - finds the text within one line. Case, spaces and look-alike Latin and Cyrillic letters do not count.  
+- **`DroidTextMatch Find(string text)`** - finds the text within one line. Case, spaces and look-alike Latin and Cyrillic letters make no difference.  
 - **`DroidTextMatch Find(string[] texts)`** - finds the first of the texts, in the order of the list, that is on the screen.  
 
 ### DroidTextLine and DroidTextWord
@@ -635,9 +635,9 @@ A line of the screen and a word of a line.
 What a search found: which of the texts asked for, the fragment of the line and its box.
 
 - **`bool Found`** - whether the text was found.  
-- **`string Query`** - the text asked for that was found; of a list, the one that won.  
+- **`string Query`** - the text asked for that was found; for a list, the one chosen from it.  
 - **`string Text`** - the fragment of the line as read.  
-- **`Rectangle Bounds`** - the box of the fragment in screen pixels, made of the boxes of its words. Part of a word gets the share of the word's box its letters take.  
+- **`Rectangle Bounds`** - the box of the fragment found, in screen pixels.  
 - **`Point Center`** - the centre of `Bounds`: a tap there lands on the fragment.  
 - **`DroidTextLine Line`** - the whole line the fragment is in.  
 _______________________________________________

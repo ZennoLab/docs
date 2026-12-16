@@ -96,7 +96,7 @@ The button shows the proxy set on the device, or **Without proxy**. Clicking it 
 
 ![The Set proxy window](./assets/DeviceWindowEmulator/DeviceWindowEmulator_pic8.png)
 
-- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)): on an emulator the **ProxyBridge** and **Proxifier** types accept it. The field has three lines, and Enter in it works as **OK**. If the link can't be read or the chosen proxy type doesn't support it, the window stays open and an error icon with the reason shows by the field.
+- **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)): on an emulator the **ProxyBridge** and **Proxifier** types accept it. Enter in the field works as **OK**. If the link has an error or the chosen proxy type doesn't support it, an error icon with the reason shows by the field.
 - **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Settings_for_Android#the-method-of-traffic-proxying)), **Proxifier**, **ProxyBridge** (starting from ZennoDroid 2.6.3.0), **Redsocks** or **Clash**. How they differ is described in [**Traffic Proxying**](../../Settings/Proxy_Traffic).
 
 The **OK** button applies the proxy to the device.
@@ -234,7 +234,7 @@ _______________________________________________
 - **Cover part of image** — covers part of the screen picture. Used to test image search. The checkmark at the item shows whether a part is covered right now.
 - **Zoom in** and **Zoom out** — zoom the picture in and out in the app open on the device.
 - **Mouse movements record** — records the mouse movements over the device screen. While recording, the window shows a recording icon with the tooltip *Recording mouse movements. Click to stop*: clicking it stops the recording.
-- **OCR text in the tree** — whether the text recognized on the screen joins the element tree: **Off**, **Fill the nodes** or **Fill and add nodes**. The device's current mode is checked; it is read again each time the menu opens, so a mode set from a project shows too. The mode can be changed at any moment: [**more**](./ElementTree#ocr-text). Available starting from ZennoDroid 2.6.4.0.
+- **OCR text in the tree** — whether to add the text recognized on the screen to the element tree: **Off**, **Fill the nodes** or **Fill and add nodes**. The current mode is checked, including one set from a project. The mode can be changed at any moment: [**more**](./ElementTree#ocr-text). Available starting from ZennoDroid 2.6.4.0.
 _______________________________________________
 ### Device.
 ![Device](./assets/DeviceWindowEmulator/DeviceWindowEmulator_pic22.png)
@@ -258,7 +258,7 @@ _______________________________________________
 - **Clear logcat** — clears the logcat log on the device.
 - **Run diagnostics...** — collects logcat, dmesg and the latest tombstone into one ZIP archive. dmesg and the tombstone need root.
 - **Check the IP address** — shows the device's external IP address and, for comparison, the computer's. The request doesn't come from an app, so a proxy turned on only for chosen apps may not apply to it. Best used when the proxy has no [**whitelist**](../../Android/pro-lite/setting#whitelist).
-- **Check the IP address in Chrome** — opens the check address in Chrome and reads the page's answer: the IP address as apps see it. Then it closes the tab, and Chrome too if it wasn't running before the check. Starting from ZennoDroid 2.6.4.0, on an emulator without Chrome the check runs in the built-in Chromium browser, as on MuMu Player. If there is neither, the message *Chrome is not installed* appears above the screen.
+- **Check the IP address in Chrome** — finds out the IP address through Chrome, that is as sites see it in the browser. After the check the tab closes, and Chrome too if it wasn't running. Starting from ZennoDroid 2.6.4.0, on an emulator without Chrome the check runs in the built-in Chromium browser. If there is neither, the message *Chrome is not installed* appears above the screen.
 - **IP check addresses...** — the services both checks ask.
 
 ![The Device information window](./assets/DeviceWindowEmulator/DeviceWindowEmulator_pic24.png)
@@ -297,16 +297,16 @@ The **Run command...** item opens a window for adb shell commands. The device's 
 - **With superuser privileges** — run the command as root.
 - **Do not check the connection** — don't check the connection to the device before running the command.
 
-Starting from ZennoDroid 2.6.4.0, the command can contain project macros, for example `{-Variable.packageName-}`: they are replaced with their values before the command runs, and the command is recorded in the project as typed, with the macros.
+Starting from ZennoDroid 2.6.4.0, the command can contain project macros, for example `{-Variable.packageName-}`: they are replaced with their values when the command runs, and the command is recorded in the project with the macros.
 _______________________________________________
 ### Run script.
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![The Run script window](./assets/DeviceWindowEmulator/DeviceWindowEmulator_pic40.png)  
-The **Run script...** item opens a window for a multi-line adb shell script. Unlike **Run command...**, the whole script runs in a single shell: variables, `cd`, functions, loops and conditions carry over from line to line.
+The **Run script...** item opens a window for an adb shell script of several lines. Unlike **Run command...**, the lines run one after another in a single shell: variables, changing the folder (`cd`), loops and conditions work across the whole script.
 - **Script for adb shell** — the script text. The **Open file...** button loads it from a `.sh` file. Project macros in the text are replaced with their values.
 - **With superuser privileges** — run the script as root.
-- **Timeout, s** — how many seconds the script may run. If the time runs out, the script is stopped on the device together with all the processes it started.
+- **Timeout, s** — how many seconds the script may run. If the time runs out, the script and everything it started are stopped.
 
 The output of the script appears in the **Script output** field, with the **Exit code** next to it. While recording, the item adds the [**Utils → ADB Shell script**](../../Android/pro-lite/Utilities#adb-shell-script) action to the project.
 _______________________________________________

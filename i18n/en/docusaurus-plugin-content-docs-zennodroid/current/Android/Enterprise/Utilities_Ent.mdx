@@ -178,13 +178,13 @@ _______________________________________________
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![ADB Shell script](../assets/Utilities/Utilities_pic19.png)  
-Runs a multi-line script in a single shell on the device. Unlike [**Console Command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, `cd`, functions, loops and conditions carry over from line to line.
+Runs a script of several lines on the device. Unlike [**Console Command (ADB Shell)**](#console-command-adb-shell), which runs each line separately, here variables, changing the folder (`cd`), loops and conditions work across the whole script.
 #### Available parameters:
-- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are. The file is read as UTF-8, and Windows line breaks are converted by themselves.
+- *Text* or *File on the computer*. Where to take the script from: the *Script* field or the UTF-8 file set in the *Script file* field. Macros are substituted in the script text and in the file path, while the contents of the file run as they are.
 - *Run as Root*. Run the script as root.
-- *Running timeout (seconds)*. How many seconds the script may run, 60 if the field is empty. If the time runs out, the script is stopped on the device together with all the processes it started, and the action ends with an error.
+- *Running timeout (seconds)*. How many seconds the script may run, 60 if the field is empty. If the time runs out, the script and everything it started are stopped, and the action ends with an error.
 - *Output to the variable*. Everything the script printed, error messages included, as in a terminal.
-- *Exit code to the variable*. `0` means success, otherwise the code from `exit` or the last command. A non-zero exit code is not an error of the action: the project decides what to do with it.
+- *Exit code to the variable*. `0` means success, another number means an error in the script. The action doesn't end with an error then: the project decides what to do with the code.
 
 The action ends with an error if the timeout runs out, the device has no root (for a script run as root), the device is not connected, or the script file doesn't exist.
 
@@ -193,15 +193,15 @@ _______________________________________________
 ### Fake camera
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
-The app gets frames of a picture or a video from the camera as if they came from the phone's camera. The camera is replaced by the **ZennoVCam** module: enable it for the app with the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action, with `com.zennolab.zennovcam` as the module name.
+Instead of the phone's camera, the app sees a picture or a video. The camera is replaced by the **ZennoVCam** module: enable it for the app with the [**LSPosed module settings**](../../Enterprise/LSPosed_Control#lsposed-module-settings) action, with `com.zennolab.zennovcam` as the module name.
 #### "Basic settings" tab
 ![Fake camera](../assets/Utilities/Utilities_pic20.png)  
 - *Application name*. The app whose camera is replaced. You can find it with the [**Installed Applications**](../../Tools/Installed_App) tool.
 - *Picture or video*. A path to a file on the computer (the file is sent to the device) or a path on the device that starts with `/`. A picture (`.png`, `.jpg`, `.bmp` and others), such as a QR code, or a video Android can play (`.mp4`, `.mkv`, `.webm` and others) will do. An empty field gives the real camera back.
 - *Loop the video*. Restart the video when it ends. Otherwise the last frame stays on the screen.
 - *With sound*. Play the audio track of the video.
-- *Let the app save photos*. Let a camera app save a shot. For scanners and KYC apps leave it off: otherwise they get the real camera image.
-- *The module's camera instead of the device's one*. Needed when the cameras are listed but deliver no frames.
+- *Let the app save photos*. Let a camera app save a shot. For scanners and identity check (KYC) apps leave it off: otherwise they get the real camera image.
+- *The module's camera instead of the device's one*. Turn it on if the app sees the camera but gets no image from it.
 #### "Framing" tab
 ![Framing](../assets/Utilities/Utilities_pic21.png)  
 *Keep* leaves the framing as it is, *Reset* returns it to the default, and *Set* opens the *Anchor X (0-1)*, *Anchor Y (0-1)*, *Zoom (0.1-10)*, *Rotate* and *Whole video* fields. What they mean is described for the [**SetFakeCameraFraming**](../../API/App#setfakecameraframing) method.
@@ -217,9 +217,9 @@ _______________________________________________
 Finds out the external IP address the device goes online with: the easiest way to check that the proxy works.
 #### Available parameters:
 - *From the device* or *From Chrome*. Where to send the request from. If the proxy is set for chosen apps only, check with *From Chrome*: the request goes the same way as the apps' traffic.
-- *IP check services*. Optional. Addresses separated by commas or on separate lines: they are asked in turn until one answers. A service may answer with JSON or just the address. If the field is empty, `https://ipinfo.io/json` is asked.
+- *IP check services*. Optional. Service addresses separated by commas or on separate lines: they are asked in turn until one answers. If the field is empty, `https://ipinfo.io/json` is used.
 
-The variable gets a JSON: `ip` and `source` (the service that answered), and, if the service reports them, also `hostName`, `city`, `region`, `country`, `location`, `network`, `postalCode` and `timeZone`. You can parse it with the [**Working with JSON and XML**](../../Data/JSON_XML) action. If no service answers, the action ends with an error.
+The variable gets a JSON with the `ip` address and the `source` service that answered, and, if the service reports them, also the city, country, time zone and other data. You can parse it with the [**Working with JSON and XML**](../../Data/JSON_XML) action. If no service answers, the action ends with an error.
 
 In code, the [**GetExternalIp**](../../API/Proxy#getexternalip) and [**GetExternalIpInBrowser**](../../API/Proxy#getexternalipinbrowser) methods do the same.
 _______________________________________________
@@ -227,7 +227,7 @@ _______________________________________________
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![Reset GSF ID](../assets/Utilities/Utilities_pic25.png)  
-Resets the phone's real Google Services Framework ID: Google issues a new one a few seconds later. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
+Resets the phone's real GSF ID (the Google Services Framework identifier): a few seconds later Google issues a new one. The Google account and app data stay. Requires root and Google Play services. See the [**ResetGsfId**](../../API/Settings#resetgsfid) method for details.
 _______________________________________________
 ## Useful Links
 - [**Frida server**](../../Tools/Frida)

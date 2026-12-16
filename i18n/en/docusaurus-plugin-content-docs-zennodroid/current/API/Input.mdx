@@ -440,15 +440,15 @@ input.Shell(adb, 1000, true); // Reboot with wait and connection check
 :::
 
 - **`ShellScriptResult ShellScript(string script, bool asRoot, int timeout)`**  
-    Runs a multi-line script in a single `sh` shell on the device. Unlike [`Shell`](#shell), which runs one command, variables, `cd`, functions, loops and conditions carry over from line to line.
+    Runs a script of several lines on the device in a single `sh` shell. Unlike [`Shell`](#shell), which runs one command, variables, `cd`, loops and conditions work across the whole script.
     
     **Parameters:**
-    - `script` — script text. Windows line breaks are replaced with Unix line breaks;
+    - `script` — script text;
     - `asRoot` — run with superuser rights, as [`RootShell`](#rootshell) does;
-    - `timeout` — maximum running time (ms), `0` means 60 seconds. If the time runs out, the script is stopped on the device together with all the processes it started, and the method fails with an error.
+    - `timeout` — maximum running time (ms), `0` means 60 seconds. If the time runs out, the script and everything it started are stopped, and the method fails with an error.
     
     **Returns:**  
-    `ShellScriptResult`: `Output` holds everything the script printed, `ExitCode` holds its exit code. A non-zero exit code is not treated as an error.
+    `ShellScriptResult`: `Output` holds everything the script printed, `ExitCode` holds its exit code. A non-zero exit code doesn't throw an exception.
 
 - **`ShellScriptResult ShellScriptFromFile(string path, bool asRoot, int timeout)`**  
     The same for a script from a file on the computer. The file is read as UTF-8.

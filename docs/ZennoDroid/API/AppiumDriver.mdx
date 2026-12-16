@@ -373,14 +373,14 @@ driver.ScrollToElementByUiAutomator("new UiSelector().text(\"Display\")", countS
 :::
 
 - **`IAndroidElementAPI ScrollToElementByXPath(string xpath, int maxSwipes)`**  
-    Листает экран вниз, пока не появится элемент по выражению XPath, как в [`FindElementByXPath`](#findelementbyxpath), и возвращает его. Каждый свайп длится 600 мс, после него экран читается заново через 1000 мс.
+    Листает экран вниз, пока не появится элемент по выражению XPath (как в [`FindElementByXPath`](#findelementbyxpath)), и возвращает его. Свайп длится 600 мс, пауза после него - 1000 мс.
     
     **Параметры:**
     - `xpath` — выражение XPath;
     - `maxSwipes` — наибольшее число свайпов.
     
     **Возвращает:**  
-    Найденный элемент или `null`, если он не появился за `maxSwipes` свайпов или свайп больше не меняет экран, потому что список кончился.
+    Найденный элемент или `null`, если он не появился за `maxSwipes` свайпов или список закончился.
 
 - **`IAndroidElementAPI ScrollToElementByXPath(string xpath, int maxSwipes, ScrollDirection direction, int swipeDuration, int pause)`**  
     То же самое в заданную сторону, с заданной скоростью и паузой.
@@ -388,7 +388,7 @@ driver.ScrollToElementByUiAutomator("new UiSelector().text(\"Display\")", countS
     **Параметры:**
     - `direction` — куда листать: `ScrollDirection.Down` открывает то, что ниже экрана, а также `Up`, `Right` и `Left`;
     - `swipeDuration` — длительность одного свайпа (мс): чем она меньше, тем быстрее и дальше листается экран;
-    - `pause` — пауза после каждого свайпа перед тем, как экран читается заново (мс).
+    - `pause` — пауза после каждого свайпа перед новым поиском (мс).
 
 #### Пример.  
 ```csharp

@@ -117,7 +117,7 @@ This action collects cookies from apps that display web content; the cookies are
 You can then work with this data using the [**JSON and XML processing**](../../Data/JSON_XML) action.
 
 Starting from ZennoDroid 2.6.4.0, the cookies it gets can be filtered:
-- *Domains*. Comma-separated domains; a domain also covers its subdomains. An empty field means any domain.
+- *Domains*. Comma-separated domains, together with their subdomains. An empty field means any domain.
 - *Names*. Exact cookie names, comma-separated. An empty field means any name.
 - *Persistent only*, *Secure only*, *HttpOnly only*. Take only persistent cookies (no session ones), only cookies with the Secure flag or only those with the HttpOnly flag.
 _______________________________________________
@@ -125,7 +125,7 @@ _______________________________________________
 :::info **Available starting from ZennoDroid 2.6.4.0.**
 :::
 ![Import cookies to the app](../assets/App/App_pic26.png)  
-Writes cookies to the storage of an app with web content: Chrome or another app's WebView.
+Writes cookies to Chrome or to another app with a built-in browser (WebView).
 - *Cookies (JSON)*. An array of cookies in the form [**Get cookies from the app**](#get-cookies-from-the-app) returns it, usually a variable macro.
 - *Clear the storage before the import*. Delete all the app's cookies first. Without the checkbox the cookies are added to the ones already there, and matching ones are updated.
 
