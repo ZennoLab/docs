@@ -43,12 +43,18 @@ Attribute of the element you'll search by. Available attributes for the selected
 #### Value.  
 The value that the selected attribute currently has.  
 #### Search type.
-- **text**. Finds by full or partial text match  
-- **notext**. Looks for elements that don't contain the specified text  
+- **text**. Finds by full text match  
+- **notext**. Looks for elements whose text doesn't match the specified one  
 - **regexp**. Search using [**Regular Expressions**](../../Tools/RegEx_Tester)  
 :::tip **What's RegExp (Regular Expression)?**
 It's a powerful tool for working with text that allows you to find, check, replace, and pull out certain patterns in strings. These expressions consist of characters and metacharacters, which form a template for searching.  
 :::
+
+:::info **How to search for text regardless of case.**  
+All three search types distinguish between uppercase and lowercase letters. If case doesn't matter, choose *regexp* and add `(?i)` to the start of the expression.  
+
+For example, `(?i)^log in$` finds "Log in", "LOG IN" and "log in". The `^` and `$` characters mark the start and end of the text: without them, "Log in with Google" is found too.  
+:::  
 
 :::warning **Be careful.**
 ![several elements at once](./assets/ActionBuilder/ActionBuilder_pic6.png)  
