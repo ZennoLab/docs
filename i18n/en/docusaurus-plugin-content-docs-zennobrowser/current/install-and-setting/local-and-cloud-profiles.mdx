@@ -1,0 +1,51 @@
+---
+sidebar_position: 1
+sidebar_label: Local and Cloud Profiles
+title: Local and Cloud Profiles | ZennoBrowser Documentation | ZennoLab
+description: Local and Cloud Profiles— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Local and Cloud Profiles
+<DisclaimerNotice />
+
+If you work on one computer, choose a **local profile**. If you want to start working on one computer and continue on another, choose a **cloud** one.
+
+> **Important!** A local profile can be moved to the cloud. A cloud profile cannot be made local.
+
+## How to Identify the Profile Type
+
+In the **Profile Manager**, check which group the profile's folder belongs to. Click the arrow next to the **Cloud** or **Local** group name to see the list of folders.
+
+![The "Cloud" and "Local" groups on the "Folders" panel in the Profile Manager](../img/profile-types.png)
+
+When [creating a profile](profile_creation.mdx), its type is determined by the selected folder.
+
+## Where Data Is Stored
+
+A **local profile** is stored on the computer where you created it. If you sign in to ZennoBrowser on another device, this profile's data will not appear there automatically. [How to find out where profiles are stored](../management/Profile_storage_location.mdx#how-to-find-the-profile-path).
+
+A **cloud profile** is synchronized via the cloud. To continue working on a laptop, stop the profile on the first computer, wait for the synchronization, and launch the same profile on the laptop.
+
+## How to Check the Cloud Profile Limit
+
+The number of cloud profiles depends on the [tariff](../management/tariffs.mdx#tariff-comparison). In the bottom left corner of the Profile Manager, find the **Cloud profiles** row. The screenshot above shows **2 / 10**: two slots out of ten are used, and eight more are free.
+
+## How to Move a Local Profile to the Cloud
+
+Check that there is free space for a cloud profile. After the move, **you cannot return the profile to the "Local" group**.
+
+1. Stop the profile if it is running.
+2. In the profile row, open the **...** menu and select **Move**.
+3. In the **Move Profiles** window, select a folder in the **Cloud Folders** group.
+4. Click **Move**.
+
+## How to Transfer a Cloud Profile to Another User
+
+> **Important!** After the transfer the recipient becomes the new owner of the profile. You will lose access to the profile and all its data.
+
+1. In the **Cloud** group, open the folder with the desired profile and stop it.
+2. Select the profile and open the transfer-to-another-user command.
+3. Specify the recipient. Before confirming, double-check their details and the profile name.
+
+Make sure the recipient can be trusted with the profile data. Active sessions on websites may remain in it.
