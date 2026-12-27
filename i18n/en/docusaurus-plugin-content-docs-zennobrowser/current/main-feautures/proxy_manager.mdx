@@ -1,36 +1,60 @@
 ---
-sidebar_position: 4
+sidebar_position: 0
 sidebar_label: Proxy Manager
 title: Proxy Manager | ZennoBrowser Documentation | ZennoLab
-description: Proxy Manager — section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+description: Proxy Manager— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
 ---
 import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
 # Proxy Manager
 <DisclaimerNotice />
 
-The **Proxy Manager** provides centralized proxy management with the ability to:
- - Create lists;
- - Check availability;
- - Perform bulk operations.
+The Proxy Manager stores addresses that can be assigned to different profiles. Divide them by projects or regions to quickly find the right entry when configuring a profile.
 
-**Interface structure:**
+## How to Create a List
 
-![proxy_manager](../main-feautures/assets/proxy_manager/proxy_manager.png)
+1. Click **+** next to the **Lists** heading.
+2. Enter a name and select the list type: **Local** or **Cloud**.
+3. Click **Create List**.
 
-The **proxy table** contains the following columns:
+![Selecting a proxy list type](../img/proxy-list.png)
 
-| **Column** | **Description** | 
-|------------|----------------|
-| Proxy name | User-friendly name for identification |
-| Status | Current state of the proxy server |
-| Type | Connection protocol (HTTP, SOCKS5, etc.) |
-| Host:port | Address and port of the proxy server |
+## How to Add Proxies
+
+Open the desired list and click **New Proxy**. Paste proxy addresses one per line. Check which list is selected in the **List** field and click **Add Proxies**.
+
+[Step-by-step guide with address examples and connection testing](proxy_addition.mdx#how-to-add-proxies)
+
+## How to Edit a Proxy
+
+Hover over a proxy row and select **⋮ → Edit**. Change the necessary data, such as the port or password, and save the changes. Then select the proxy in the table and click **Check Proxies**.
+
+If several profiles use one proxy, make sure the new settings work for all of them before making changes.
+
+![The "Edit" and "Move" commands in the proxy menu. Connection details are hidden](../img/proxy-actions.png)
+
+## How to Move a Proxy to Another List
+
+In the proxy row, select **⋮ → Move**, specify the destination list, and confirm the move. To transfer several entries at once, select them with the checkboxes and click the folder icon above the table.
+
+If the desired list does not exist yet, [create it](#how-to-create-a-list) first.
+
+## How to Read the Table
+
+| Column | What it shows |
+|---|---|
+| Proxy Name | The name used to find the entry |
+| Status | The result of the connection check |
+| Country | The country detected for the proxy |
+| Type | The connection protocol |
+| Host:port | The server address and port |
 | Login:password | Authentication details |
-| IP change link | URL where you can change the proxy address |
+| IP Change Link | The address for changing the IP, if the provider offers this option |
 
+An **Unknown** status by itself does not mean an error. Check the connection and wait for the result.
 
-**Organization:**
- - Proxy lists — create themed groups;
- - Display — up to 1000 proxies on one page;
- - Counter — shows the number of proxies added.
+## List Operations
+
+To check several proxies, select them in the table and run a connection check. Before changing the IP of a mobile proxy, make sure the address change will not interrupt other profiles that use this proxy.
+
+Before sending a screenshot of the table to support, hide logins, passwords, and IP change links.
