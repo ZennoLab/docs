@@ -1,26 +1,43 @@
 ---
 sidebar_position: 0
-sidebar_label: Getting Started with ZennoBrowser
-title: Getting Started with ZennoBrowser | ZennoBrowser Documentation | ZennoLab
-description: Getting Started with ZennoBrowser — section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+sidebar_label: What is ZennoBrowser
+title: What is ZennoBrowser | ZennoBrowser Documentation | ZennoLab
+description: What is ZennoBrowser— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
 ---
 import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
-# Getting Started with ZennoBrowser
+# What is ZennoBrowser
 <DisclaimerNotice />
 
-## What is ZennoBrowser?
+ZennoBrowser - anti-detect browser from ZennoLab for working with multiple browser profiles. Each profile has its own cookies, browser settings, and connection parameters.
 
-**ZennoBrowser** is an innovative anti-detect browser from ZennoLab, designed for working with multiple browser profiles.
+For example, you are checking an online store as a buyer and as a seller. Create a profile for each role and sign in to the matching accounts. This way you can work with both accounts at the same time, without signing out of one when switching to the other.
 
-### **Key features:**
+## What is a browser fingerprint
 
-- Create browser profiles with unique fingerprints;
-- Flexible management system for local and cloud-based profiles;
-- Integrated proxy system for maximum anonymity;
-- Process automation through integration with [ZennoPoster.](https://zennolab.com/ru/products/zennoposter/)
+A browser fingerprint (Browser Fingerprint) is a combination of browser and device characteristics that a site can use to tell one visitor from another.
 
-### **The system is built on two main modules:**
+When you open a page, the site can learn the browser version, screen resolution, language, time zone, and graphics processor specs. The same screen resolution is shared by many users. Combined with the rest of the data, it helps the site recognize the browser on a repeat visit.
 
-- **Profile Manager** — centralized management of all your accounts;
-- **Proxy Manager** — set up and control proxy servers for each profile.
+### How a fingerprint differs from cookies
+
+Cookies are data that a site stores in your browser. For example, a store uses them to remember the contents of the shopping cart. Browser characteristics can be requested anew on every visit. That is why deleting cookies by itself does not change the fingerprint.
+
+### How ZennoBrowser manages the fingerprint
+
+When you create a profile, ZennoBrowser automatically picks values for a number of parameters. You can view them in the **Profile Overview** block. If your work needs specific characteristics, click **Show advanced settings**.
+
+For example, in the screenshot the resolution 1366 × 768 was selected manually for the profile. ZennoBrowser picked the CPU and RAM values automatically.
+
+![Screen resolution in the settings and in the "Profile Overview" block](../img/create-screen.png)
+
+## Key features
+
+- **Profile Manager.** Create, edit, and run profiles. Group them by folders and tags. Local profiles are stored on your device, cloud profiles are synced through the cloud.
+- **Proxy Manager.** Add and check proxies, combine them into lists, and assign them to profiles. A proxy determines which server the connection goes through. Fingerprint parameters are configured separately.
+
+## Where to start
+
+The [main screen overview](main-screen.mdx) shows where to find profiles, settings, and the built-in tutorial.
+
+To get to know the program, [create your first profile](../install-and-setting/profile_creation.mdx) and [run it](../install-and-setting/profile_launch.mdx). You can change fingerprint parameters after creation as well, in the [profile editor](../install-and-setting/profile_editing.mdx).
