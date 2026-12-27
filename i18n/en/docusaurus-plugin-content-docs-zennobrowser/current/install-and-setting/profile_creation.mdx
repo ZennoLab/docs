@@ -1,37 +1,121 @@
 ---
-sidebar_position: 4
-sidebar_label: Profile Creation
-title: Profile Creation | ZennoBrowser Documentation | ZennoLab
-description: Profile Creation — section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+sidebar_position: 2
+sidebar_label: Creating and Configuring a Profile
+title: Creating and Configuring a Profile | ZennoBrowser Documentation | ZennoLab
+description: Creating and Configuring a Profile— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
 ---
 import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
-# Profile Creation
+# Creating and Configuring a Profile
 <DisclaimerNotice />
 
-**Single profile creation:**
+In the Profile Manager, select a folder in the **Local** group if you work on one computer, or **Cloud** if you plan to work on different devices. [How local and cloud profiles differ](local-and-cloud-profiles.mdx).
 
- 1. In the Profile Manager, click "New Profile".
- 2. Select the "New Profile" mode.
- 3. Fill in the main parameters:
- - Profile name — any convenient name;
- - Profile type — local or cloud;
- - Folder — choose a folder for organization;
- - Tags — add tags for searching (optional).
+## How to Create a Profile
 
-![profile_creation1](../install-and-setting/assets/profile_creation/profile_creation1.png)
-![profile_creation2](../install-and-setting/assets/profile_creation/profile_creation2.png)
+Click **New Profile**. To create a single profile, keep the **New Profile** tab open. For several profiles, go to the ["Bulk Profile Creation"](#bulk-profile-creation) section.
 
- 4. Choose one of the options:
- - No proxy — to use a connection without a proxy;
- - New proxy — enter a proxy while creating the profile;
- - Select proxy — manually choose a specific proxy from previously created ones.
+![The "New Profile" button above the profile list](../img/profiles.png)
 
-![profile_creation3](../install-and-setting/assets/profile_creation/profile_creation3.png)
+## Main Settings
 
-**Additional settings:**
+Enter a name and check which folder the profile will go into. For example, in the screenshot the profile "Demo 01" will be created in the "Examples" folder.
 
- - Import cookies if necessary;
- - Add notes for your convenience.
+If you have a ready-made set of settings, select it in the **Preset** field. In the **Tags** field you can add labels for searching, and in **Notes** write down what the profile is for.
 
-![profile_creation4](../install-and-setting/assets/profile_creation/profile_creation4.png)
+![Profile name, folder, and the "Add Profile" button](../img/create.png)
+
+## Proxy Settings
+
+Select the connection method.
+
+- **No proxy**: use the current internet connection.
+- **New proxy**: enter the proxy details right in the profile creation form.
+- **Select proxy**: assign a proxy that is already added in ZennoBrowser.
+
+If you chose **New proxy**, enter a name and the list to save it to. Paste the details into the **Proxy** field. [Examples of entry formats](../main-feautures/proxy_addition.mdx#entry-formats). ZennoBrowser recognizes the entry format. For a mobile proxy, add a link to the **Change IP** field if necessary.
+
+Click **Check Proxies** to test the connection.
+
+![Entering new proxy details and testing the connection](../img/new-proxy.png)
+
+## Cookies and Operating System
+
+If you have cookies for this profile, drag the file into the **Cookies** field or click **Select File**. To paste data from the clipboard, click the field itself.
+
+Select the profile **OS**. Below, click **Show Advanced Settings**.
+
+## Advanced Settings
+
+Here you can configure the fingerprint: the characteristics that websites receive from the browser and device. The selected values are shown on the right in the **Profile Overview** block.
+
+If only one parameter matters for your task, for example the screen resolution, change it and leave the rest in **Auto** mode where it is available.
+
+### Browser and Device
+
+**UserAgent**: a string with information about the browser, its version, and the operating system. You can view it in the profile overview.
+
+For the screen, CPU, RAM, and GPU three modes are available. In **Auto** mode the value is chosen by ZennoBrowser, in **Real** mode the characteristic of your device is used, and in **Manual** mode you choose the value yourself.
+
+| Parameter | What it determines |
+|---|---|
+| Screen | The screen resolution that websites see |
+| CPU | The number of logical processor threads |
+| RAM | The amount of RAM |
+| GPU | Information about the graphics processor |
+
+For example, to set the resolution 1366 × 768 for the profile, select **Manual** in the **Screen** row and find it in the list on the right.
+
+![Manual screen resolution selection and the profile overview](../img/create-screen.png)
+
+### Language, Region, and Time
+
+- **Locale** determines the date and number format. For example, the same number can be displayed as "1,5" or "1.5".
+- **Languages**: the list of languages that the browser reports to websites. A site may use it when choosing the page language.
+- **Time zone** sets the local time for the profile.
+- **Geolocation** determines the coordinates that the browser can pass to a site when it requests the location. In **Manual** mode, specify the latitude, longitude, and accuracy in kilometers.
+
+If you only need to check the date format, change **Locale**. To check the language that a site will offer on the first visit, configure **Languages**.
+
+### WebRTC and Media Devices
+
+**WebRTC** is used for direct connections between browsers, for example during video calls. In **Real** mode a site can obtain the real IP address. In **Hide** mode some call and data exchange features may work incorrectly.
+
+**Media** determines which details about cameras, microphones, and speakers are available to websites. In **Auto** mode they are chosen by ZennoBrowser, and in **Real** mode the device data is used.
+
+### Graphics Fingerprint
+
+Websites can compare how a browser draws an image or calculates the sizes of page elements. There are separate settings for these two measurement methods.
+
+- **Canvas Noise** adds small changes to the image data that a site reads from Canvas.
+- **Client Rects Noise** introduces small changes to the element size and coordinate values that a site receives.
+
+For both parameters you can leave **Auto** or enable or disable the noise manually.
+
+![WebRTC, graphics fingerprint parameters, media devices, and content loading](../img/create-options.png)
+
+### Video and Image Loading
+
+Select **Off** if only the page text is needed for your work. This can speed up loading. If you are checking the appearance of a website or working with images, leave **On**.
+
+### Launch Arguments
+
+Here you can specify additional command-line parameters in the Chrome format. They are passed to the browser when the profile starts. If your task does not require special parameters, leave the field empty.
+
+## Finishing Profile Creation
+
+Check the parameters on the right in the **Profile Overview** block and click **Add Profile**. The window will close, and the profile will appear in the selected folder.
+
+Now you can [launch it](profile_launch.mdx).
+
+## Bulk Profile Creation
+
+On the **Bulk Profile Creation** tab, instead of a name specify the number of profiles from 1 to 1000. Select a folder and set common settings for the whole group. For example, add the tag "Test" so that you can later find these profiles with the filter in the **Tags** column.
+
+![Bulk creation of five profiles in the "Examples" folder](../img/multiple.png)
+
+For a direct connection, leave **No proxy**. To assign a saved proxy, click **Select proxy**. To distribute proxies among profiles, click **Select List** and specify how many profiles will use one proxy. For example, for five profiles with a separate proxy each, select a list of five proxies and specify **1** in the **Profiles per 1 proxy** field.
+
+![Selecting a list and the number of profiles per proxy](../img/distribution.png)
+
+Check the number of profiles and click **Add Profile**.
