@@ -1,0 +1,36 @@
+---
+sidebar_position: 1
+sidebar_label: Profile Storage and Cache Cleanup
+title: Profile Storage and Cache Cleanup | ZennoBrowser Documentation | ZennoLab
+description: Profile Storage and Cache Cleanup— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Profile Storage and Cache Cleanup
+<DisclaimerNotice />
+
+## How to Find the Profile Path
+
+Open **Settings → Profiles**. The **Profile Storage** block shows the directory on this computer.
+
+![Profile path and the "Change" button](../img/storage.png)
+
+## How to Choose a Different Directory
+
+1. Finish working with profiles and make sure there is enough space on the new drive.
+2. In the **Profile Storage** section, write down the current path. Then click **Change** and select a new folder.
+3. Manually move the profile folders from the old directory to the new one. Do this **before launching profiles**.
+
+ZennoBrowser does not transfer data automatically. If you launch a profile before the transfer, the program will create a new empty folder for it. The profile will open without its previous cookies, history, and saved login sessions.
+
+After the transfer, launch one of the profiles and make sure its data is preserved.
+
+## Profile Cache
+
+The cache stores temporary site files, such as images, styles, and scripts. On repeat visits, the browser can take them from disk to open the page faster.
+
+In **Settings → Profiles**, enable **Clear profile cache after stop** so that ZennoBrowser frees up disk space after you finish working with a profile. This is especially useful if you regularly work with a large number of profiles.
+
+If you often return to the same sites, you can leave the toggle off. After the cache is cleared, the browser will download the files again, so some pages may open more slowly on the next launch.
+
+The cache and cookies store different data. The cache helps pages load faster, while cookies allow a site to, for example, remember that you are already signed in.
