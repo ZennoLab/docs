@@ -1,0 +1,142 @@
+---
+sidebar_position: 90
+title: "ZennoDroid 2.6.3.0"
+description: ""
+date: "2026-12-01"
+converted: true
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+<DisclaimerNotice />
+
+_______________________________________________  
+01.12.2026
+
+**Added:**
+
+[+] **ZD ENTERPRISE.** [**Phone traffic monitor**](../pm/Interface/Traffic_Window): ProjectMaker has a new "Traffic" window. It shows Chrome requests and the connections of all apps, and if the phone's traffic goes through Clash or through the computer's internet connection (including with an active proxy), the contents of app requests as well.
+
+- A ["Traffic decryption"](../pm/Interface/DeviceWindow#traffic-decryption) group has been added to the "Device" window actions menu: certificate information, importing your own certificate, installing the certificate on the device, disabling and restoring certificate pinning.
+- While the "Traffic" window is open, the phone's external IP and the apps' fingerprint stay the same.
+
+[+] **ZD PRO.** **Camera emulation** on MEmu, LDPlayer and MuMu: apps get the picture or video you set from the camera. It is set with the [`App.SetVideoForFakeCamera()`](../API/App#on-emulators-zennodroid-pro) method; on LDPlayer, first enable the camera in the [Android settings](../Settings/Settings_for_Android#virtual-camera-from-a-file).
+
+[+] **ProxyBridge** ([ZD Enterprise](../Settings/Proxy_Traffic_Ent#proxybridge), [ZD Pro](../Settings/Proxy_Traffic#proxybridge)), a new proxying method: an alternative to Proxifier with UDP support. UDP goes through the proxy if the proxy supports it and is blocked otherwise. ProxyBridge can be selected in the "Set proxy" window, in the "Set proxy" action and in the ZennoDroid settings.
+
+[+] Coordinates in tap, swipe and zoom actions can be set **in percent of the screen** ([ZD Enterprise](../Android/Enterprise/Touch_Emulation#coordinates-in-percent), [ZD Pro](../Android/pro-lite/Touch_Emulation#coordinates-in-percent)), e.g. `50%`. Such a project works on devices with different resolutions without editing the coordinates.
+
+- The [search area](../pm/Creating/SearchByPic#more-tab) in image and pixel search actions can be set in percent too.
+- [Project recording](../Settings/Record_and_InputMethods#coordinates-in-percent-of-the-screen) can save coordinates in percent.
+- The "Device" window ([ZD Enterprise](../pm/Interface/DeviceWindow#mouse-coordinates), [ZD Pro](../pm/Interface/DeviceWindowEmulator#mouse-coordinates)) shows the cursor coordinates in percent next to the pixels.
+
+[+] **ZD ENTERPRISE.** Support for **Magisk 31.1**. It doesn't show a superuser request, so root for Shell has to be granted in advance on the "Superuser" tab ([how to do it](../Enterprise/Root#superuser-rights-for-zennodroid)).
+
+[+] **ZD ENTERPRISE.** **Android 16 phones** (Samsung, Google) have been added to the device generator.
+
+[+] The "Apps" group of the "Device" window actions menu has a new **"Restart"** item: the app on the screen is closed and started again right away. The action is recorded into the project.
+
+[+] While recording, the tap recording mode, coordinates in percent and the element tree auto-refresh are switched with **buttons in the header** of the "Device" window ([ZD Enterprise](../pm/Interface/DeviceWindow#recording-mode), [ZD Pro](../pm/Interface/DeviceWindowEmulator#recording-mode)), without opening the settings.
+
+[+] Project API: [`Screen.PercentToPoint()`](../API/Screen#percenttopoint) and [`Screen.PercentToRectangle()`](../API/Screen#percenttorectangle) — **converting screen percent to pixels**.
+
+[+] Project API: [`Proxy.DisableProxy()`](../API/Proxy#disableproxy) — **disabling any proxy** on the device (in ZD Enterprise, including the tunnel through the computer).
+
+[+] Project API: [`Settings.ResetGoogleAdvertId()`](../API/Settings#resetgoogleadvertid) — **resetting the advertising ID**: in ZD Enterprise, without signing out of the Google account; in ZD Pro, the same as the "Reset Google Advertising ID" action does.
+
+[+] Project API: [`Settings.ResetGsfId()`](../API/Settings#resetgsfid) — **resetting the GSF ID** without signing out of the Google account. Regular clearing can't change it: the GSF ID stays the same even after clearing Google Play services.
+
+[+] Project API: [`App.ResetAppSetId()`](../API/App#resetappsetid) — **resetting an app's App Set ID**. Regular clearing can't change it: the App Set ID stays the same even after clearing the app's data.
+
+[+] **ZD ENTERPRISE.** A template for spoofing device parameters with actions and via the API: [**fakeDeviceGuide.droid**](https://www.dropbox.com/scl/fi/0auurcscqcjyhovbzi295/fakeDeviceGuide.droid?rlkey=irv019fcy5kq0858b17jth7fc&st=e42bw0d5&dl=0) — module setup, device generation, resetting the advertising ID, GSF ID and App Set ID, geolocation, language and time zone.
+
+[+] **ZD ENTERPRISE.** The [**"Use the computer's Internet connection"**](../Settings/Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet) mode supports **IPv6**, and with Proxifier and ProxyBridge the phone's DNS requests go through the proxy over TCP if the proxy allows access to the DNS server.
+
+[+] In the "Rise event" action, a random tap no longer lands on the element's edge: the **edge margin** is set in the ZennoDroid settings with the "Random click margin from the edge" parameter ([ZD Enterprise](../Settings/Settings_for_Enterprise#random-click-margin-from-the-edge), [ZD Pro](../Settings/Settings_for_Android#random-click-margin-from-the-edge)), 10% by default.
+
+[+] The "Close" item in the actions menu and the [`App.Close()`](../API/App#close) method wait until the system **ends all of the app's processes**, so the next start begins from a clean slate. In ZD Enterprise, the restarted app sees the new device parameters right away, e.g. Chrome sees the new CPU core count and memory size.
+
+[+] Device info has been added to the **diagnostics** archive from the actions menu.
+
+[+] **Element tree auto-refresh** while recording by the tree is on by default and is switched on the ["Recording" tab](../Settings/Record_and_InputMethods#auto-refresh-the-element-tree) of the settings, where the tap recording mode is now chosen with a single switch out of three options.
+
+[+] **Project search** results scroll with the mouse wheel according to the Windows setting and can be browsed with the keyboard: arrows, PgUp, PgDn, Home and End.
+
+[+] The **"Diagnostics"** button in the settings collects a clearer report: a summary of the problem can be copied into a support request, the archive starts with a report that links to the important logs, and the file check no longer warns about changed settings and code templates.
+
+[+] **ZD ENTERPRISE.** The **ZennoDroid** module has been updated to version 4.0.26.
+
+- Improved **hiding of ZennoDroid** from apps.
+- Apps no longer see that the **geolocation** is spoofed.
+- On Android 12 and lower, apps no longer see the real **Bluetooth name**.
+- Fixed the **consistency of CPU and GPU data** of the spoofed device.
+- Fixed showing **web pages in the element tree**: in Chrome, including version 158, and in apps' WebView.
+- Apps that open a **WebView** at start no longer close with an error.
+- Fixed opening pages in **32-bit Chrome**.
+- On **Magisk 31**, the module app shows where to grant superuser rights.
+- The module no longer stays **without root** after installation on some firmware.
+- After a **module update**, apps start without rebooting the phone.
+- The **"Disable certificate pinning"** item no longer stops apps from working when traffic isn't being recorded: they trust the sites' real certificates.
+
+[+] **ZD ENTERPRISE.** The **ZennoVCam** module has been updated to version 4.1.2. Fixed the **image proportions** of the virtual camera: apps such as Instagram now detect a face in it.
+
+**Fixed:**
+
+[\] Fixed failures when setting and removing a **Clash proxy**.
+
+[\] Fixed **Clash domain rules** for sites that were opened before the proxy was enabled.
+
+[\] **ZD ENTERPRISE.** A failure of the **proxy through the computer's internet connection** on one phone no longer slows down the other phones.
+
+[\] Setting a proxy via **Proxifier** no longer closes the program when the path to it (in ZD Pro, also the path to the emulator) is longer than 99 characters: an error with a hint appears instead.
+
+[\] **ZD PRO.** Fixed setting a **Proxifier** proxy on LDPlayer 9 and 14 when IPv6 is enabled on the computer.
+
+[\] **ZD PRO.** Fixed failures when setting a **Redsocks** proxy on MEmu.
+
+[\] Fixed **installing a system certificate** with [`WebView.InjectSystemCertificate()`](../API/WebView#injectsystemcertificate) on Android 14 and later.
+
+[\] **ZD ENTERPRISE.** Fixed **setting the geolocation** on the phone.
+
+[\] **ZD ENTERPRISE.** Fixed the **security patch date** of devices from the generator.
+
+[\] **App installation** no longer hangs on the Google Play Protect check.
+
+[\] Fixed a **handle leak** and extra CPU load when working with BlueStacks (ZD Enterprise) and LDPlayer (ZD Pro).
+
+[\] **ZD PRO.** An LDPlayer machine no longer loses its **settings** when the machine list is refreshed while it boots.
+
+[\] **ZD PRO.** The **first start** of a new LDPlayer machine no longer fails on a timeout.
+
+[\] **ZD PRO.** A running LDPlayer or MEmu machine **can no longer be deleted**: the action ends with an error.
+
+[\] **ZD PRO.** Fixed **importing and creating** LDPlayer and MEmu machines.
+
+[\] **ZD PRO.** Fixed **changing the model** on a running LDPlayer machine.
+
+[\] **ZD PRO.** **Camera emulation** on LDPlayer: QR code scanners recognize the picture you set, and the emulator window no longer hangs while an app uses the camera.
+
+[\] **ZD PRO.** Fixed **changing the time zone** on MEmu right after start.
+
+[\] **ZD PRO.** On MEmu, apps installed via ZennoDroid are now also detected as **installed from Google Play**.
+
+[\] The **instance window** in ZennoDroid no longer opens empty when the device screen doesn't change.
+
+[\] Debugging no longer stops at the **breakpoint of a disabled action**.
+
+[\] While debugging, accessing a **variable, list or table that isn't in the project** from C# code throws an error instead of returning an empty value.
+
+[\] **Project search** no longer shows an extra "Comment" line for actions created by recording.
+
+[\] **Saving and opening a project via the Public API** no longer wait for an answer in ProjectMaker dialogs, such as the prompt to replace a file: the call returns an error with the reason right away.
+
+[\] When tokens run out, the **AI chat** locks the input field, and messages no longer get an empty answer.
+
+[\] When recording by the element tree, **swipes and long presses** in the device window no longer turn into taps.
+
+[\] The **task input settings window** opens even if it has a drop-down list with option labels and a default value.
+
+[\] On a C# code error, the **task log** shows the compilation error, as ProjectMaker does.
+
+[\] Running the **"Project in project" action via the Public API** no longer switches the current project to the nested one.
+
+[\] **Checkboxes and switches** in the settings of actions added via the AI chat, MCP or the Public API show the value the action runs with.
