@@ -1,0 +1,39 @@
+---
+sidebar_position: 2
+sidebar_label: DNS and UDP
+title: DNS and UDP | ZennoBrowser Documentation | ZennoLab
+description: DNS and UDP— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# DNS and UDP
+<DisclaimerNotice />
+
+## DNS over HTTPS
+
+DNS helps the browser obtain a site's IP address from its domain name. DNS over HTTPS (DoH) sends this request over an encrypted channel.
+
+Open **Settings → Proxy** and select which profiles should use DoH.
+
+| Mode | Which profiles use DoH |
+|---|---|
+| Disabled | None |
+| Profiles without proxies | Only profiles with a direct connection |
+| All profiles | All of them, including profiles with proxies. For those, the request to the DNS server goes through the proxy |
+
+![DNS and UDP settings in ZennoBrowser](../img/network.png)
+
+In the **DNS server** field, you can select a server from the list or click **Add Your Own**.
+
+## ERR_NAME_NOT_RESOLVED Error
+
+If the browser cannot resolve a site's address, check how the domain is spelled. Then note the current DoH mode and check whether the error repeats with a different mode.
+
+- For a profile without a proxy, temporarily select **Disabled**.
+- For a profile with a proxy, try **Profiles without proxies**.
+
+Keep in mind that the change affects other profiles as well. After the test, restore the previous value if the cause turned out to be something else.
+
+## UDP Through a Proxy
+
+In automatic mode, ZennoBrowser uses UDP for proxies marked with the **UDP** tag. The tag appears based on the check results if the provider supports the protocol. For other proxies, the browser uses TCP when opening sites.

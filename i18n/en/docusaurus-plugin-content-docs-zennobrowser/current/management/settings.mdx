@@ -1,0 +1,53 @@
+---
+sidebar_position: 0
+sidebar_label: ZennoBrowser Settings
+title: ZennoBrowser Settings | ZennoBrowser Documentation | ZennoLab
+description: ZennoBrowser Settings— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# ZennoBrowser Settings
+<DisclaimerNotice />
+
+Click the gear icon on the left panel of ZennoBrowser. **General Settings** will open. Use the menu on the left to switch to other sections.
+
+## General Settings
+
+In the **Account** block, you can check which account you are signed in to ZennoBrowser with. Part of the email address is hidden.
+
+![Gear icon on the left panel and the "General Settings" section](../img/settings-general.png)
+
+- **Interface appearance** - select the program language or enable the dark theme.
+- **Version** - the versions of ZennoBrowser and the browser engine are listed here. To find out whether a new version is available, click **Check for Updates**.
+- **Beta testing** - enable this option if you want to get early access to new features.
+- **Training** - click **Restart Tutorial** to review the tips on creating and launching a profile.
+
+## Tariff and Payment
+
+The tariff name, its price, and expiration date are listed here. To change the tariff, click **Update Tariff**. [Compare prices and limits of tariffs](tariffs.mdx#tariff-comparison).
+
+![Limits for local, cloud, and simultaneously running profiles](../img/settings-plan.png)
+
+If you cannot create a cloud profile, check the limit in the **Cloud Profiles** row. If the profile is already created but does not start, check the **Simultaneously Running Profiles** row. For example, on the screenshot you can store up to 10 cloud profiles, and run up to 3 profiles at the same time.
+
+## Profiles
+
+The **Profile Storage** block shows the path to the folder with the data on your computer. To choose a different directory, click **Change**.
+
+![Directory change button and the cache cleanup toggle](../img/settings-profiles.png)
+
+> **Important!** ZennoBrowser does not transfer files automatically. After changing the directory, [transfer the data manually](Profile_storage_location.mdx#how-to-choose-a-different-directory) before the next profile launch. Otherwise, they will open without their previous data.
+
+To free up disk space, enable **Clear profile cache after stop**. On the next visit, sites will load images and other files again, so pages may open more slowly.
+
+## Proxy
+
+In the **DNS** block, select which profiles the browser will send DNS requests over an encrypted channel for. You can enable **DNS over HTTPS (DoH)** for all profiles or only for profiles without proxies. To disable DoH, select **Disabled**.
+
+![DNS over HTTPS mode selection and UDP settings](../img/settings-proxy.png)
+
+Select a **DNS server** from the list or click **Add Your Own**. If a site does not open and shows a `ERR_NAME_NOT_RESOLVED` error, [check the DoH mode](../main-feautures/dns-and-udp.mdx#err_name_not_resolved-error).
+
+**UDP through proxy** works automatically. If the check confirms UDP support, a **UDP** tag will appear in the proxy list. For other proxies, the browser uses TCP.
+
+To add a proxy and assign it to a profile, open the guide ["Adding and Configuring Proxies"](../main-feautures/proxy_addition.mdx).

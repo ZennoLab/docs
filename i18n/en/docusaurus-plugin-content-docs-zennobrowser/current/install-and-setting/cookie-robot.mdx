@@ -1,0 +1,34 @@
+---
+sidebar_position: 10
+sidebar_label: Cookie Robot
+title: Cookie Robot | ZennoBrowser Documentation | ZennoLab
+description: Cookie Robot— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Cookie Robot
+<DisclaimerNotice />
+
+Cookie Robot automates cookie farming in profiles. It visits sites from a given list and collects cookies, forming a browsing history. This helps prepare new profiles for work without the need to manually open sites in each of them.
+
+## How to Open Cookie Robot
+
+In the [Profile Manager](profile-manager.mdx), hover over the row of a stopped profile and select **⋮ → Run Cookie Robot**.
+
+To process several profiles, select them with the checkboxes and click the robot icon above the table. At the top of the window check how many profiles are selected.
+
+![The Cookie Robot button on the actions panel for two selected profiles](../img/robot-start.png)
+
+## How to Configure Site Crawling
+
+Enter the site addresses, one per line. If the list is already saved in a text file, click **.txt** and choose the file.
+
+![Loading a site list and the Cookie Robot start button](../img/robot-settings.png)
+
+- **Load images and videos**. Disable it to reduce traffic usage.
+- **Random site order**. Enable it if you want the robot to shuffle the addresses. By default it goes through the list from top to bottom.
+- **Visit time, sec**. Set the minimum and maximum time on one site. For example, with the values **5** and **10** the robot will spend from 5 to 10 seconds on each site.
+
+Click **Start**. If the button is not visible, scroll the window content down.
+
+If you already have a file with cookies, you can [import it into the profile](cookies-import-export.mdx#how-to-import-cookies) without crawling sites.
