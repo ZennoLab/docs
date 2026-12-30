@@ -286,9 +286,12 @@ ZygiskNextAPI ZygiskNext { get; }
 void AddDenyList(params string[] packageNames);
 string[] GetDenyList();
 bool GetDenyListEnforced();
+MagiskSuPolicy[] GetSuPolicies();
 void RemoveDenyList(params string[] packageNames);
+void RemoveSuPolicy(string packageName);
 void SetDenyList(params string[] packageNames);
 void SetDenyListEnforced(bool enforced);
+void SetSuPolicy(string packageName, MagiskSuDecision decision, bool notification = true, bool logging = true);
 ```
 
 ### ZygiskNextAPI
