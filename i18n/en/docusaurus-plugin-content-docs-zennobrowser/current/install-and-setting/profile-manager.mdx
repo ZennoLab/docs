@@ -1,0 +1,95 @@
+---
+sidebar_position: 0
+sidebar_label: Profile Manager
+title: Profile Manager | ZennoBrowser Documentation | ZennoLab
+description: Profile Manager— section of the official ZennoBrowser documentation by ZennoLab. Detailed guides, setup instructions, and usage examples.
+---
+import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
+
+# Profile Manager
+<DisclaimerNotice />
+
+In the Profile Manager you can create, launch, and edit profiles. Folders are on the left, and the table of profiles from the selected folder is on the right.
+
+## Where to Find Local and Cloud Profiles
+
+On the **Folders** panel, click the arrow next to the group name and select the folder you need.
+
+- **Local**: profiles stored on this computer.
+- **Cloud**: profiles synchronized via the cloud and available on different devices.
+
+![The "Cloud" and "Local" groups in the Profile Manager](../img/profile-types.png)
+
+If you are creating your first profile, see [which type to choose](local-and-cloud-profiles.mdx). To find out how many slots are left in the cloud, [check the cloud profile limit](local-and-cloud-profiles.mdx#how-to-check-the-cloud-profile-limit).
+
+## How to Work with a Profile
+
+- For a one-time task, click [**Temporary Profile**](temporary-profiles.mdx). When the session ends, the profile and its data are deleted with no possibility of recovery.
+- To [create a profile](profile_creation.mdx), click **New Profile** above the table. The profile type depends on the selected folder.
+- To [launch a profile](profile_launch.mdx), click **Start** in its row.
+- To [change the settings](profile_editing.mdx), hover over the profile row and select **... -> Edit**.
+- To load cookies from a file or save the current ones, open the [cookies import and export menu](cookies-import-export.mdx).
+- To automatically visit sites from a list, run [Cookie Robot](cookie-robot.mdx).
+
+## How to Pin a Profile and Reorder Rows
+
+To keep a frequently used profile at the top of the list, open **... -> Pin**. A pin icon will appear next to it. To unpin it, open the menu again and select **Unpin**.
+
+To change the order manually, hold the left mouse button on the six-dot icon to the left of the checkbox and drag the row to the desired place.
+
+![The row drag handle and the "Pin" and "Action History" commands](../img/profile-order.png)
+
+## Profile Action History
+
+To find out when a certain operation was performed on a profile, select **... -> Action History**. In the **Action** filter, select the operation you need. If there are many entries, refine **Source** and sort the events by time.
+
+This window shows operations with the profile. For the history of visited sites, see the browser itself.
+
+## Bulk Operations
+
+Select several rows with the checkboxes to the left of the names. A group actions panel for the selected profiles will appear above the table.
+
+![The group actions panel with launch and stop buttons](../img/group.png)
+
+From the panel you can launch or stop the selected profiles, replace proxies, change tags, assign a preset, or [move profiles to another folder](profile-folders.mdx#how-to-move-a-profile).
+
+> **Important!** A local profile can be [moved to the cloud](local-and-cloud-profiles.mdx#how-to-move-a-local-profile-to-the-cloud). A cloud profile cannot be made local.
+
+## How to Delete a Profile
+
+For a single profile, select **... -> Delete**. To delete several, mark them with the checkboxes and click the trash icon above the table. Check which profiles are selected and confirm the deletion.
+
+To delete all profiles from a folder and keep the folder itself, use the [Clear Contents](profile-folders.mdx#how-to-clear-or-delete-a-folder) command.
+
+If you accidentally deleted a profile, open the [Trash](trash.mdx) under the folder list. You have **48 hours** to restore it.
+
+## Search and Sorting
+
+Enter a profile name or ID in the **Search** field above the table. To filter by tag, click the funnel in the **Tags** header. The **Fingerprint** column has the same filter.
+
+To sort, click the header with the arrows. For example, to find recently opened profiles, sort the table by the **Last Launch** column. Clicking it again changes the sort order.
+
+## Table Columns
+
+| Column | What it shows |
+|---|---|
+| Profile Name | The profile name |
+| Manage | The launch button and the actions menu |
+| Proxy, Country | The assigned proxy and the connection country |
+| Notes, Tags | Comments and labels for filtering profiles |
+| Browser | The browser name and version |
+| Last Launch, Runtime | When the profile was launched and how long it ran |
+| Created | When the profile was added |
+| ID | The unique profile identifier |
+| Fingerprint | The browser fingerprint version |
+
+## How to Configure the Table
+
+1. Scroll the table to the right and click the gear icon at the end of the header row.
+2. In the **Configure Column Order** window, enable the columns you need and hide the extra ones.
+3. To move a column, drag it by the dots to the left of its name. For example, if you often switch between profiles, move **Last Launch** closer to the beginning of the table.
+4. Click **Save**.
+
+![Configuring the order and visibility of the "Last Launch" column](../img/columns.png)
+
+In the bottom right corner of the table, select how many profiles to show per page: 10, 20, 50, 100, 500, or 1000.

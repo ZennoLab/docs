@@ -263,7 +263,7 @@ const config = {
             items: [
               {
                 label: 'Начало работы',
-                to: '/zennobrowser/install-and-setting/getting_started',
+                to: '/zennobrowser/introduction/quick-start',
               },
             ],
           },
