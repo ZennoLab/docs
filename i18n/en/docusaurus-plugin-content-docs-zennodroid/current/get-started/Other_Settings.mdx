@@ -43,10 +43,9 @@ Sets an interval (in minutes) after which the *large object heap* will be compac
 
 _______________________________________________
 ### Recover ZennoDroid if it fails.
+If ZennoDroid crashes, it will be started again. The option is enabled by default.
 
-_______________________________________________
-### Automatically continue executing active tasks after restart.
-Decides whether tasks that were running before you closed the app should automatically continue when you open it again.
+To have the tasks that were running before the crash start again after the restart, enable **Run unfinished projects at startup** on the **Execution** settings tab.
 
 _______________________________________________
 ### Theme (Light/Dark)
@@ -105,7 +104,7 @@ This sets a limit for the size of entries that can be *saved* in the log file.
 
 :::info **Logs.**
 Log files are stored in the ZennoDroid installation folder, in the **Logs** directory.
-For example: `C:\Program Files\ZennoLab\RU\ZennoDroid Pro\2.3.8.0\Progs\Logs\`
+For example: `C:\Program Files\ZennoLab\EN\ZennoDroid Pro\2.6.4.0\Progs\Logs\`
 :::
 
 :::warning **The program needs to be restarted for changes to take effect.**
@@ -117,6 +116,7 @@ Starts detailed recording of what's going on. Might come in handy for support re
 
 _______________________________________________
 ### Truncate log messages when searching if the message is longer than 500 characters.
+When you search the log, messages longer than 500 characters won't be highlighted.
 
 _______________________________________________
 ### BuildID
@@ -131,6 +131,14 @@ _______________________________________________
 
 ### Diagnostics.
 Opens the `diagnostic.exe` utility, which gives you info if there's a problem. When it finishes, you'll find a `report.zip` file in your ZennoDroid folder.
+
+_______________________________________________
+### Record diagnostics.
+Starts recording diagnostics. Reproduce the problem, then press **Stop recording** on the same tab. Project execution steps, system counters and logs for the recorded interval are captured.
+
+When you stop the recording, ZennoDroid shows the file the diagnostics were saved to and offers to open its folder. The file isn't sent anywhere automatically: pass it to support yourself.
+
+To the right of the button you can see whether tracing of individual tasks is on. It's turned on from a task's context menu with [**Trace execution**](../Execution/Context_menu#trace-execution).
 
 _______________________________________________
 ### Save settings.

@@ -67,7 +67,9 @@ _________________
 </details>
 
 ### Установка вручную
-Актуальная официальная версия **LSPosed** распространяется через официальный [**Telegram канал**](https://t.me/LSPosed). Также последнюю версию LSPosed можно скачать по [**ссылке**](https://www.dropbox.com/scl/fo/bve4et0ilt6bocnbi7ba9/AI0JuEpsjOHkKKlYMgx9aM0?rlkey=je4fi8u0np6267i0e5iblsyu3&st=rlrsg76a&dl=0). Этот билд нужно скачать на телефон в папку **sdcard/Download/** и установить с помощью стандартного меню.  
+**LSPosed** распространяется через официальный [**репозиторий на GitHub**](https://github.com/LSPosed/LSPosed). Скачайте [**LSPosed 2.2.2**](https://github.com/LSPosed/LSPosed/releases/tag/v2.2.2) на телефон в папку **sdcard/Download/** и установите с помощью стандартного меню.  
+
+Версию 2.2.3 ставить не рекомендуем: на некоторых телефонах с ней не запускаются 32-битные приложения, выбранные в модуле.  
 
 <details>
 <summary>**Установка модуля в Magisk.**</summary>
@@ -75,23 +77,37 @@ _________________
 
 ![Из хранилища](./assets/LSPosed/LSPosed_pic3.png) ![LSposed](./assets/LSPosed/LSPosed_pic4.png)
 </details>
+
+### Обновление через меню действий (ZennoDroid 2.6.4+)
+Если на телефоне более старая версия LSPosed, чем поставляется с ZennoDroid, её можно обновить прямо из ProjectMaker:  
+
+1. В [**меню действий**](../pm/Interface/DeviceWindow#меню-действий) окна устройства выбираем **Magisk / LSPosed** → **Настройки LSPosed...**.  
+2. На вкладке **Общая информация** нажимаем **Обновить до версии...**.  
+3. Перезагружаем устройство.  
+
+<details>
+<summary>**Вкладка «Общая информация» окна «Настройки LSPosed».**</summary>
+<!--All you need is a blank line-->
+
+![Вкладка «Общая информация»](./assets/LSPosed/LSPosed_pic19.png)
+</details>
  
 _________________
 ## Установка модуля «ZennoDroid»  
 ### Установка через меню действий (ZennoDroid 2.6.2+)
 Модуль ZennoDroid проще всего установить прямо из ProjectMaker:  
 
-1. В [**меню действий**](../pm/Interface/DeviceWindow#меню-действий) окна устройства выбираем **Magisk / LSPosed** → **Настройки LSPosed...** - откроется окно [**Настройки LSPosed**](../pm/Interface/DeviceWindow#настройки-lsposed). Переходим на вкладку **Модули**.  
+1. В [**меню действий**](../pm/Interface/DeviceWindow#меню-действий) окна устройства выбираем **Magisk / LSPosed** → **Настройки LSPosed...** - откроется окно [**Настройки LSPosed**](../pm/Interface/DeviceWindow#настройки-lsposed). Переходим на вкладку **Настройки модуля**.  
 2. Оставляем в поле **Модуль** `com.zennolab.zennodroid`, ставим флажок **Включить модуль** и отмечаем приложения, к которым будет применяться подмена параметров устройства.  
 3. Нажимаем **Применить**.  
 
 ZennoDroid сам установит модуль и включит его для отмеченных приложений.  
 
 <details>
-<summary>**Меню «Magisk / LSPosed» и вкладка «Модули» окна «Настройки LSPosed».**</summary>
+<summary>**Меню «Magisk / LSPosed» и вкладка «Настройки модуля» окна «Настройки LSPosed».**</summary>
 <!--All you need is a blank line-->
 
-![Меню «Magisk / LSPosed»](./assets/LSPosed/LSPosed_pic13.png) ![Вкладка «Модули»](./assets/LSPosed/LSPosed_pic15.png)
+![Меню «Magisk / LSPosed»](./assets/LSPosed/LSPosed_pic13.png) ![Вкладка «Настройки модуля»](./assets/LSPosed/LSPosed_pic15.png)
 </details>
 
 ### Установка вручную
@@ -107,6 +123,8 @@ ZennoDroid сам установит модуль и включит его дл�
 </details>
 
 Если вы не успели этого сделать или случайно нажали на кнопку **«Запретить»**, тогда нужно открыть **Magisk**. Там переходим на вкладку **Superuser** и включаем *автоматическую выдачу прав суперпользователя для ZennoDroid*. В Magisk 31 приложения, которому права ещё не выдавались, в этом списке нет: нажимаем **+** внизу вкладки и отмечаем **ZennoDroid** (см. [**Права суперпользователя для ZennoDroid**](./Root#права-суперпользователя-для-zennodroid)).  
+
+Начиная с версии ZennoDroid 2.6.4.0 права можно выдать и с компьютера - на вкладке **Root** окна [**Настройка Magisk**](../pm/Interface/DeviceWindow#настройка-magisk).  
 
 <details>
 <summary>**Вкладка Superuser в Magisk.**</summary>
@@ -189,7 +207,7 @@ _________________
 
 _________________
 ## Полезные ссылки.  
-- [**Последняя версия LSPosed Framework v.2**](https://www.dropbox.com/scl/fo/bve4et0ilt6bocnbi7ba9/AI0JuEpsjOHkKKlYMgx9aM0?rlkey=je4fi8u0np6267i0e5iblsyu3&st=rlrsg76a&dl=0)  
+- [**LSPosed Framework 2.2.2**](https://github.com/LSPosed/LSPosed/releases/tag/v2.2.2)  
 - [**Подключение реального устройства к ZennoDroid**](./Connection).  
 - [**Настройки устройства**](../Settings/Settings_for_Enterprise).
 - Шаблон для подмены параметров устройства с помощью экшенов и API: [**fakeDeviceGuide.droid**](https://www.dropbox.com/scl/fi/0auurcscqcjyhovbzi295/fakeDeviceGuide.droid?rlkey=irv019fcy5kq0858b17jth7fc&st=e42bw0d5&dl=0) (2.6.3.0 и выше)

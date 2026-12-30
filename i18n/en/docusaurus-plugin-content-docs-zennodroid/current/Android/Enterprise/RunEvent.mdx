@@ -44,12 +44,18 @@ You can add several conditions with the same priority, and the search will run f
 
 **2. Attribute** — specify the element attribute to search by.  
 **3. Search type:**  
-    - *text*. Search by full or partial text match;
-    - *notext*. Searches among elements that don't have the specified text;
+    - *text*. Search by full text match;
+    - *notext*. Searches for elements whose text doesn't match the specified one;
     - *regexp*. Searches using [**regular expressions**](../../Tools/RegEx_Tester).
    
 **4. Value** — set the value for the attribute.  
 **5. Match no.** — the index number of the found element (starts from zero).  
+
+:::info **How to search for text regardless of case**  
+All three search types distinguish between uppercase and lowercase letters. If case doesn't matter, choose *regexp* and add `(?i)` to the start of the expression.  
+
+For example, `(?i)^log in$` finds "Log in", "LOG IN" and "log in". The `^` and `$` characters mark the start and end of the text: without them, "Log in with Google" is found too.  
+:::  
 
 #### Removing a Condition
 To remove a search condition, left-click on the field to its left (highlighted blue in the screenshot above), then press **Delete** on your keyboard.

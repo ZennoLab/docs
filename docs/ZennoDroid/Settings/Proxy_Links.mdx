@@ -2,11 +2,11 @@
 sidebar_position: 11.5
 sidebar_label: Прокси-ссылки
 title: Прокси-ссылки | Документация ZennoDroid | ZennoLab
-description: Прокси-ссылки - раздел официальной документации ZennoDroid от ZennoLab. Узлы Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard и AmneziaWG на телефонах и эмуляторах
+description: Прокси-ссылки - раздел официальной документации ZennoDroid от ZennoLab. Узлы Shadowsocks, VMess, VLESS, Trojan, Hysteria2, TUIC, WireGuard и AmneziaWG на телефонах и эмуляторах
 ---
 import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
-# Прокси-ссылки: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard
+# Прокси-ссылки: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, TUIC, WireGuard
 <DisclaimerNotice />
 
 :::info **Доступно начиная с версии ZennoDroid 2.6.4.0.**
@@ -29,6 +29,7 @@ _______________________________________________
 | VLESS | ссылку `vless://`, в том числе с REALITY |
 | Trojan | ссылку `trojan://` |
 | Hysteria2 | ссылку `hysteria2://` или `hy2://` |
+| TUIC | ссылку `tuic://`: версии 5 (uuid и пароль) или версии 4 (токен) |
 | WireGuard | ссылку `wireguard://` или `wg://` либо текст конфига целиком |
 | AmneziaWG | текст конфига целиком |
 | AmneziaVPN | ключ подключения `vpn://` с протоколом AmneziaWG или WireGuard |
@@ -62,6 +63,25 @@ _______________________________________________
 ## Запись трафика.
 Окно [**Трафик**](../pm/Interface/Traffic_Window#расшифровка-содержимого) расшифровывает запросы телефона и с прокси-ссылкой - при ProxyBridge, Proxifier и Clash. С Clash на время записи трафик идёт к серверу узла через компьютер, а сайты по-прежнему видят адрес узла.
 _______________________________________________
+## Ссылки в экшенах HTTP, FTP и почты.
+Ссылку можно указать и в прокси запросов, которые идут с компьютера: в режиме **Строка формата** экшена [**HTTP-запрос**](../project-editor/http-and-ftp/HTTP#строка-формата), [**соединения FTP**](../project-editor/http-and-ftp/FTP_Connect#прокси) и [**получения писем**](../project-editor/RecieveEmails), а также в параметре прокси методов C# для HTTP, FTP и почты. Запрос идёт через узел: сайт видит тот же адрес, что и устройство с этой ссылкой.
+
+Для таких запросов ZennoDroid запускает на компьютере процесс `xray.exe`, один на ссылку. Без запросов он закрывается через минуту, а при выходе из программы - сразу.
+
+Запросы берут не все ссылки, которые умеет устройство:
+
+| Ссылка | Устройство | Экшены HTTP, FTP, почты и методы C# |
+| --- | --- | --- |
+| `ss://`, `vmess://`, `vless://` (в том числе с REALITY), `trojan://`, `hysteria2://` и `hy2://` | да | да |
+| `tuic://` | да | нет |
+| WireGuard, AmneziaWG и ключ `vpn://` | да | нет, экшен завершается ошибкой «Ссылки WireGuard и ключи Amnezia работают только как прокси устройства» |
+| с `allowInsecure=1` или `insecure=1` (без проверки сертификата) | да | нет: укажите отпечаток сертификата SHA-256 в параметре `pcs`, у Hysteria2 - в `pinSHA256` |
+| Shadowsocks с плагином `obfs-local` или `v2ray-plugin` | да | нет |
+| Hysteria2 с диапазоном портов | да | нет |
+| с транспортом `http` или `h2` | да | нет |
+
+Если сервер узла не отвечает, экшен завершается ошибкой, например: «Сервер ссылки прокси vless:// недоступен». В логе от ссылки остаётся только схема, без адреса сервера и ключей.
+_______________________________________________
 ## Пример для C#.
 ```csharp
 var proxy = instance.DroidInstance.Proxy;
@@ -79,6 +99,10 @@ proxy.SetProxy(config, new DroidProxySettings.ProxyBridge());
 
 // Что стоит на устройстве: ссылка, а для конфига - собранная из него ссылка wireguard://
 var current = proxy.GetProxy();
+```
+```csharp
+// HTTP-запрос с компьютера через узел ссылки
+var ip = ZennoPoster.HttpGet("https://api.ipify.org", "ss://<ключ>@ss.example.com:8388#node");
 ```
 _______________________________________________
 ## Полезные ссылки.

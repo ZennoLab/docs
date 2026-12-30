@@ -14,7 +14,7 @@ import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
 ## Description
 
-`ModulesHelper` changes the settings of the modules installed on the device through Magisk or KernelSU: Zygisk Next and the Magisk denylist. Each of them is a property of its own. Root is required: without it every method ends with an error.
+`ModulesHelper` changes the settings of the Zygisk Next module (on Magisk and KernelSU), the Magisk denylist and the root rights Magisk gives to apps. Zygisk Next and Magisk are properties of their own. Root is required: without it every method ends with an error.
 
 The same settings are in the device window, in the [**Magisk / LSPosed**](../pm/Interface/DeviceWindow#magisk--lsposed) group of the actions menu.
 
@@ -28,7 +28,7 @@ modules.Magisk.SetDenyList("com.example.app1"); // A Magisk denylist of one app
 ## Properties
 
 - **`ZygiskNextAPI ZygiskNext { get; }`** - the settings of the [**Zygisk Next**](#zygisk-next) module, as in its web interface.
-- **`MagiskAPI Magisk { get; }`** - the [**Magisk denylist**](#magisk) and the **Enforce DenyList** setting.
+- **`MagiskAPI Magisk { get; }`** - the [**Magisk denylist**](#magisk), the **Enforce DenyList** setting and the root rights of apps.
 
 _______________________________________________
 ## Zygisk Next
@@ -114,6 +114,23 @@ return new ModulesHelper(instance.DroidInstance).Magisk.GetDenyListEnforced();
 
 ---
 
+### Magisk.GetSuPolicies
+
+- **`MagiskSuPolicy[] GetSuPolicies()`**  
+    Gets the apps Magisk has granted or refused root, as on the **Superuser** tab of the Magisk app. The Magisk app itself is not among them.
+    
+    **Returns:**  
+    An array of [`MagiskSuPolicy`](#magisksupolicy).
+
+#### Example
+```csharp
+var magisk = new ModulesHelper(instance.DroidInstance).Magisk;
+foreach (var policy in magisk.GetSuPolicies())
+    project.SendInfoToLog(string.Join(", ", policy.Packages) + ": " + policy.Decision); // For example, com.android.shell: Allow
+```
+
+---
+
 ### Magisk.RemoveDenyList
 
 - **`void RemoveDenyList(params string[] packageNames)`**  
@@ -125,6 +142,21 @@ return new ModulesHelper(instance.DroidInstance).Magisk.GetDenyListEnforced();
 #### Example
 ```csharp
 new ModulesHelper(instance.DroidInstance).Magisk.RemoveDenyList("com.example.app1");
+```
+
+---
+
+### Magisk.RemoveSuPolicy
+
+- **`void RemoveSuPolicy(string packageName)`**  
+    Takes root away from an app and removes the app from the list. Magisk answers its next root request as if the app were asking for the first time. If the app is not on the list, nothing changes. Root can't be taken away from the shell (`com.android.shell`): ZennoDroid gets root through it.
+    
+    **Parameters:**
+    - `packageName` — the package name of an installed app, such as `com.example.app1`.
+
+#### Example
+```csharp
+new ModulesHelper(instance.DroidInstance).Magisk.RemoveSuPolicy("com.example.app1");
 ```
 
 ---
@@ -156,6 +188,26 @@ magisk.SetDenyListEnforced(true);
 new ModulesHelper(instance.DroidInstance).Magisk.SetDenyListEnforced(true);
 ```
 
+---
+
+### Magisk.SetSuPolicy
+
+- **`void SetSuPolicy(string packageName, MagiskSuDecision decision, bool notification = true, bool logging = true)`**  
+    Allows or refuses root to an app without a question on the phone screen. The previous decision for this app is replaced.
+    
+    **Parameters:**
+    - `packageName` — the package name of an installed app, such as `com.example.app1`. Apps with a shared UID have the same rights.
+    - `decision` — [`MagiskSuDecision.Allow`](#magisksudecision) allows root, `MagiskSuDecision.Deny` refuses it. With other values the method ends with an error. Root can't be refused to the shell (`com.android.shell`): ZennoDroid gets root through it.
+    - `notification` — show a Magisk message on the phone when the app gets root or is refused it.
+    - `logging` — write the app's requests to the Magisk log.
+
+#### Example
+```csharp
+var magisk = new ModulesHelper(instance.DroidInstance).Magisk;
+magisk.SetSuPolicy("com.example.app1", MagiskSuDecision.Allow); // Grant root
+magisk.SetSuPolicy("com.example.app2", MagiskSuDecision.Deny, notification: false); // Refuse root and show no messages
+```
+
 _______________________________________________
 ## Result types
 
@@ -175,4 +227,19 @@ _______________________________________________
 - `Disabled` - **Disabled**: the denylist is left to Magisk, and Zygisk Next treats its apps as any other.
 - `UnmountOnly` - **Unmount only**: the root changes are reverted in the apps of the denylist, but Zygisk modules still load into them.
 - `Enforced` - **Enforced**: the root changes are reverted, and Zygisk modules do not load into the apps of the denylist.
+
+### MagiskSuPolicy
+
+- **`int Uid`** - the app's UID in Android.
+- **`string[] Packages`** - the packages with this UID. Usually there is one, apps with a shared UID have several, and if the app has been uninstalled, the array is empty.
+- **`MagiskSuDecision Decision`** - what Magisk answers to a root request.
+- **`bool Notification`** - show a Magisk message when the app gets root or is refused it.
+- **`bool Logging`** - write the app's requests to the Magisk log.
+
+### MagiskSuDecision
+
+- `Ask` - ask on the phone screen.
+- `Deny` - refuse.
+- `Allow` - grant root.
+- `Restrict` - grant root with restricted capabilities. Only Magisk versions later than 31.1 have this decision.
 

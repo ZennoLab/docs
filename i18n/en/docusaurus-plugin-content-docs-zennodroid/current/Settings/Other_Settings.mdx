@@ -37,10 +37,11 @@ This feature is handy when processing big text data, for example, with auto sear
 You can also set how often compression happens, like, every 5 or 10 minutes.  
 
 ### Recover ZennoDroid if it fails  
-This option restores the program’s operation in case of an unexpected termination.
+If ZennoDroid crashes, it will be started again. The option is enabled by default.  
 
-### Automatically continue executing active tasks after restart
-Controls whether to resume tasks that were active before the last program shutdown.
+:::tip Tasks that were running before the crash can be started again.
+To do this, enable **Run unfinished projects at startup** in the [**Execution**](./Execution) settings.
+:::
 _______________________________________________
 ## Configure Log Settings
 ### Disable log auto-scrolling, only when clicking on log record.
@@ -83,7 +84,8 @@ _______________________________________________
 ### Detailed log (Debug info for developers)
 More detailed info about what’s happening in the software will be logged. This can come in handy if you need support.  
 
-### Truncate log messages when searching if the message is longer than 500 characters
+### Truncate log messages when searching if the message is longer than 500 characters  
+When you search the log, messages longer than 500 characters won't be highlighted.  
 
 ### Diagnostics
 This button starts the diagnostic tool (`diagnostic.exe`) to collect info in case something goes wrong.

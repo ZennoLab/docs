@@ -33,14 +33,18 @@ You can add several conditions with the same priority, and then they'll be used 
 
 **2. Attribute**. Here you specify the element attribute to search by.  
 **3. Search type**:  
-    - *text*. Search for a full or partial text match  
-    - *notext*. Looks for elements that don't have the specified text  
+    - *text*. Search by full text match  
+    - *notext*. Looks for elements whose text doesn't match the specified one  
     - *regexp*. Search using [**regular expressions**](../../Tools/RegEx_Tester)  
-    *By default, the last search type is case-sensitive.  
-    To make it case-insensitive, add `(?i)` to the start of the expression*  
     
 **4. Value**. Enter the value of the selected attribute here.  
 **5. Match number**. The ordinal number of the found element, starting from zero! Here you can use [**Ranges**](./Value_Ranges) and [**Variable macros**](./Variables).  
+
+:::info **How to search for text regardless of case**  
+All three search types distinguish between uppercase and lowercase letters. If case doesn't matter, choose *regexp* and add `(?i)` to the start of the expression.  
+
+For example, `(?i)^log in$` finds "Log in", "LOG IN" and "log in". The `^` and `$` characters mark the start and end of the text: without them, "Log in with Google" is found too.  
+:::  
 
 :::info **We recommend setting up your search conditions in such a way**  
 that only one element remains in the results, which will have the index `0`.

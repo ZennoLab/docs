@@ -232,14 +232,15 @@ You can use variables in any field.
 :::  
 _______________________________________________ 
 ## How the request is sent
-ZennoDroid has two methods to work with requests:  
+ZennoDroid has three ways to send requests:  
 - **Standard**. Default option (Chilkat library).  
-- **Alternative**. Our own implementation.  
+- **Alternative**. Our own implementation (ZennoLab HttpClient).  
+- **Tls client**. The Tls-client library: the TLS fingerprint of a request is matched to the User-Agent passed in it. This improves your chances of getting through the protection of modern websites.  
 
-If something doesn't work right with HTTP requests, try switching to the alternative method.  
-Do this via **Settings → Execution → Use alternative HTTP request method**.  
+If something doesn't work right with HTTP requests, try switching to another method.  
+Do this via **Settings → Execution → HTTP request transfer method**.  
 
-![Use alternative method](./assets/GET/GET_pic9.png)  
+![HTTP request transfer method](./assets/GET/GET_pic9.png)    
 _______________________________________________
 ## Useful links.    
 - [**GET Requests in Practice: Rules, Principles, and Examples**](https://habr.com/ru/companies/X5Tech/articles/798681/).  

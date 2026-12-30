@@ -22,7 +22,7 @@ You can also do an automatic **table text translation** using the **Text Process
 :::
 
 ### How do you create it?  
-To make a table, use the top menu in ProjectMaker: **File → Create localization file**  
+To make a table, use the top menu in ProjectMaker: **File → Create localization file**. The translation file is stored next to the project and is named `<project name>.lang.csv`:  
 
 ![How do you create it?](./assets/Localization/Localization_pic1.png)  
 
@@ -32,8 +32,13 @@ Once you click this button, **the following project text fields will be collecte
 - **Notification content**  
 - **Comments for actions**  
 - **Comments for action groups**
+- [**Input settings**](../project-editor/project/InputSetting): captions, hints, tab names and list options *(ZennoDroid 2.6.4.0 and later)*
 :::info **Localized notifications and messages**
 These will also be translated during ZennoDroid project execution.
+:::
+
+:::info **Localized input settings**
+The settings window opens in the program's language. If there's no translation into that language, the English text is shown, and if there isn't one either, the original text. The project works as before: the variables get the original values, not their translation.
 :::
 
 | This is your project    | This is its translation table |
@@ -83,7 +88,7 @@ _______________________________________________
 ### Updating the Translation File  
 You need this function to record new values to the file and refresh the translation texts for elements.  
 
-When you have a translation file next to your project, the menu will include a **Localization** section with buttons to update the file and view other languages:  
+When you have a translation file next to your project, the menu will include a **Localization** section with buttons to update the file, view other languages and a link to the help:  
 
 ![Localization](./assets/Localization/Localization_pic4.png)  
 
@@ -108,7 +113,7 @@ This function simulates exactly how the project would look if you opened it with
 
 ![Translation preview](./assets/Localization/Localization_pic5.png) 
 
-To exit translation preview, just click **Return to editing** on the information panel. Or in the menu, select **Preview translation** and choose your program’s current localization.  
+To exit translation preview, just click **Return to editing** on the information panel. Or in the menu, select **Localization preview** and choose your program’s current localization.  
 
 If the translation table file gets damaged or deleted during preview, the project will go back to its original state and show an error message.  
 

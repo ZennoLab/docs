@@ -2,11 +2,11 @@
 sidebar_position: 11.5
 sidebar_label: Proxy Links
 title: Proxy Links | ZennoDroid Documentation | ZennoLab
-description: Proxy Links - section of the official ZennoDroid documentation by ZennoLab. Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard and AmneziaWG nodes on phones and emulators
+description: Proxy Links - section of the official ZennoDroid documentation by ZennoLab. Shadowsocks, VMess, VLESS, Trojan, Hysteria2, TUIC, WireGuard and AmneziaWG nodes on phones and emulators
 ---
 import DisclaimerNotice from '@site/src/components/DisclaimerNotice';
 
-# Proxy Links: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard
+# Proxy Links: Shadowsocks, VMess, VLESS, Trojan, Hysteria2, TUIC, WireGuard
 <DisclaimerNotice />
 
 :::info **Available starting from ZennoDroid 2.6.4.0.**
@@ -29,6 +29,7 @@ _______________________________________________
 | VLESS | a `vless://` link, with REALITY too |
 | Trojan | a `trojan://` link |
 | Hysteria2 | a `hysteria2://` or `hy2://` link |
+| TUIC | a `tuic://` link: version 5 (uuid and password) or version 4 (token) |
 | WireGuard | a `wireguard://` or `wg://` link, or the text of the whole config |
 | AmneziaWG | the text of the whole config |
 | AmneziaVPN | a `vpn://` connection key with the AmneziaWG or WireGuard protocol |
@@ -62,6 +63,25 @@ _______________________________________________
 ## Traffic recording
 The [**Traffic**](../pm/Interface/Traffic_Window#content-decryption) window decrypts the phone's requests with a proxy link as well - with ProxyBridge, Proxifier and Clash. With Clash the traffic goes to the node's server through the computer while recording, and sites still see the node's address.
 _______________________________________________
+## Links in HTTP, FTP and mail actions
+A link also fits the proxy of requests made from the computer: the **Format string** mode of the [**HTTP request**](../project-editor/http-and-ftp/HTTP#format-string) action, of an [**FTP connection**](../project-editor/http-and-ftp/FTP_Connect#proxy) and of [**receiving emails**](../project-editor/RecieveEmails), and the proxy parameter of the C# methods for HTTP, FTP and mail. The request goes through the node: the site sees the same address as the device with this link.
+
+For such requests ZennoDroid starts an `xray.exe` process on the computer, one per link. With no requests it closes after a minute, and at once when the program exits.
+
+Requests don't take every link the device does:
+
+| Link | Device | HTTP, FTP and mail actions and C# methods |
+| --- | --- | --- |
+| `ss://`, `vmess://`, `vless://` (with REALITY too), `trojan://`, `hysteria2://` and `hy2://` | yes | yes |
+| `tuic://` | yes | no |
+| WireGuard, AmneziaWG and a `vpn://` key | yes | no, the action ends with the error "WireGuard links and Amnezia keys work only as the device proxy" |
+| with `allowInsecure=1` or `insecure=1` (no certificate check) | yes | no: put the certificate's SHA-256 fingerprint into the `pcs` parameter, for Hysteria2 into `pinSHA256` |
+| Shadowsocks with the `obfs-local` or `v2ray-plugin` plugin | yes | no |
+| Hysteria2 with a port range | yes | no |
+| with the `http` or `h2` transport | yes | no |
+
+If the node's server doesn't answer, the action ends with an error, for example: "The server of the vless:// proxy link is unreachable". The log keeps only the scheme of the link, without the server address and keys.
+_______________________________________________
 ## C# example
 ```csharp
 var proxy = instance.DroidInstance.Proxy;
@@ -79,6 +99,10 @@ proxy.SetProxy(config, new DroidProxySettings.ProxyBridge());
 
 // What the device has: the link, and for a config the wireguard:// link made from it
 var current = proxy.GetProxy();
+```
+```csharp
+// An HTTP request from the computer through the link's node
+var ip = ZennoPoster.HttpGet("https://api.ipify.org", "ss://<key>@ss.example.com:8388#node");
 ```
 _______________________________________________
 ## Useful links

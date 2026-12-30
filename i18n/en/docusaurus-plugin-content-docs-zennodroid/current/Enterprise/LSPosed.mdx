@@ -67,7 +67,9 @@ _________________
 </details>
 
 ### Manual installation
-The current official version of **LSPosed** is distributed through the official [**Telegram channel**](https://t.me/LSPosed). You can also download the latest version of LSPosed via [**this link**](https://www.dropbox.com/scl/fo/bve4et0ilt6bocnbi7ba9/AI0JuEpsjOHkKKlYMgx9aM0?rlkey=je4fi8u0np6267i0e5iblsyu3&st=rlrsg76a&dl=0). Download this build to your phone in the **sdcard/Download/** folder and install it using the standard menu.
+**LSPosed** is distributed through the official [**GitHub repository**](https://github.com/LSPosed/LSPosed). Download [**LSPosed 2.2.2**](https://github.com/LSPosed/LSPosed/releases/tag/v2.2.2) to your phone in the **sdcard/Download/** folder and install it using the standard menu.
+
+We don't recommend version 2.2.3: on some phones, 32-bit apps selected in a module don't start with it.
 
 <details>
 <summary>**Installing the module in Magisk.**</summary>
@@ -76,22 +78,36 @@ The current official version of **LSPosed** is distributed through the official 
 ![Select from storage](./assets/LSPosed/LSPosed_pic3.png) ![LSposed](./assets/LSPosed/LSPosed_pic4.png)
 </details>
 
+### Updating from the actions menu (ZennoDroid 2.6.4+)
+If the phone has an older LSPosed than the one that comes with ZennoDroid, you can update it right from ProjectMaker:
+
+1. In the device window's [**actions menu**](../pm/Interface/DeviceWindow#actions-menu), choose **Magisk / LSPosed** → **LSPosed settings...**.
+2. On the **General info** tab, click **Update to version...**.
+3. Reboot the device.
+
+<details>
+<summary>**The General info tab of the LSPosed settings window.**</summary>
+<!--All you need is a blank line-->
+
+![The General info tab](./assets/LSPosed/LSPosed_pic19.png)
+</details>
+
 _________________
 ## Installing the ZennoDroid Module
 ### Installing from the actions menu (ZennoDroid 2.6.2+)
 The easiest way to install the ZennoDroid module is right from ProjectMaker:
 
-1. In the device window's [**actions menu**](../pm/Interface/DeviceWindow#actions-menu), choose **Magisk / LSPosed** → **LSPosed settings...**: the [**LSPosed settings**](../pm/Interface/DeviceWindow#lsposed-settings) window opens. Go to the **Modules** tab.
+1. In the device window's [**actions menu**](../pm/Interface/DeviceWindow#actions-menu), choose **Magisk / LSPosed** → **LSPosed settings...**: the [**LSPosed settings**](../pm/Interface/DeviceWindow#lsposed-settings) window opens. Go to the **Module settings** tab.
 2. Leave `com.zennolab.zennodroid` in the **Module** field, check **Enable the module** and check the apps whose device parameters will be spoofed.
 3. Click **Apply**.
 
 ZennoDroid installs the module by itself and turns it on for the checked apps.
 
 <details>
-<summary>**The Magisk / LSPosed menu and the Modules tab of the LSPosed settings window.**</summary>
+<summary>**The Magisk / LSPosed menu and the Module settings tab of the LSPosed settings window.**</summary>
 <!--All you need is a blank line-->
 
-![The Magisk / LSPosed menu](./assets/LSPosed/LSPosed_pic13.png) ![The Modules tab](./assets/LSPosed/LSPosed_pic15.png)
+![The Magisk / LSPosed menu](./assets/LSPosed/LSPosed_pic13.png) ![The Module settings tab](./assets/LSPosed/LSPosed_pic15.png)
 </details>
 
 ### Manual installation
@@ -107,6 +123,8 @@ On the first launch, your device will ask for superuser rights. You'll need to t
 </details>
 
 If you missed this or accidentally tapped **"Deny"**, just open **Magisk**, go to the **Superuser** tab, and turn on *automatic superuser rights for ZennoDroid*. In Magisk 31 an app that has never been granted root is not on that list: tap **+** at the bottom of the tab and tick **ZennoDroid** (see [**Superuser rights for ZennoDroid**](./Root#superuser-rights-for-zennodroid)).
+
+Starting from ZennoDroid 2.6.4.0, you can also grant the rights from the computer, on the **Root** tab of the [**Magisk settings**](../pm/Interface/DeviceWindow#magisk-settings) window.
 
 <details>
 <summary>**The Superuser tab in Magisk.**</summary>
@@ -189,7 +207,7 @@ Examples of working with the API are also included in the archive [LSPosedAPI.zi
 
 _________________
 ## Useful Links
-- [**Latest version of LSPosed Framework v.2**](https://www.dropbox.com/scl/fo/bve4et0ilt6bocnbi7ba9/AI0JuEpsjOHkKKlYMgx9aM0?rlkey=je4fi8u0np6267i0e5iblsyu3&st=rlrsg76a&dl=0)
+- [**LSPosed Framework 2.2.2**](https://github.com/LSPosed/LSPosed/releases/tag/v2.2.2)
 - [**Connecting a real device to ZennoDroid**](./Connection)
 - [**Device settings**](../Settings/Settings_for_Enterprise)
 - Template for spoofing device parameters via actions and API: [**fakeDeviceGuide.droid**](https://www.dropbox.com/scl/fi/0auurcscqcjyhovbzi295/fakeDeviceGuide.droid?rlkey=irv019fcy5kq0858b17jth7fc&st=e42bw0d5&dl=0) (2.6.3.0 and later)

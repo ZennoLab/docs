@@ -29,17 +29,17 @@ If it's turned off, the image will be shown at the FPS value set in the emulator
 Especially in multi-threaded projects.
 :::
 _______________________________________________
-### Use an Alternative way to send HTTP Request.
-If you enable this option, the alternative HTTP request method will be used by default.
+### HTTP Request Transfer Method.
+The library used to send HTTP requests by default.
 
 It is set globally for the entire program and all new projects.
 
-#### What is the alternative method?
-In ZennoDroid, there are two ways to handle requests:
-- Third-party implementation, used by default (standard method, Chilkat library);
-- Our own (alternative method).
+#### Available options.
+- **Standard**. Used by default, the Chilkat library.  
+- **Alternative**. Our own implementation, ZennoLab HttpClient.  
+- **Tls client**. The Tls-client library: the TLS fingerprint of a request is matched to the User-Agent passed in it. This improves your chances of getting through the protection of modern websites.
 
-If you notice something not working correctly with HTTP requests, try switching to the alternative method.
+If you notice something not working correctly with HTTP requests, try switching to another method.
 _______________________________________________
 ### Use HTTP Connection Pool.
 This option optimizes working with [**HTTP requests**](../project-editor/http-and-ftp/HTTP), making it more stable.
@@ -53,6 +53,11 @@ If you turn this on, the search conditions will be processed in the order shown 
 ![Take order into account](./assets/Execution/Execution_pic2.png)  
 _______________________________________________  
 ### Use the updated element search method.
+Before version 2.4.2.0, the classic element search ignored the first condition. With this option, all conditions are taken into account.
+
+:::warning Enable with caution.
+Old projects may start finding different elements.
+:::
 _______________________________________________
 ### Save Files Safely.
 Prevents lists and files from getting corrupted in case of sudden server reboots.

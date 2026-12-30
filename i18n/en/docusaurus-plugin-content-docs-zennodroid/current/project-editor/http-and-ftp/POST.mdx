@@ -61,10 +61,15 @@ Best for sending *text information* to the server. In the **Data** field, enter 
 :::
 Use this when your request sends *binary data (files)* to the server.
 
-#### Other.
-You can set any other data type if the two presets aren't suitable.
+#### json.
+:::info ***`Content-Type: application/json`***
+:::
+This type is used when the server accepts data in *JSON* format. For example, this is the format of POST requests to the [**CapMonster Cloud**](https://docs.capmonster.cloud/ru/docs/category/api) API.
 
-For example, to work with the [**CapMonster Cloud**](https://docs.capmonster.cloud/ru/docs/category/api) API, you need to send the POST request in JSON format. For this, set the **Data type** to `application/json`
+Available starting from ZennoDroid 2.6.4.0. In earlier versions, choose **Other** and enter `application/json`.
+
+#### Other.
+You can set any other data type if the ready-made options aren't suitable.
 _______________________________________________
 ### Download.
 #### Only content.
@@ -189,14 +194,15 @@ You can use variables in any of the fields.
 :::
 _______________________________________________
 ## Request sending method.
-ZennoDroid has two ways to work with requests:
+ZennoDroid has three ways to send requests:
 - **Standard**. Default (Chilkat library).
-- **Alternative**. Our own development.
+- **Alternative**. Our own development (ZennoLab HttpClient).
+- **Tls client**. The Tls-client library: the TLS fingerprint of a request is matched to the User-Agent passed in it. This improves your chances of getting through the protection of modern websites.
 
-If something is not working right with HTTP requests, try switching to the alternative method.
-Do this via **Settings → Execution → Use alternative HTTP request sending method**.
+If something is not working right with HTTP requests, try switching to another method.
+Do this via **Settings → Execution → HTTP request transfer method**.
 
-![Use alternative method](./assets/GET/GET_pic9.png)
+![HTTP request transfer method](./assets/GET/GET_pic9.png)
 _______________________________________________
 ## Usage example.
 Suppose you need to send a ReCaptchaV2 answer to a site to solve a captcha.

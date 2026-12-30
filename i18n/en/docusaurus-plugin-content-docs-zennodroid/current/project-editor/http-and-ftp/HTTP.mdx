@@ -68,10 +68,15 @@ Use this when you’re sending *text information* to the server. In the **Data**
 :::
 This type is used when you’re sending *binary data (files)* to the server.
 
-#### Other.
-You can set any other data type if the two default ones aren’t what you need.
+#### json.
+:::info ***`Content-Type: application/json`***
+:::
+This type is used when the server accepts data in *JSON* format. For example, this is the format of POST requests to the [**CapMonster Cloud**](https://docs.capmonster.cloud/ru/docs/category/api) API.
 
-For example, to work with the [**CapMonster Cloud**](https://docs.capmonster.cloud/ru/docs/category/api) API, you need to send POST requests in JSON format. For this, set **Data type** to `application/json`
+Available starting from ZennoDroid 2.6.4.0. In earlier versions, choose **Other** and enter `application/json`.
+
+#### Other.
+You can set any other data type if the ready-made options aren’t what you need.
 _______________________________________________
 ### Download.
 #### Content only.
@@ -182,6 +187,7 @@ Enter the proxy in the format (you can use a variable):
 - ***With authentication***. `socks5://username:password@ip:port` or `http://username:password@ip:port`
 - ***No authentication***. `socks5://ip:port` or `http://ip:port`
 - ***No protocol (defaults to http://)***. `username:password@ip:port` or `ip:port`
+- ***A node link***. `vless://`, `ss://` and others: which ones fit is in [**Proxy Links**](../../Settings/Proxy_Links#links-in-http-ftp-and-mail-actions).
 _______________________________________________
 ### Other.
 ![Other](./assets/GET/GET_pic8.png)
@@ -194,14 +200,15 @@ You can use variables in all fields.
 :::
 _______________________________________________
 ## Method of sending the request.
-ZennoDroid has two ways to work with requests:
+ZennoDroid has three ways to send requests:
 - **Standard**. Enabled by default (Chilkat library).
-- **Alternative**. Our own development.
+- **Alternative**. Our own development (ZennoLab HttpClient).
+- **Tls client**. The Tls-client library: the TLS fingerprint of a request is matched to the User-Agent passed in it. This improves your chances of getting through the protection of modern websites.
 
-If something works wrong with HTTP requests, try switching to the alternative method.
-You can do this through **Settings → Execution → Use alternative method for HTTP requests**.
+If something works wrong with HTTP requests, try switching to another method.
+You can do this through **Settings → Execution → HTTP request transfer method**.
 
-![Use alternative method](./assets/GET/GET_pic9.png)
+![HTTP request transfer method](./assets/GET/GET_pic9.png)
 _______________________________________________
 ## Useful links.
 - [**HTTP Basics**](https://habr.com/ru/articles/813395/)
