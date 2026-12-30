@@ -86,7 +86,7 @@ The button shows the proxy set on the device, or **Without proxy**. Clicking it 
 ![The Set proxy window](./assets/DeviceWindow/DeviceWindow_pic7.png)
 
 - **Proxy address** — the proxy string, for example `255.255.255.255:8080` or `protocol://login:pass@IP:port`, and starting from ZennoDroid 2.6.4.0 a node link or a WireGuard config as well ([**more**](../../Settings/Proxy_Links)). Enter in the field works as **OK**. If the link has an error or the chosen proxy type doesn't support it, an error icon with the reason shows by the field.
-- **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Proxy_Traffic_Ent)), **Proxifier**, **ProxyBridge**, **Redsocks** or **Clash**. ProxyBridge is available starting from ZennoDroid 2.6.3.0, and it has no "Use the computer's Internet connection" checkbox: the phone's traffic always goes through the computer.
+- **Proxy type** — the proxying method: **Default** (as set in the [**settings**](../../Settings/Proxy_Traffic_Ent)), **Proxifier**, **ProxyBridge**, **Redsocks** or **Clash**. ProxyBridge is available starting from ZennoDroid 2.6.3.0, and it has no "Use the computer's Internet connection" checkbox: the phone's traffic always goes through the computer. Starting from ZennoDroid 2.6.4.0 you can also choose **Turn off**: it removes the proxy, whichever way it was set, and turns off the Internet connection through the computer.
 - **Use the computer's Internet connection** — route the phone's traffic through the computer ([**more**](../../Settings/Proxy_Traffic_Ent#use-computers-internet-connection-gnirehtet)). The checkbox is there for Redsocks and Clash only.
 
 The **OK** button applies the proxy to the device.
@@ -220,7 +220,7 @@ _______________________________________________
 **Magisk:**
 - **Open Magisk** — opens the Magisk app, even when it is hidden under another name.
 - **Install module...** — installs a Magisk module from a file **On the computer** or **On the device**. The module works after the device reboots.
-- **Magisk settings...** — opens the [**Magisk settings window**](#magisk-settings): Magisk info, modules and the denylist.
+- **Magisk settings...** — opens the [**Magisk settings window**](#magisk-settings): Magisk info, modules, the denylist and root rights of apps.
 - **Quick setup...** — installs every Magisk module (`.zip`) and app (`.apk`) from a folder on the computer, in the order of the file names.
 
 ![The Install Magisk module window](./assets/DeviceWindow/DeviceWindow_pic20.png)
@@ -236,14 +236,14 @@ In the **Magisk quick setup** window, choose the folder: ZennoDroid shows how ma
 
 **LSPosed:**
 - **Open LSPosed** — opens the LSPosed manager.
-- **LSPosed settings...** — opens the [**LSPosed settings window**](#lsposed-settings): the LSPosed state, turning modules on for apps, and inline hooks.
+- **LSPosed settings...** — opens the [**LSPosed settings window**](#lsposed-settings): the LSPosed state, the list of modules, choosing apps for a module, and inline hooks.
 - **Generate device...** — picks the parameters of a new device by filters and applies them to the phone: [**more**](#device-generator).
 - **Clear device profile** — removes the parameters the ZennoDroid module spoofs, and the phone shows apps its own ones again. In code the [**ClearLSPosedSettings**](../../API/Settings#clearlsposedsettings) method does the same.
 
 Starting from ZennoDroid 2.6.4.0, the module settings are gathered in two windows with tabs: **Magisk settings...** replaced the **Modules...** item, and **LSPosed settings...** replaced **Module settings...**.
 
 #### Magisk settings.
-The window looks like the Magisk app and has three tabs. The colour shows the state: green is on, red is off, orange changes after a reboot. The window needs root.
+The window looks like the Magisk app and has four tabs. The colour shows the state: green is on, red is off, orange changes after a reboot. The window needs root.
 
 <details>
 <summary>**The Info tab.**</summary>
@@ -265,6 +265,10 @@ The window looks like the Magisk app and has three tabs. The colour shows the st
 
 Modules that have a settings window of their own are in bold. The **Settings** button opens it over the Magisk window: for Zygisk Next it is [**Zygisk Next settings**](#zygisk-next-settings), for LSPosed it is [**LSPosed settings**](#lsposed-settings). For other modules the button is unavailable.
 
+If a module has a settings page of its own, you can open it on the computer with the **WebUI** button.
+
+If a module has an action of its own, as in the Magisk app, you can run it with the **Action** button. The output appears in a separate window, where you can interrupt the action by clicking **Stop**.
+
 The **Install...** button opens a list:
 - **Install Busybox** and **Install LSPosed** — install the modules that come with ZennoDroid, so you don't need to download them separately (see [**BusyBox**](../../Enterprise/BusyBox) and [**LSPosed**](../../Enterprise/LSPosed)).
 - **Install another module...** — opens the window that installs a module from a file, like the **Install module...** menu item. After the install the list of modules is refreshed.
@@ -283,6 +287,25 @@ The **Install...** button opens a list:
 
 The **Apply** button changes the denylist on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Magisk denylist" with this list and the **Enforce DenyList** value to the canvas, even if recording is off.
 
+<details>
+<summary>**The Root tab.**</summary>
+<!--All you need is a blank line-->
+
+![The Root tab](./assets/DeviceWindow/DeviceWindow_pic53.png)
+</details>
+
+**Root** — the apps that are granted or refused root, as on the **Superuser** tab of the Magisk app. Green means root is granted, red means it is refused, orange means the change is not applied yet.
+- **Root** — allow or refuse root to the app.
+- **Notifications** — show a Magisk message on the phone when the app gets root or is refused it.
+- **Log** — write the app's requests to the Magisk log.
+- **Grant root...** — choose apps that are not in the list yet.
+- **Revoke** — take root away from the selected app and remove it from the list. It acts right away, without the **Apply** button.
+- **Close the changed apps** — after **Apply** and **Revoke**, close the apps whose rights have changed.
+
+The shell can't be refused or revoked: ZennoDroid gets root through it.
+
+The **Apply** button changes the rights on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Magisk root permissions" with the changes made in the window to the canvas, even if recording is off.
+
 #### Zygisk Next settings.
 <details>
 <summary>**The Zygisk Next settings window.**</summary>
@@ -300,7 +323,7 @@ The window opens with the **Settings** button on the **Modules** tab of the **Ma
 The **Apply** button writes the settings to the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "Zygisk Next settings" with these settings to the canvas, even if recording is off.
 
 #### LSPosed settings.
-The window has three tabs.
+The window has four tabs.
 
 <details>
 <summary>**The General info tab.**</summary>
@@ -311,14 +334,25 @@ The window has three tabs.
 
 **General info** — the LSPosed version and its state: *Running*, *Running, updated at the next reboot*, *Works after a reboot*, *Off*, *Removed at the next reboot* or *Not running, reboot the device*. Without LSPosed it reads *LSPosed is not installed*.
 
+If the phone has an older LSPosed than the one that comes with ZennoDroid, you can update it with the **Update to version...** button. After the update, reboot the phone.
+
 <details>
 <summary>**The Modules tab.**</summary>
 <!--All you need is a blank line-->
 
-![The Modules tab](./assets/DeviceWindow/DeviceWindow_pic23.png)
+![The Modules tab](./assets/DeviceWindow/DeviceWindow_pic54.png)
 </details>
 
-**Modules** — turning an LSPosed module on for the chosen apps:
+**Modules** — the installed LSPosed modules with their name, package, version and state. The selected module can be switched with **Turn on** and **Turn off**, which act right away. To choose the apps for a module, click **Settings** or double-click the module: the **Module settings** tab opens.
+
+<details>
+<summary>**The Module settings tab.**</summary>
+<!--All you need is a blank line-->
+
+![The Module settings tab](./assets/DeviceWindow/DeviceWindow_pic23.png)
+</details>
+
+**Module settings** — turning an LSPosed module on for the chosen apps:
 - **Module** — the LSPosed module, for example `com.zennolab.zennodroid`. Starting from ZennoDroid 2.6.4.0, the Zenno modules are always in the list: the bottom of the window shows whether the module is installed and whether it is on, and if it is not on the phone, **Apply** installs it.
 - **Enable the module** — turn the module on or off.
 - The list of apps — check the apps to enable the module for. At the top are the apps already chosen and the app open on the screen. The **Launchable apps only** checkbox leaves only the apps that can be opened.
@@ -334,7 +368,7 @@ The **Apply** button sets up the module on the device right away. The **Add to p
 ![The Inline hooks tab](./assets/DeviceWindow/DeviceWindow_pic52.png)
 </details>
 
-**Inline hooks** — the apps in which LSPosed removes its inline hooks. It acts from the next start of the app. The list of apps and the **Launchable apps only** and **Close the changed apps** checkboxes work as on the **Modules** tab.
+**Inline hooks** — the apps in which LSPosed removes its inline hooks. It acts from the next start of the app. The list of apps and the **Launchable apps only** and **Close the changed apps** checkboxes work as on the **Module settings** tab.
 
 The **Apply** button changes the list on the device right away. The **Add to project** button adds a [**C# code**](../../project-editor/custom-code/С) cube "LSPosed Invalidate inline hooks" with this list to the canvas, even if recording is off.
 
@@ -402,7 +436,7 @@ _______________________________________________
 Items for decrypting content in the [**Traffic window**](./Traffic_Window#content-decryption):
 - **Import a certificate** — sets your own root certificate instead of the one that comes with ZennoDroid: a PKCS#12 file and its password.
 - **Install the certificate on the device** — puts the certificate into the phone's system store; root is required. The Traffic window installs it by itself on the first recording, and this item prepares a phone in advance. The certificate stays on the phone until it reboots.
-- **Disable certificate pinning** — lets you record the traffic of apps that check their server's certificate. The ZennoDroid module has to be on for the app (the **Modules** tab of the [**LSPosed settings**](#lsposed-settings) window), and the app has to be restarted.
+- **Disable certificate pinning** — lets you record the traffic of apps that check their server's certificate. The ZennoDroid module has to be on for the app (the **Module settings** tab of the [**LSPosed settings**](#lsposed-settings) window), and the app has to be restarted.
 - **Restore certificate pinning** — undoes the previous item. The app has to be restarted too.
 - **Certificate information** — who the certificate was issued to and by, its validity, thumbprint, where it was taken from and whether it is installed on the device.
 
@@ -502,9 +536,10 @@ _______________________________________________
 | **Check the IP address in Chrome** | [**Utils**](../../Android/Enterprise/Utilities_Ent#get-external-ip) → Get external IP (*From Chrome*), the answer goes to the `ExternalIp` variable |
 | **Run command...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#console-command-adb-shell) → Console Command (ADB Shell), the answer goes to the `AdbResult` variable |
 | **Run script...** | [**Utils**](../../Android/Enterprise/Utilities_Ent#adb-shell-script) → ADB Shell script, the output goes to the `ScriptOutput` variable, the exit code to `ScriptExitCode` |
-| **LSPosed settings...** → **Modules** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
+| **LSPosed settings...** → **Module settings** → **Add to project** | [**LSPosed Management**](../../Enterprise/LSPosed_Control#lsposed-module-settings) → LSPosed module settings |
 | **LSPosed settings...** → **Inline hooks** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "LSPosed Invalidate inline hooks" with the list of apps (see [**SetInvalidateInlineHooks**](../../API/LSPosed#setinvalidateinlinehooks)) |
 | **Magisk settings...** → **Denylist** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Magisk denylist" with the list of apps and the **Enforce DenyList** value (see [**Modules API**](../../API/Modules#magisk)) |
+| **Magisk settings...** → **Root** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Magisk root permissions" with the changed rights of apps (see [**Magisk.SetSuPolicy**](../../API/Modules#magisksetsupolicy)) |
 | **Zygisk Next settings** → **Add to project** | [**C# code**](../../project-editor/custom-code/С) "Zygisk Next settings" with the settings of the window (see [**ZygiskNext.Set**](../../API/Modules#zygisknextset)) |
 | **Generate device...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#generate-a-device) → Generate a device, the result goes to the `GeneratedDevice` variable |
 | **Change system language...** → **Add to project** | [**Device Settings**](../../Android/Enterprise/setting#system-language-selection) → System language selection |
